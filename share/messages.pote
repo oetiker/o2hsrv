@@ -1,0 +1,288 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the o2hsrv package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: o2hsrv 0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-03-13 15:12+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:56
+#: lib/O2hSrv/GuiPlugin/Booking.pm:65
+#: lib/O2hSrv/GuiPlugin/DistrictForm.pm:55
+#: lib/O2hSrv/GuiPlugin/RoomForm.pm:54
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:79
+#: lib/O2hSrv/GuiPlugin/District.pm:44
+#: lib/O2hSrv/GuiPlugin/AgegroupForm.pm:56 lib/O2hSrv/GuiPlugin/Room.pm:43
+#: lib/O2hSrv/GuiPlugin/Location.pm:44 lib/O2hSrv/GuiPlugin/Agegroup.pm:43
+msgid "Id"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:65
+#: lib/O2hSrv/GuiPlugin/DistrictForm.pm:64
+#: lib/O2hSrv/GuiPlugin/RoomForm.pm:63 lib/O2hSrv/GuiPlugin/District.pm:52
+#: lib/O2hSrv/GuiPlugin/AgegroupForm.pm:65 lib/O2hSrv/GuiPlugin/Room.pm:51
+#: lib/O2hSrv/GuiPlugin/Location.pm:52 lib/O2hSrv/GuiPlugin/Agegroup.pm:51
+msgid "Name"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:74
+msgid "Location Details"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:75
+msgid ""
+"Use the following fields to write down some extra information about the "
+"location."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:79
+msgid "Opening Time"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:88
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:106
+msgid "Expected HH:MM"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:95
+msgid "Closing Time"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:113
+#: lib/O2hSrv/GuiPlugin/Location.pm:73
+msgid "Address"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:160
+#: lib/O2hSrv/GuiPlugin/DistrictForm.pm:102
+#: lib/O2hSrv/GuiPlugin/RoomForm.pm:113
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:243
+#: lib/O2hSrv/GuiPlugin/AgegroupForm.pm:102
+msgid "Save Changes"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LocationForm.pm:161
+#: lib/O2hSrv/GuiPlugin/Location.pm:94
+msgid "Add Location"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:49
+msgid "search words ..."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:73
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:105
+msgid "Room"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:80
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:88
+msgid "User"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:87
+msgid "Date"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:94
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:115
+msgid "Time"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:101
+msgid "Schedule Entry"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:108
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:180
+msgid "District"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:115
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:190
+msgid "Age Group"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:122
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:200
+msgid "Comment"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:129
+msgid "Created"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:136
+msgid "Deleted"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:157
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:244
+msgid "Add Booking"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:162
+msgid "New Booking"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:178 lib/O2hSrv/GuiPlugin/Booking.pm:184
+msgid "Edit Booking"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:200
+msgid "Delete Booking"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Booking.pm:203
+msgid "Do you really want to delete the selected Booking."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/DistrictForm.pm:103
+#: lib/O2hSrv/GuiPlugin/District.pm:73
+msgid "Add District"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/RoomForm.pm:72 lib/O2hSrv/GuiPlugin/Room.pm:58
+msgid "Location"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/RoomForm.pm:114 lib/O2hSrv/GuiPlugin/Room.pm:79
+msgid "Add Room"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:49
+msgid "Expected DD.MM.YYYY HH:MM-HH:MM"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:53
+msgid "Error parsing %1"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:54
+msgid "Can't book in the past!"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:98
+msgid "Invalid user"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:146
+msgid "Location %1 is only open for booking from %2 to %3"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:164
+msgid "Booking overlaps with %1 existing bookings."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:171
+msgid "Schedule Text"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:175
+msgid "Text to show in the schedule"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:203
+msgid "Note for the management"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/BookingForm.pm:222
+msgid "You are not allowed to book in the name of other users."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/District.pm:77
+msgid "New District"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/District.pm:90 lib/O2hSrv/GuiPlugin/District.pm:94
+msgid "Edit District"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/District.pm:107
+msgid "Delete District"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/District.pm:110
+msgid ""
+"Do you really want to delete the selected District. This will only work if "
+"there are no reservations linked to it."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/AgegroupForm.pm:103
+#: lib/O2hSrv/GuiPlugin/Agegroup.pm:72
+msgid "Add Agegroup"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Room.pm:83
+msgid "New Room"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Room.pm:96 lib/O2hSrv/GuiPlugin/Room.pm:100
+msgid "Edit Room"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Room.pm:113
+msgid "Delete Room"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Room.pm:116
+msgid ""
+"Do you really want to delete the selected Room. This will only work if there "
+"are no reservations linked to it."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:59
+msgid "Open"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:66
+msgid "Close"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:98
+msgid "New Location"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:111
+#: lib/O2hSrv/GuiPlugin/Location.pm:115
+msgid "Edit Location"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:128
+msgid "Delete Location"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Location.pm:131
+msgid ""
+"Do you really want to delete the selected Location. This will only work if "
+"there are no rooms linked to it."
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Agegroup.pm:76
+msgid "New Agegroup"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Agegroup.pm:89 lib/O2hSrv/GuiPlugin/Agegroup.pm:93
+msgid "Edit Agegroup"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Agegroup.pm:106
+msgid "Delete Agegroup"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Agegroup.pm:109
+msgid ""
+"Do you really want to delete the selected Agegroup. This will only work if "
+"there are no reservations linked to it."
+msgstr ""

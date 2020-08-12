@@ -1,0 +1,240 @@
+openapi: 3.0.3
+info:
+  title: O2hSrv
+  description: |
+    O2hSrv the server component of the o2h application 
+  version: 0.0.2
+  license:
+    name: GNU GPL Version 3
+    url: https://www.gnu.org/licenses/gpl-3.0.en.html
+  contact:
+    name: tobi oetiker
+    url: https://www.oetiker.ch
+    email: support@oetiker.ch
+servers:
+  - url: /REST/v1
+    description: loopback access
+
+paths:
+  /sc/{sponId}/{checkSum}/{decision}:
+    get:
+      x-mojo-to:
+        controller: Sponsor
+        action: form
+      summary: |
+        sponsoring confirmation form
+      parameters:
+        - name: sponId
+          in: path
+          required: true
+          description: sponsor id
+          schema:
+            type: integer
+            format: int64
+        - name: checkSum
+          in: path
+          required: true
+          description: checksum
+          schema:
+            type: string
+            format: byte
+        - name: decision
+          in: path
+          required: true
+          description: decision
+          schema:
+            type: string
+            enum:
+              - yes
+              - no
+      responses:
+        200:
+          description: confirmation form
+          content:
+            text/html:
+              schema:
+                type: string
+        401:
+          description: access denied
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      x-mojo-to:
+        controller: Sponsor
+        action: update
+      summary: |
+        store sponsoring confirmation
+      parameters:
+        - name: sponId
+          in: path
+          required: true
+          description: sponsor id
+          schema:
+            type: integer
+            format: int64
+        - name: checkSum
+          in: path
+          required: true
+          description: checksum
+          schema:
+            type: string
+            format: byte
+        - name: decision
+          in: path
+          required: true
+          description: decision
+          schema:
+            type: string
+            enum:
+              - yes
+              - no
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                csrf_token:
+                  type: string
+                spon_name:
+                  type: string
+                spon_pkm:
+                  type: string
+                  pattern: ^(\d+(\.\d+)?)?$
+                spon_fix:
+                  type: string
+                  pattern: ^(\d+(\.\d+)?)?$
+                spon_postaladdress:
+                  type: string
+              required:
+                - csrf_token
+                - spon_name
+                - spon_pkm
+                - spon_fix
+                - spon_postaladdress
+              additionalProperties: false
+      responses:
+        200:
+          description: confirmation form
+          content:
+            text/html:
+              schema:
+                type: string
+        401:
+          description: access denied
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+  /register:
+    post:
+      x-mojo-to:
+        controller: TrackTokApi
+        action: register
+      summary: |
+        register an app key
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - pubKey
+                - nonce
+                - signature
+              additionalProperties: false
+              properties:
+                pubKey:
+                  type: string
+                  format: byte
+                nonce:
+                  type: string
+                signature:
+                  type: string
+                  format: byte
+      responses:
+        200:
+          description: app config
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                  - tag
+                  - events
+                properties:
+                  tag:
+                    type: string
+                  events:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required:
+                        - duration
+                        - start_first_ts
+                        - start_official_ts
+                        - start_last_ts
+                        - name
+                        - part
+                        - id
+                      properties:
+                        id:
+                          type: integer
+                        duration_s:
+                          type: integer
+                        start_official_ts:
+                          type: integer
+                        start_first_ts:
+                          type: integer
+                        start_last_ts:
+                          type: integer
+                        name:
+                          type: string
+                        parts:
+                          type: array
+                          items:
+                            type: string
+
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+components:
+  responses:
+    ErrorResponse:
+      description: Error Response Structure
+      content:
+        appliaction/json:
+          schema:
+            type: object
+            properties:
+              errors:
+                description: list of errors
+                type: array
+                items:
+                  type: object
+                  properties:
+                    message:
+                      type: string
+                      description: Extra details on the error
+                    path:
+                      type: string
+                      description: where did the error occure
+                  required:
+                    - message
+              status:
+                description: http status code
+                type: integer
+                minimum: 100
+                maximum: 599
+            required:
+              - errors
+              - status

@@ -1,0 +1,57 @@
+
+BACKEND:
+  cfg_db: /tmp/o2hsrv.db
+  sesame_user: xxxxx
+# perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
+  sesame_pass: xxxx
+# perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
+  evnt_id: 1
+  sender_address: anmeldung@o2h.ch
+  base_url: http://localhost:3626
+FRONTEND:
+  logo: o2h33-logo.svg
+  logo_small: o2h33-logo-small.svg
+  title: Anmeldesystem Oltner 2-Stunden-Lauf 2020
+  initial_plugin: PartForm
+  company_name: OETIKER+PARTNER AG
+  company_url: https://oetiker.ch
+  passwordreset_popup:
+    plugin: ResetPassword
+    set:
+      width: 400
+      height: 330
+
+  registration_popup:
+    plugin: RegisterNewAccount
+    set:
+      width: 630
+      height: 640
+
+PLUGIN:
+  - ResetPassword:
+      module: ResetPassword
+      unlisted: true
+      tab-name: Passwort vergessen
+  - RegisterNewAccount:
+      module: Registration
+      unlisted: true
+      tab-name: Für den Lauf Anmelden
+  - InitialUser:
+      module: UserForm
+      mode: init
+      type: add
+      tab-name: Create Initial User
+  - Event:
+      module: Evnt
+      tab-name: Event
+  - Anmeldung:
+      module: PartForm
+      tab-name: Anmeldung
+      type: edit
+      mode: self
+  - Gruppe:
+      module: GroupForm
+      tab-name: Meine Gruppe
+  - Parts:
+      module: Part
+      tab-name: Meine Laufenden

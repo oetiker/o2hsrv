@@ -1,0 +1,57 @@
+Subject: Sponsor Anfrage von <%= $part_name %> für <%= $evnt_name %>
+Reply-To: <%= $part_email // $enro_email %>
+----
+Guten Tag <%= $spon_name %>
+
+Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:
+
+% if ($spon_fix) {
+    <%= $spon_fix %> CHF fix
+% }
+
+% if ($spon_pkm) {
+    <%= $spon_pkm %> CHF pro Kilometer
+% }
+
+Bitte öffnen sie folgenen Link um ihren Beitrag zu bestätigen und allenfalls zu bearbeiten.
+
+  <%= "${url}/yes" %>
+
+Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen sies uns doch bitte auch wissen indem sie auf folgenden Link klicken.
+
+  <%= "${url}/no" %>
+
+Wenn Sie nichts tun, gehen wir davon aus dass das Sponsoring nicht mit ihnen abgesprochen war und sie werden nichts mehr von uns hören.
+
+Mit freundlichen Grüssen
+OK <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<body>
+<p>Hallo <%= $spon_name %></p>
+
+<p>Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:</p>
+
+<ul>
+% if ($spon_fix) {
+    <li><%= $spon_fix %>&thinsp;CHF unabängig von der zurückgelegten Distanz.</li>
+% }
+
+% if ($spon_pkm) {
+    <li><%= $spon_pkm %>&thinsp;CHF pro Kilometer</li>
+% }
+</ul>
+
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um ihr Sponsoring zu bestätigen und allenfalls anzupassen.</p>
+
+<p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen sie uns das doch bitte auch wissen indem Sie <a href='<%= "$url/no" %>'>hier</a> klicken.</p>
+
+<p>Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit ihnen abgesprochen war und sie werden nichts mehr von uns hören.</p>
+
+
+<p>Mit freundlichen Grüssen<br/>
+OK <%= $evnt_name %></p>
+
+</body>
+</html>

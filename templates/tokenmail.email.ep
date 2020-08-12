@@ -1,0 +1,13 @@
+Subject: [o2h] eMail Adress Bestätinung
+----
+Hallo <%= $email %>
+
+Der PIN zur Bestätigung ihrer eMail-Adresse ist: <%= $token %>
+----
+<!doctype html>
+<html>
+<body>
+<p>Hallo <%= $email %></p>
+<p>Der PIN zur Bestätigung ihrer eMail-Adresse ist: <code><%= $token %></code></p>
+</body>
+</html>

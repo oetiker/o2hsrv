@@ -1,0 +1,91 @@
+package O2hSrv::Controller::Sponsor;
+
+use Mojo::Base 'Mojolicious::Controller',-signatures;
+use Mojo::Util qw(dumper b64_decode sha1_bytes);
+use Time::Piece;
+sub db ($c) {
+    $c->app->database->sql->db;
+}
+
+sub update ($self) {
+    $self->openapi->valid_input or return;
+    my $spon_id = $self->validate or return;
+    
+    my $v = $self->validation;
+    return $self->render(text => 'Bad CSRF token!', status => 403)
+        if $v->csrf_protect->has_error('csrf_token');
+
+    $self->db->update('spon',{
+        map {
+            "spon_".$_ => $self->param("spon_".$_)
+        } qw(name pkm fix postaladdress)
+    }, {
+        spon_id => $spon_id
+    });
+    $self->form;
+}
+sub form ($self) {
+    $self->openapi->valid_input or return;
+    my $spon_id = $self->validate or return;
+
+    my $rec = $self->db->query(<<SQL_END,$spon_id)->hash;
+SELECT
+    spon_name,
+    spon_email,
+    spon_postaladdress,
+    evnt_name,
+    evnt_start_official_ts,
+    pp.part_given || ' ' || pp.part_family AS part_name,
+    spon_fix, spon_pkm,
+    pp.part_email AS part_email,
+    pe.part_email AS enro_email,
+    pp.part_sex
+FROM spon 
+JOIN part AS pp ON spon_part = pp.part_id
+JOIN evnt ON pp.part_evnt = evnt_id
+LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
+WHERE spon_id = ?
+SQL_END
+    $rec->{evnt_date} = localtime($rec->{evnt_start_official_ts})
+        ->strftime('%d.%m.%Y');
+    $self->stash(%$rec);
+    if ($self->param('decision') eq 'no') {
+        $self->db->update('spon',{
+            spon_refused_ts => time,
+            spon_confirmed_ts => undef,
+        },{
+            spon_id => $spon_id
+        });
+        return $self->render(
+            status=>200,
+            template => 'sponsorRefusal',
+        );
+    } 
+    $self->db->update('spon',{
+            spon_confirmed_ts => time,
+            spon_refused_ts => undef,
+        },{
+            spon_id => $spon_id
+        });
+    return $self->render(
+        status=>200,
+        template => 'sponsorConfirmationForm',
+    );
+}
+
+sub validate ($self) {
+    my $spon_id = $self->param('sponId');
+    my $check = b64_decode($self->param('checkSum'));
+    if ( $check ne sha1_bytes(
+            $self->app->secrets->[0].$spon_id
+        )
+    ){
+        return $self->render(
+            status => 401,
+            openapi => 'access denied',
+        );
+    }
+    return $spon_id;
+}
+
+1;

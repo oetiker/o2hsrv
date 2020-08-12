@@ -1,0 +1,217 @@
+package O2hSrv;
+
+use Mojo::Base 'CallBackery', -signatures;
+use CallBackery::Model::ConfigJsonSchema;
+use Mojo::Util qw(dumper);
+use Digest::SHA;
+use O2hSrv::Model::User;
+
+=head1 NAME
+
+O2hSrv - the application class
+
+=head1 SYNOPSIS
+
+ use Mojolicious::Commands;
+ Mojolicious::Commands->start_app('O2hSrv');
+
+=head1 DESCRIPTION
+
+Configure the mojolicious engine to run our application logic
+
+=cut
+
+=head1 ATTRIBUTES
+
+O2hSrv has all the attributes of L<CallBackery> plus:
+
+=cut
+
+=head2 config
+
+use our own plugin directory and our own configuration file:
+
+=cut
+
+has config => sub ($self) {
+    my $config = CallBackery::Model::ConfigJsonSchema->new(
+        app => $self,
+        file => $ENV{O2hSrv_CONFIG} || $self->home->rel_file('etc/o2hsrv.yaml')
+    );
+    my $s = $config->schema->{properties}{BACKEND};
+    $s->{properties}{evnt_id} = {
+        type => 'number'
+    };
+    $s->{properties}{sender_address} = {
+        type => 'string'
+    };
+    $s->{properties}{base_url} = {
+        type => 'string'
+    };
+
+    unshift @{$config->pluginPath}, __PACKAGE__.'::GuiPlugin';
+    return $config;
+};
+
+has evntId => sub ($self) {
+    $self->config->cfgHash->{BACKEND}{evnt_id};
+};
+
+has database => sub ($self) {
+    my $database = $self->SUPER::database();
+    $database->sql->migrations
+        ->name('O2hSrvBaseDB')
+        ->from_data(__PACKAGE__,'appdb.sql')
+        ->migrate;
+    return $database;
+};
+
+has mailTransport => sub ($self) {
+    if ($ENV{HARNESS_ACTIVE}) {
+        require Email::Sender::Transport::Test;
+        return Email::Sender::Transport::Test->new
+    }
+    return;
+};
+
+has userObject => sub ($self) {
+    O2hSrv::Model::User->new();
+};
+
+sub startup ($self) {
+    $self->plugin("OpenAPI" => {
+        spec => $self->home->child('share', 'openapi.yaml'),
+        schema => 'v3',
+        render_specification => 1,
+        render_specification_for_paths => 1,
+    });
+    $self->SUPER::startup();
+}
+1;
+
+=head1 COPYRIGHT
+
+Copyright (c) 2020 by Tobias Oetiker. All rights reserved.
+
+=head1 AUTHOR
+
+S<Tobias Oetiker E<lt>tobi@oetiker.chE<gt>>
+
+=cut
+
+__DATA__
+
+@@ appdb.sql
+
+-- 1 up
+
+CREATE TABLE evnt (
+    evnt_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    evnt_name TEXT NOT NULL,
+    evnt_url TEXT NOT NULL,
+    evnt_duration_s INTEGER NOT NULL,
+    evnt_start_official_ts INTEGER NOT NULL,
+    evnt_start_first_ts INTEGER INTEGER NOT NULL,
+    evnt_start_last_ts INTEGER INTEGER NOT NULL,
+    evnt_kid_year INTEGER NOT NULL,
+    evnt_localproject_percentage DOUBLE NOT NULL,
+    evnt_grop_percentage DOUBLE NOT NULL,
+    evnt_lap_km DOUBLE
+);
+
+CREATE TABLE sex (
+    sex_id INTEGER NOT NULL PRIMARY KEY,
+    sex_name TEXT
+);
+
+INSERT INTO sex (sex_name) VALUES ('female'),('male');
+
+
+
+CREATE TABLE tracktok (
+    tracktok_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    tracktok_appid TEXT UNIQUE,
+    tracktok_pubkey TEXT
+);
+
+CREATE TABLE track (
+    track_id  INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    track_tracktok INTEGER NOT NULL REFERENCES tracktok(tracktok_id),
+    track_start_ts INTEGER NOT NULL,
+    track_duration_s INTEGER NOT NULL,
+    track_distance_km DOUBLE,
+    track_steps INTEGER
+);
+
+CREATE TABLE daso (
+    daso_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    daso_key TEXT UNIQUE,
+    daso_desc TEXT
+);
+
+INSERT INTO daso ('daso_key','daso_desc')
+    VALUES ('tracktok','TrackTok Measurement'),('self','Self Reported'),('official', 'Official Count');
+
+CREATE TABLE shirt (
+    shirt_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    shirt_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
+    shirt_name TEXT NOT NULL,
+    shirt_price DOUBLE NOT NULL
+);
+CREATE UNIQUE INDEX shirtev ON shirt(shirt_evnt,shirt_name);
+
+CREATE TABLE part (
+    part_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    part_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
+    part_given TEXT NOT NULL,
+    part_family TEXT NOT NULL,
+    part_sex INTEGER NOT NULL REFERENCES sex(sex_id),
+    part_yearofbirth INTEGER NOT NULL,
+    part_email TEXT,
+    part_email_validated_ts INTEGER,
+    part_relay BOOLEAN NOT NULL DEFAULT false,
+    part_publish BOOLEAN NOT NULL DEFAULT false,
+    part_mailinglist BOOLEAN NOT NULL DEFAULT false,
+    part_tracktok INTEGER REFERENCES tracktok(tracktok_id),
+    part_grop INTEGER REFERENCES grop(grop_id),
+    part_shirt INTEGER REFERENCES shirt(shirt_id),
+    part_shirt_address TEXT,
+    part_hash TEXT,
+    part_enroller INTEGER REFERENCES part(part_id),
+    part_distance_km DOUBLE,
+    part_distance_daso REFERENCES daso(daso_id),
+    part_create_ts INTEGER NOT NULL,
+    part_cancellation_ts INTEGER
+);
+
+CREATE UNIQUE INDEX partev ON part(part_evnt,part_email);
+
+
+CREATE TABLE spon (
+    spon_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    spon_part INTEGER REFERENCES part(part_id),
+    spon_email TEXT NOT NULL,
+    spon_name TEXT NOT NULL,
+    spon_postaladdress TEXT,
+    spon_fix DOUBLE,
+    spon_pkm DOUBLE,
+    spon_created_ts INTEGER NOT NULL,
+    spon_emailed_ts INTEGER,
+    spon_refused_ts INTEGER,
+    spon_confirmed_ts INTEGER
+);
+
+CREATE TABLE grop (
+    grop_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    grop_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
+    grop_boss INTEGER REFERENCES part(part_id),
+    grop_name TEXT NOT NULL,
+    grop_private BOOL NOT NULL default FALSE,
+    grop_money BOOL NOT NULL default FALSE,
+    grop_act_iban TEXT,
+    grop_act_address TEXT,
+    grop_project TEXT
+);
+
+CREATE UNIQUE INDEX gropev ON grop(grop_evnt,grop_name);
+CREATE UNIQUE INDEX gropevb ON grop(grop_evnt,grop_boss);
