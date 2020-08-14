@@ -1,9 +1,10 @@
-requires 'CallBackery', '>= 0.34.7';
+requires 'CallBackery', '>= 0.34.8';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';
 requires 'Mojolicious::Plugin::OpenAPI';
 requires 'YAML::XS';
 requires 'Crypt::Ed25519';
+requires 'String::Random';
 requires 'Crypt::ScryptKDF';
 requires 'Time::Piece';

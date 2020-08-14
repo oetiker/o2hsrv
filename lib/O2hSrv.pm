@@ -130,8 +130,9 @@ INSERT INTO sex (sex_name) VALUES ('female'),('male');
 
 CREATE TABLE tracktok (
     tracktok_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    tracktok_appid TEXT UNIQUE,
-    tracktok_pubkey TEXT
+    tracktok_tag TEXT UNIQUE,
+    tracktok_pubkey BLOB UNIQUE,
+    tracktok_create_ts INTEGER
 );
 
 CREATE TABLE track (

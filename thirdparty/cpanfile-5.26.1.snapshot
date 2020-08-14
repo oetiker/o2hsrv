@@ -50,10 +50,10 @@ DISTRIBUTIONS
       Term::ReadKey 0
       strict 0
       warnings 0
-  CallBackery-0.34.7
-    pathname: O/OE/OETIKER/CallBackery-0.34.7.tar.gz
+  CallBackery-0.34.8
+    pathname: O/OE/OETIKER/CallBackery-0.34.8.tar.gz
     provides:
-      CallBackery 0.034007
+      CallBackery 0.034008
       CallBackery::Config undef
       CallBackery::Controller::RpcService undef
       CallBackery::Database undef
@@ -1280,6 +1280,18 @@ DISTRIBUTIONS
       Sub::Quote 2.000001
       Text::Balanced 2.00
       perl 5.006
+  String-Random-0.30
+    pathname: S/SH/SHLOMIF/String-Random-0.30.tar.gz
+    provides:
+      String::Random 0.30
+    requirements:
+      Carp 0
+      Exporter 0
+      Module::Build 0.28
+      parent 0
+      perl 5.006_001
+      strict 0
+      warnings 0
   Sub-Exporter-0.987
     pathname: R/RJ/RJBS/Sub-Exporter-0.987.tar.gz
     provides:

@@ -213,7 +213,7 @@ has actionCfg => sub {
                 
                 die mkerror(2883,trm('access denied'))
                     unless $self->user->may('admin')
-                    or self->user->mayIEditPart($partId);
+                    or $self->user->mayIEditPart($partId);
 
                 my @OR = ();
                 if (not $self->user->may('admin') ) {

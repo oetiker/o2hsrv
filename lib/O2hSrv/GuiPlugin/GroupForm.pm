@@ -42,7 +42,7 @@ has screenOpts => sub {
         %$opts,
         # an alternate layout for this screen
         layout => {
-            class => 'qx.ui.layout.Dock',
+            class => 'qx.ui.layout.HBox',
             set => {},
         },
         # and settings accordingly
@@ -54,7 +54,6 @@ has screenOpts => sub {
                 alignY => 'top',
             },
             addProps => {
-                edge => 'west'
             }
         }
     }
