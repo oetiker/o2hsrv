@@ -55,7 +55,7 @@ has screenOpts => sub {
             container => {
                 set => {
                     maxWidth => 700,
-                    maxHeight => 600,
+                    maxHeight => 650,
                     allowShrinkX => true,
                     allowShrinkY => true,
                     alignX => 'left',
@@ -82,7 +82,7 @@ has formCfg => sub ($self) {
     my $db = $self->db;
     
     my $shirts = $db->select(
-        'shirt',[\"shirt_id AS key",\"shirt_name AS title"],{
+        'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,
         },[
             qw(shirt_id)
@@ -205,6 +205,22 @@ has formCfg => sub ($self) {
                 label => trm('Please publish my results.')
             },
         },
+        {
+            key => 'part_tracktok',
+            label => trm('TrackTok Tag'),
+            widget => 'text',
+            set => {
+                liveUpdateOnRxMatch => '^\S{4}-\S{4}$',
+                placeholder => trm('Start the TrackTok App on your Mobile to find your Tag.')
+            },
+            validator => sub ($value,$fieldName,$form) {
+                my $tti = ($self->db->select('tracktok','tracktok_id',{
+                        tracktok_tag => uc($value) })->hash // {})->{tracktok_id};
+                return trm('Unbekannter Tag') unless $tti;
+                $_[0] = $tti;
+                return "";
+            },
+        },
         $shirts->size ? (
             {
                 widget => 'header',
@@ -249,35 +265,25 @@ has actionCfg => sub {
         $args->{part_evnt} = $self->app->evntId;
         my $fieldMap = { (map { 
                 "part_".$_ => $args->{"part_".$_} 
-            } qw(given family sex yearofbirth grop relay publish
+            } qw(given evnt family sex tracktok yearofbirth grop relay publish
             shirt shirt_address)),
-            part_evnt => $self->app->evntId,
             part_enroller => $self->user->partId,
             $mode eq 'self' ? (
                 part_mailinglist => $args->{part_mailinglist}
-             ) : ()
+            ): ()
         };
         if ($type eq 'add')  {
             $fieldMap->{part_create_ts} = time;
             $metaInfo{recId} = $self->db->insert('part',$fieldMap)->last_insert_id;
         }
         else {
-            my @OR;
-            if (!$self->user->may('admin')){
-                @OR = (
-                    -or => [
-                        part_id => $self->user->partId,
-                        part_enroller => $self->user->partId,
-                    ]
-                );
-            }
+            die mkerror(5739,trm("No, you may not edit this user!"))
+                unless $self->user->mayIEditPart($args->{part_id});
+            delete $fieldMap->{part_enroller};
             my $db = $self->db;
             $db->update('part', $fieldMap,{ 
-                -and => [
-                    part_id => $args->{part_id},
-                    part_evnt => $self->app->evntId,
-                    @OR
-                ]
+                part_id => $args->{part_id},
+                part_evnt => $self->app->evntId,
             });
             die mkerror(3834,trm("Failed to update record"))
                 unless $db->query('SELECT changes() AS c')
@@ -343,12 +349,24 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} unless $id;
     return {} unless $self->user->mayIEditPart($id);
     my $db = $self->db;
-    my $data = $db->select('part','*',{
-        part_id => $id,
-        part_evnt => $self->app->evntId
-    })->hash;
-    
-    delete $data->{part_hash};
+    my $data = $db->query(<<SQL_END,$id,$self->app->evntId)->hash;
+SELECT
+    part_id,
+    part_given,
+    part_family,
+    part_sex,
+    part_yearofbirth,
+    part_relay,
+    part_publish,
+    part_mailinglist,
+    tracktok_tag as part_tracktok,
+    part_grop,
+    part_shirt,
+    part_shirt_address
+FROM part
+LEFT JOIN tracktok ON part_tracktok = tracktok_id
+WHERE part_id = ? AND part_evnt = ?
+SQL_END
     $data->{part_cancellation_ts} = localtime
         ->strptime($data->{part_cancellation_ts},"%s")
         ->strftime("%d.%m.%Y") 

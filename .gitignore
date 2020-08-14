@@ -27,7 +27,9 @@ nytprof.out
 *.o
 *.bs
 /_eumm/
-public/
+public/o2hsrv
+public/resource
+public/index.html
 /config.*
 etc/*.cfg
 etc/*.yaml

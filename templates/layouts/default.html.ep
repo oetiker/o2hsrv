@@ -1,13 +1,13 @@
-
+% my $root = '../' x $#{url_for()->path->parts};
 <!DOCTYPE html>
 <html>
 <head>
     <title><%= title %></title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="<%= url_for '/css/uikit.min.css' %>" />
-    <script src="<%= url_for '/js/uikit.min.js' %>"></script>
-    <script src="<%= url_for '/js/uikit-icons.min.js' %>"></script>
+    <link rel="stylesheet" href="<%= $root.'css/uikit.min.css' %>" />
+    <script src="<%= $root.'js/uikit.min.js' %>"></script>
+    <script src="<%= $root.'js/uikit-icons.min.js' %>"></script>
 </head>
 
 <body>

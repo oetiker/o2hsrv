@@ -106,7 +106,6 @@ has formCfg => sub {
             widget => 'checkBox',
             set => {
                 label => trm('Only you can enroll people. All email will regarding the event will go to your address.'),
-                required => true
             }
         },
         $grop_pct > 0 ? (
@@ -118,7 +117,6 @@ has formCfg => sub {
             set => {
                 label => trm('Get %1 for a group project.',
                     sprintf("%.1f%%",$grop_pct)),
-                required => true
             }
         },
         { 

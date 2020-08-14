@@ -59,6 +59,9 @@ sub _translations {
 
 has tableCfg => sub {
     my $self = shift;
+    my $shirt = $self->db->select('shirt','COUNT(*) AS c',{
+        shirt_evnt => $self->app->evntId
+    })->hash->{c};
     return [
         {
             label => trm('Id'),
@@ -107,7 +110,7 @@ has tableCfg => sub {
             label => trm('TrackTok'),
             type => 'string',
             width => '6*',
-            key => 'tracktok_key',
+            key => 'tracktok_tag',
             sortable => false,
         },
         {
@@ -138,6 +141,7 @@ has tableCfg => sub {
             key => 'daso_key',
             sortable => false,
         },
+        $shirt ? (
         {
             label => trm('Shirt'),
             type => 'string',
@@ -152,6 +156,7 @@ has tableCfg => sub {
             key => 'part_shirt_address',
             sortable => true,
         },
+        ) : (),
         {
             label => trm('Pubish'),
             type => 'string',
@@ -210,7 +215,7 @@ has actionCfg => sub ($self) {
                 enabled => false
             },
             set => {
-                height => 650,
+                height => 680,
                 width => 550
             },
             backend => {
@@ -299,6 +304,7 @@ sub WHERE {
     my $where = {
         -and => [
             "p.part_evnt" => $evnt_id,
+            "p.part_id" => { '!=' => $self->user->partId },
             -or => [
                 $adm ? () : ("p.part_enroller" => $partId),
                 $myGrop ? ("p.part_grop" => $myGrop) : (),
@@ -360,7 +366,7 @@ sub getTableData ($self,$args,$options){
         p.part_enroller,
         p.part_email_validated_ts,
         p.part_yearofbirth,
-        tracktok_appid,
+        tracktok_tag,
         grop_name,
         p.part_relay,
         shirt_name,

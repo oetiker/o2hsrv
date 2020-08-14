@@ -1,0 +1,11 @@
+{
+    "name": "O2H Anmeldesystem",
+    "short_name": "O2H AM",
+    "icons": [{
+        "src": "resource/o2hsrv/o2h33-favicon-512.png",
+        "sizes": "512x512"
+    }],
+    "background_color": "#ffffff",
+    "theme_color": "#24394e",
+    "display": "fullscreen"
+}
