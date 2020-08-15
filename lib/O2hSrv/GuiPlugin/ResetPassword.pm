@@ -271,7 +271,7 @@ sub checkToken ($self,$email,$token) {
     return 0 unless $email and $token;
     my ($slot,$sum) = split /g/,$token,2;
     return 0 if time - hex($slot)*3600*8 > 2*3600*8;
-    return $token eq $self->getToken($email,$slot);
+    return lc($token) eq lc($self->getToken($email,$slot));
 }
 
 1;

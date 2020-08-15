@@ -1,4 +1,4 @@
-requires 'CallBackery', '>= 0.34.8';
+requires 'CallBackery', '>= 0.34.9';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';

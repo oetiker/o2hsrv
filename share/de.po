@@ -623,7 +623,7 @@ msgstr "Passwort zurücksetzen"
 
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:58
 msgid "Invalid email address"
-msgstr "Ungügltige Email-Adresse"
+msgstr "Ungültige Email-Adresse"
 
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:61
 msgid "Unknown email address"

@@ -23,7 +23,7 @@ sub register ($self) {
         if (not $tag) {
             while (1) {
                 $tag = 
-                    random_regex('[A-Z23456789]{4}-[A-Z23456789]{4}');
+                    random_regex('[A-NP-Z1-9]{4}-[A-NP-Z1-9]{4}');
                 eval {
                     $c->db->insert('tracktok',{
                         tracktok_tag => $tag,
