@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-14 23:36+0200\n"
+"POT-Creation-Date: 2020-08-16 23:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -104,8 +104,8 @@ msgid "Create Admin Account"
 msgstr ""
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:198
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:319 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:326 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:164
 msgid "Save Changes"
 msgstr ""
@@ -387,6 +387,14 @@ msgstr ""
 msgid "What are you going to use the money for?"
 msgstr ""
 
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:192 lib/O2hSrv/GuiPlugin/PartForm.pm:295
+msgid "Saved"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:193 lib/O2hSrv/GuiPlugin/PartForm.pm:296
+msgid "Your changes have been saved."
+msgstr ""
+
 #: lib/O2hSrv/GuiPlugin/Part.pm:44
 msgid "search words ..."
 msgstr ""
@@ -443,11 +451,7 @@ msgstr ""
 msgid "Cancellation"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:189 lib/O2hSrv/GuiPlugin/PartForm.pm:320
-msgid "Add Participant"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/Part.pm:194
+#: lib/O2hSrv/GuiPlugin/Part.pm:189 lib/O2hSrv/GuiPlugin/Part.pm:194
 msgid "New Participant"
 msgstr ""
 
@@ -555,16 +559,20 @@ msgstr ""
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:300
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:307
 msgid "Edit Sponsor List"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:304
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:311
 msgid "Sponsor Table"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:305
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:312
 msgid "Close"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:327
+msgid "Enroll Participant"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Registration.pm:37
@@ -793,12 +801,12 @@ msgstr ""
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:214 lib/O2hSrv/GuiPlugin/Sponsor.pm:248
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:267 lib/O2hSrv/GuiPlugin/Sponsor.pm:283
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:210 lib/O2hSrv/GuiPlugin/Sponsor.pm:244
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:263 lib/O2hSrv/GuiPlugin/Sponsor.pm:279
 msgid "access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:228
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:224
 msgid "Failed delete sponsor"
 msgstr ""
 

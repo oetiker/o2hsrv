@@ -186,7 +186,7 @@ has actionCfg => sub ($self) {
 
     return [
         {
-            label => trm('Add Participant'),
+            label => trm('New Participant'),
             action => 'popup',
             addToContextMenu => false,
             name => 'AddPartForm',

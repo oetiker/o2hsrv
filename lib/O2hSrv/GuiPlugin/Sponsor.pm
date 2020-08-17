@@ -205,12 +205,8 @@ has actionCfg => sub {
                 die mkerror(4992,"You have to select a sponsor member first")
                     if not $id;
 
-                my @or = ();
-                my $partId =
-                    $self->config->{mode} eq 'part'
-                    ? $args->{parentFormData}{part_id}
-                    : $args->{parentFormData}{selection}{part_id};
-                
+                my $partId = $args->{part_id};
+                $self->log->debug(dumper $args);
                 die mkerror(2883,trm('access denied'))
                     unless $self->user->may('admin')
                     or $self->user->mayIEditPart($partId);
@@ -219,7 +215,7 @@ has actionCfg => sub {
                 if (not $self->user->may('admin') ) {
                     @OR = ( spon_part => $partId );
                 }
-                $self->db->delete('sponsor',{
+                $self->db->delete('spon',{
                     spon_id => $id, 
                     spon_refused_ts => undef,
                     @OR

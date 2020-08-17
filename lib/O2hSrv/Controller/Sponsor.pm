@@ -13,8 +13,7 @@ sub update ($self) {
     
     my $v = $self->validation;
     return $self->render(text => 'Bad CSRF token!', status => 403)
-        if $v->csrf_protect->has_error('csrf_token');
-
+    if $v->csrf_protect->has_error('csrf_token');
     $self->db->update('spon',{
         map {
             "spon_".$_ => $self->param("spon_".$_)
@@ -24,6 +23,7 @@ sub update ($self) {
     });
     $self->form;
 }
+
 sub form ($self) {
     $self->openapi->valid_input or return;
     my $spon_id = $self->validate or return;
@@ -60,7 +60,7 @@ SQL_END
             status=>200,
             template => 'sponsorRefusal',
         );
-    } 
+    }
     $self->db->update('spon',{
             spon_confirmed_ts => time,
             spon_refused_ts => undef,
@@ -69,7 +69,8 @@ SQL_END
         });
     return $self->render(
         status=>200,
-        template => 'sponsorConfirmationForm',
+        template => $self->req->method eq 'GET'
+         ? 'sponsorConfirmationForm' : 'sponsorConfirmationStatic'
     );
 }
 

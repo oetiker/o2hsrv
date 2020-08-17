@@ -41,11 +41,11 @@ has screenOpts => sub {
     return {
         %$opts,
         # an alternate layout for this screen
-        layout => {
-            class => 'qx.ui.layout.HBox',
-            set => {},
-        },
-        # and settings accordingly
+        # layout => {
+        #     class => 'qx.ui.layout.HBox',
+        #     set => {},
+        # },
+        # # and settings accordingly
         container => {
             set => {
                 maxWidth => 700,
@@ -188,7 +188,9 @@ has actionCfg => sub {
                     ->hash->{c} == 1;
         }
         return {
-            action => 'dataSaved',
+            action => 'showMessage',
+            title => trm('Saved'),
+            message => trm('Your changes have been saved.'),
             metaInfo => \%metaInfo
         };
     };

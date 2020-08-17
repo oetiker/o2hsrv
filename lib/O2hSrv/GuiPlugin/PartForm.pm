@@ -47,15 +47,15 @@ has screenOpts => sub {
         return {
             %$opts,
             # an alternate layout for this screen
-            layout => {
-                class => 'qx.ui.layout.HBox',
-                set => {},
-            },
-            # and settings accordingly
+            # layout => {
+            #     class => 'qx.ui.layout.HBox',
+            #     set => {},
+            # },
+            # # and settings accordingly
             container => {
                 set => {
                     maxWidth => 700,
-                    maxHeight => 650,
+                    maxHeight => 750,
                     allowShrinkX => true,
                     allowShrinkY => true,
                     alignX => 'left',
@@ -289,7 +289,14 @@ has actionCfg => sub {
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
         }
-        return {
+        return $mode eq 'self' ?
+        { 
+            action => 'showMessage',
+            title => trm('Saved'),
+            message => trm('Your changes have been saved.'),
+            metaInfo => \%metaInfo
+        } :
+        {
             action => 'dataSaved',
             metaInfo => \%metaInfo
         };
@@ -317,7 +324,7 @@ has actionCfg => sub {
         {
             label => $type =~ /^edit/
                ? trm('Save Changes')
-               : trm('Add Participant'),
+               : trm('Enroll Participant'),
             action => 'submit',
             key => 'save',
             actionHandler => $handler

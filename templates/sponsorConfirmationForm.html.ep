@@ -12,8 +12,11 @@
         <div  class="uk-margin">
             <label class="uk-form-label">Name</label>
             <div class="uk-form-controls">
-%= text_field 'spon_name' => $spon_name, class => 'uk-input';
+%= text_field 'spon_name' => $spon_name, class => 'uk-input'.($spon_name ? '' : ' uk-form-danger');
             </div>
+% if (not $spon_name) {
+            <div class="uk-text-meta">Dieses Feld muss ausgefuellt sein</div>
+% }
         </div>
         <div class="uk-margin uk-width-small">
             <label class="uk-form-label">Distanzunabängiger Betrag</label>
