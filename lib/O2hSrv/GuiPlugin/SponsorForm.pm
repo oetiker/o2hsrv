@@ -21,6 +21,7 @@ The Location Edit Form
 
 =cut
 
+
 has checkAccess => sub {
     my $self = shift;
     return 0 if $self->user->userId eq '__ROOT';
@@ -38,8 +39,8 @@ All the methods of L<CallBackery::GuiPlugin::AbstractForm> plus:
 
 =cut
 
-sub db {
-    shift->user->mojoSqlDb;
+sub db ($self) {
+    $self->app->database->sql->db;
 }
 
 
@@ -202,6 +203,7 @@ sub getAllFieldValues {
 }
 
 sub sendVerificationMail ($self,$spon_id) {
+    $self->log->debug("Sending mail for $spon_id");
     my $data = $self->db->query(<<SQL_END,$spon_id)->hash;
 SELECT
     spon_name,
@@ -224,6 +226,7 @@ SQL_END
     $data->{url} = $self->app->config->cfgHash->{BACKEND}{base_url}
         . "/REST/v1/sc/${spon_id}/"
         . $self->sponToken($spon_id);
+    # $self->log->debug(dumper $data);
     $self->mailer->sendMail({
         to => $data->{spon_email},
         template => 'sponcheck',
@@ -237,11 +240,13 @@ SQL_END
 }
 
 sub sponToken ($self,$spon_id) {
-    return b64_encode(
+    my $code = b64_encode(
         sha1_bytes(
             $self->app->secrets->[0].$spon_id
         ),''
     );
+    $code =~ s{[^a-zA-Z0-9]}{}g;
+    return $code;
 }
 
 1;

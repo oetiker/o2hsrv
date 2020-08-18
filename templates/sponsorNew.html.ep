@@ -1,0 +1,23 @@
+% layout 'default';
+% title 'Sponsoring Anfrage';
+    <div class="uk-text-lead uk-text-bold">Sponsoring Link: <%= $part_given.' '.$part_family %></div>
+    <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
+    <div>Wenn Sie <%= $part_given %> als Sponsor*in unterstuetzen wollen, geben sie hier ihre E-Mail Adresse an. Sie erhalten dann einen Link mit dem sie ihren Sponsorbeitrag erfassen koennen.</div>
+ 
+
+        <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">
+        <%= csrf_field %>
+        <div  class="uk-margin">
+            <label class="uk-form-label">Ihre E-Mail-Adresse</label>
+            <div class="uk-form-controls">
+%= text_field 'spon_email' => $spon_email, class => 'uk-input'.($spon_error ? ' uk-form-danger' : '');
+            </div>
+% if ($spon_error) {
+            <div class="uk-text-meta"><%= $spon_error %></div>
+% }
+        </div>
+        <div class="uk-margin">
+            <button class="uk-button uk-button-primary uk-width-1-1"><span uk-icon="icon: mail"></span> Sponsoring Link Senden</button>
+        </div>
+        </form>
+ 

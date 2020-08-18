@@ -16,6 +16,86 @@ servers:
     description: loopback access
 
 paths:
+  /go/{partId}:
+    get:
+      x-mojo-to:
+        controller: Sponsor
+        action: goForm
+      summary: |
+        get sponsoring form link
+      parameters:
+        - name: partId
+          in: path
+          required: true
+          description: participant id
+          schema:
+            type: integer
+            format: int64
+      responses:
+        200:
+          description: email form
+          content:
+            text/html:
+              schema:
+                type: string
+        401:
+          description: access denied
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+    post:
+      x-mojo-to:
+        controller: Sponsor
+        action: goEmail
+      summary: |
+        send sponsoring mail
+      parameters:
+        - name: partId
+          in: path
+          required: true
+          description: part id
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                csrf_token:
+                  type: string
+                spon_email:
+                  type: string
+              required:
+                - csrf_token
+                - spon_email
+              additionalProperties: false
+      responses:
+        200:
+          description: yes it worked
+          content:
+            text/html:
+              schema:
+                type: string
+        401:
+          description: access denied
+          content:
+            text/html:
+              schema:
+                type: string
+        403:
+          description: csrf violation
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
   /sc/{sponId}/{checkSum}/{decision}:
     get:
       x-mojo-to:
@@ -127,6 +207,12 @@ paths:
                 type: string
         401:
           description: access denied
+          content:
+            text/html:
+              schema:
+                type: string
+        403:
+          description: csrf violation
           content:
             text/html:
               schema:

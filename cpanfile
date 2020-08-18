@@ -1,4 +1,4 @@
-requires 'CallBackery', '>= 0.34.9';
+requires 'CallBackery', '>= 0.34.11';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';
@@ -8,3 +8,4 @@ requires 'Crypt::Ed25519';
 requires 'String::Random';
 requires 'Crypt::ScryptKDF';
 requires 'Time::Piece';
+requires 'LaTeX::Driver';

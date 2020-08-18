@@ -1,9 +1,15 @@
+% if ($spon_name) {
 Subject: Sponsor Anfrage von <%= $part_name %> für <%= $evnt_name %>
+% } else {
+Subject: Sponsoring Formular <%= $part_name %>
+% }
 Reply-To: <%= $part_email // $enro_email %>
 ----
-Guten Tag <%= $spon_name %>
+Guten Tag <%= $spon_name // '' %>
 
-Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:
+% if ($spon_fix or $spon_pkm) {
+    
+    Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:
 
 % if ($spon_fix) {
     <%= $spon_fix %> CHF fix
@@ -15,6 +21,10 @@ Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetra
 
 Bitte öffnen sie folgenen Link um ihren Beitrag zu bestätigen und allenfalls zu bearbeiten.
 
+% } else {
+
+Clicken sie auf den folgendn Link um ihren Sponsorbeitrag fuer <%= $part_name %> zu erfassen:
+% }
   <%= "${url}/yes" %>
 
 Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen sies uns doch bitte auch wissen indem sie auf folgenden Link klicken.
@@ -29,8 +39,9 @@ OK <%= $evnt_name %>
 <!doctype html>
 <html>
 <body>
-<p>Hallo <%= $spon_name %></p>
+<p>Hallo <%= $spon_name // '' %></p>
 
+% if ($spon_fix or $spon_pkm) {
 <p>Soeben hat <%= $part_name %> sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:</p>
 
 <ul>
@@ -45,6 +56,11 @@ OK <%= $evnt_name %>
 
 <p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um ihr Sponsoring zu bestätigen und allenfalls anzupassen.</p>
 
+% } else {
+
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um ihren Sponsoringbetrag zu erfassen.</p>
+
+% }
 <p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen sie uns das doch bitte auch wissen indem Sie <a href='<%= "$url/no" %>'>hier</a> klicken.</p>
 
 <p>Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit ihnen abgesprochen war und sie werden nichts mehr von uns hören.</p>

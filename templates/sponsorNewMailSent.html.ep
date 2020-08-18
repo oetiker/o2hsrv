@@ -1,0 +1,6 @@
+% layout 'default';
+% title 'Sponsoring Link gesendet';
+    <div class="uk-text-lead uk-text-bold">Danke, die E-Mail ist unterwegs</div>
+    <div>In ihrer Mailbox finden sie einen Link mit dem Sie ihr
+    Sponsoring fuer <%= $part_given %> erfassen koennen.
+    </div>

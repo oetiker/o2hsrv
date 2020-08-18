@@ -47,15 +47,15 @@ has screenOpts => sub {
         return {
             %$opts,
             # an alternate layout for this screen
-            # layout => {
-            #     class => 'qx.ui.layout.HBox',
-            #     set => {},
-            # },
+            layout => {
+                 class => 'qx.ui.layout.HBox',
+                 set => {},
+            },
             # # and settings accordingly
             container => {
                 set => {
-                    maxWidth => 700,
-                    maxHeight => 750,
+                    width => 700,
+                    height => 850,
                     allowShrinkX => true,
                     allowShrinkY => true,
                     alignX => 'left',
@@ -107,15 +107,16 @@ has formCfg => sub ($self) {
         $req{required} = true;
     }
     return [
-        $self->config->{type} =~ /^edit/ ? {
+        $self->config->{type} =~ /^edit/ ? ( {
             key => 'part_id',
             label => trm('PartId'),
             widget => 'text',
             set => {
                 required => true,
                 readOnly => true,
+                nativeContextMenu => true,
             },
-        } : (),
+        }) : (),
 
         {
             key => 'part_given',
@@ -221,6 +222,26 @@ has formCfg => sub ($self) {
                 return "";
             },
         },
+          $self->config->{type} =~ /^edit/ ? ( {
+                widget => 'header',
+                label => trm('Sponsor-Link'),
+                note => trm('Ask your firends to go to the following link, to commit to sponsoring you. Click to copy!'),
+                key => 'sponsor_link'
+            },
+            {
+            key => 'spon_link',
+            label => trm('SponsorLink'),
+            widget => 'text',
+            copyOnTap => true,
+            
+            set => {
+                required => false,
+                readOnly => true,
+                nativeContextMenu => true,
+            },
+        },
+        
+         ) : (),
         $shirts->size ? (
             {
                 widget => 'header',
@@ -378,6 +399,8 @@ SQL_END
         ->strptime($data->{part_cancellation_ts},"%s")
         ->strftime("%d.%m.%Y") 
         if $data->{part_cancellation_ts};
+    $data->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
+        . '/REST/v1/go/'.$data->{part_id};
     return $data;
 }
 

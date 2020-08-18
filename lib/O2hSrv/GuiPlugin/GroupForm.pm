@@ -41,15 +41,15 @@ has screenOpts => sub {
     return {
         %$opts,
         # an alternate layout for this screen
-        # layout => {
-        #     class => 'qx.ui.layout.HBox',
-        #     set => {},
-        # },
+        layout => {
+             class => 'qx.ui.layout.HBox',
+             set => {},
+        },
         # # and settings accordingly
         container => {
             set => {
-                maxWidth => 700,
-                maxHeight => 560,
+                width => 700,
+                height => 560,
                 alignX => 'left',
                 alignY => 'top',
             },

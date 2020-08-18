@@ -190,7 +190,7 @@ CREATE UNIQUE INDEX partev ON part(part_evnt,part_email);
 
 CREATE TABLE spon (
     spon_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    spon_part INTEGER REFERENCES part(part_id),
+    spon_part INTEGER NOT NULL REFERENCES part(part_id),
     spon_email TEXT NOT NULL,
     spon_name TEXT NOT NULL,
     spon_postaladdress TEXT,

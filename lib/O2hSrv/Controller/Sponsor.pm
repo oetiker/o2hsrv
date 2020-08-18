@@ -1,10 +1,78 @@
 package O2hSrv::Controller::Sponsor;
 
 use Mojo::Base 'Mojolicious::Controller',-signatures;
-use Mojo::Util qw(dumper b64_decode sha1_bytes);
+use Mojo::Util qw(dumper b64_encode sha1_bytes);
+#use O2hSrv::GuiPlugin::SponsorForm;
 use Time::Piece;
+use O2hSrv::GuiPlugin::SponsorForm;
+
 sub db ($c) {
     $c->app->database->sql->db;
+}
+
+has sponForm => sub ($self) {
+    O2hSrv::GuiPlugin::SponsorForm->new(
+        controller => $self,
+        app => $self->app,
+        log => $self->log
+    );
+};
+
+has part => sub ($self) {
+    my $pi = $self->param('partId');
+    my $ei = $self->app->evntId;
+    my $rec = $self->db->query(<<SQL_END,$pi,$ei)->hash or
+SELECT
+    part_id,
+    part_given,
+    part_family,
+    evnt_name,
+    evnt_start_official_ts
+FROM part 
+JOIN evnt ON part_evnt = evnt_id
+WHERE part_id = ? AND evnt_id = ?
+SQL_END
+    return $self->render(status => 401, text => "participant not found");
+    $rec->{evnt_date} = localtime(delete $rec->{evnt_start_official_ts})
+        ->strftime('%d.%m.%Y');
+    $self->stash(%$rec,spon_error=>'',spon_email=>'');
+    return $rec;
+};
+
+sub goForm ($self) {
+    $self->openapi->valid_input or return;
+    my $rec = $self->part or return;
+    return $self->render(
+        status=>200,
+        template => 'sponsorNew'
+    );
+}
+
+sub goEmail ($self) {
+    $self->openapi->valid_input or return;
+    my $v = $self->validation;
+    return $self->render(text => 'Bad CSRF token!', status => 403)
+        if $v->csrf_protect->has_error('csrf_token');
+    my $part = $self->part or return;
+    my $email = $self->param('spon_email');
+    if (not $email or $email !~ m{\S+\@\S+}) {
+        $self->stash(spon_email => $email, spon_error => 'Gueltige eMail notwendig');
+        return $self->render(
+            status=>200,
+            template => 'sponsorNew'
+        );
+    }
+    my $spon_id = $self->db->insert('spon',{
+        spon_name => '',
+        spon_email => $email,
+        spon_part => $part->{part_id},
+        spon_created_ts => time
+    })->last_insert_id;
+    $self->sponForm->sendVerificationMail($spon_id);
+    return $self->render(
+            status=>200,
+            template => 'sponsorNewMailSent'
+        );
 }
 
 sub update ($self) {
@@ -27,7 +95,6 @@ sub update ($self) {
 sub form ($self) {
     $self->openapi->valid_input or return;
     my $spon_id = $self->validate or return;
-
     my $rec = $self->db->query(<<SQL_END,$spon_id)->hash;
 SELECT
     spon_name,
@@ -76,11 +143,12 @@ SQL_END
 
 sub validate ($self) {
     my $spon_id = $self->param('sponId');
-    my $check = b64_decode($self->param('checkSum'));
-    if ( $check ne sha1_bytes(
+    my $check = $self->param('checkSum');
+    my $sha = b64_encode(sha1_bytes(
             $self->app->secrets->[0].$spon_id
-        )
-    ){
+        ),'');
+    $sha =~ s{[^A-Za-z0-9]}{}g;
+    if ( $check ne $sha ){
         return $self->render(
             status => 401,
             openapi => 'access denied',
