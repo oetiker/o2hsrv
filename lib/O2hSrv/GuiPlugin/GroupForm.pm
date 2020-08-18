@@ -35,29 +35,39 @@ sub db {
     shift->user->mojoSqlDb;
 }
 
-has screenOpts => sub {
-    my $self = shift;
-    my $opts = $self->SUPER::screenOpts;
-    return {
-        %$opts,
-        # an alternate layout for this screen
-        layout => {
-             class => 'qx.ui.layout.HBox',
-             set => {},
-        },
-        # # and settings accordingly
-        container => {
-            set => {
-                width => 700,
-                height => 560,
-                alignX => 'left',
-                alignY => 'top',
-            },
-            addProps => {
-            }
-        }
-    }
-};
+# has screenOpts => sub {
+#     my $self = shift;
+#     my $opts = $self->SUPER::screenOpts;
+#     if ($self->config->{mode} eq 'self') {
+#         return {
+#             %$opts,
+#             # an alternate layout for this screen
+#             layout => {
+#                  class => 'qx.ui.layout.Dock',
+#                  set => {},
+#             },
+#             # # and settings accordingly
+#             container => {
+#                 set => {
+#                     maxWidth => 700,
+#                     width => 700,
+#                     maxHeight => 850,
+#                     height => 850,
+#                     allowShrinkX => true,
+#                     allowShrinkY => true,
+#                     allowGrowX => true,
+#                     allowGrowY => true,
+#                     alignX => 'left',
+#                     alignY => 'top',
+#                 },
+#                 addProps => {
+#                     edge => 'north'
+#                 }
+#             }
+#         }
+#     }
+#     return $opts;
+# };
 
 =head2 formCfg
 
@@ -138,7 +148,7 @@ has formCfg => sub {
             widget => 'textArea',
             set => {
                 %{$showWithMonney{set}},
-                placeholder => trm('The Olten Jumpers Verein\n4600 Olten'),
+                placeholder => trm("The Olten Jumpers Verein\n4600 Olten"),
             }
         },
         {

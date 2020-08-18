@@ -40,7 +40,10 @@ has formCfg => sub {
             key => 'search',
             widget => 'text',
             set => {
-                width => 300,
+                allowGrowX => true,
+                allowShrinkX => true,
+                maxWidth => 300,
+                minWidth => 20,
                 placeholder => trm('search words ...'),
             },
         },

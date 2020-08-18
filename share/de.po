@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-16 23:36+0200\n"
+"POT-Creation-Date: 2020-08-19 01:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,13 +75,13 @@ msgstr "Passwort bestätigen"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:85
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/Users.pm:53
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:122
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:127
 msgid "Given Name"
 msgstr "Vorname"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:94
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/Users.pm:60
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:130
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:135
 msgid "Family Name"
 msgstr "Familienname"
 
@@ -104,9 +104,9 @@ msgid "Create Admin Account"
 msgstr "Admin-Konto erzeugen"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:326 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:164
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:210
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:351 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:165
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
@@ -150,17 +150,17 @@ msgid "Faild to remove user %1"
 msgstr "Das Konto %1 konnte nicht entfernt werden."
 
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:41 lib/O2hSrv/GuiPlugin/EvntForm.pm:69
-#: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/GroupForm.pm:86
-#: lib/O2hSrv/GuiPlugin/Part.pm:67 lib/O2hSrv/GuiPlugin/Shirt.pm:53
+#: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/GroupForm.pm:96
+#: lib/O2hSrv/GuiPlugin/Part.pm:70 lib/O2hSrv/GuiPlugin/Shirt.pm:53
 #: lib/O2hSrv/GuiPlugin/ShirtForm.pm:54 lib/O2hSrv/GuiPlugin/Sponsor.pm:67
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:61
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:62
 msgid "Id"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:49 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
-#: lib/O2hSrv/GuiPlugin/Group.pm:65 lib/O2hSrv/GuiPlugin/Part.pm:75
+#: lib/O2hSrv/GuiPlugin/Group.pm:65 lib/O2hSrv/GuiPlugin/Part.pm:78
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:61 lib/O2hSrv/GuiPlugin/Sponsor.pm:75
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:71
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:72
 msgid "Name"
 msgstr ""
 
@@ -272,10 +272,10 @@ msgstr "Rundenlänge (km)"
 msgid "Lap length too short"
 msgstr "Rundenlänge zu kurz"
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:198 lib/O2hSrv/GuiPlugin/GroupForm.pm:186
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:288
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:198 lib/O2hSrv/GuiPlugin/GroupForm.pm:196
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:313
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:203
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:150
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
 
@@ -283,11 +283,11 @@ msgstr "Eintrag konnte nicht aktualisiert werden."
 msgid "Boss"
 msgstr "Leiter*in"
 
-#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:202
+#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:207
 msgid "Public"
 msgstr "Öffentlich"
 
-#: lib/O2hSrv/GuiPlugin/Group.pm:86 lib/O2hSrv/GuiPlugin/GroupForm.pm:114
+#: lib/O2hSrv/GuiPlugin/Group.pm:86 lib/O2hSrv/GuiPlugin/GroupForm.pm:124
 msgid "Money"
 msgstr "Geld"
 
@@ -330,220 +330,237 @@ msgstr "Gruppe löschen"
 msgid "Do you really want to delete the selected Group?"
 msgstr "Willst du die gewählte Gruppe wirklich löschen?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:91
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:101
 msgid "Participating as a Group"
 msgstr "Als Gruppe Teilnehmen"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:93
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:103
 msgid ""
 "If you are group leader, you can register your group for participation. If "
 "you just want to participate on your own, leave this form empty."
-msgstr ""
-"Wenn du eine Gruppe leitest, kannst du hier deine Gruppe registrieren."
+msgstr "Wenn du eine Gruppe leitest, kannst du hier deine Gruppe registrieren."
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:97
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:107
 msgid "Name of your Group"
 msgstr "Gruppenname"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:105
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:115
 msgid "Private Group"
 msgstr "Private Gruppe"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:108
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:118
 msgid ""
 "Only you can enroll people. All email will regarding the event will go to "
 "your address."
 msgstr "Nur du kannst Personen in die Gruppe eintragen."
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:118
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:128
 msgid "Get %1 for a group project."
 msgstr "%1 für unser Gruppenprojekt."
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:124
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:134
 msgid "Payment and Project"
 msgstr "Zahlung und Projektbeschrieb"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:126
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:136
 msgid ""
 "You have elected to receive %1 of the proceeds generated by the members of "
 "your group for a group project. Please provide banking details as well as "
 "some information about what you intend to use the monney for."
 msgstr ""
-"Du hast angegeben, dass %1 der von den Gruppenteilnehmer*innen "
-"erlaufenen Gelder einem Gruppenprojekt zufliessen sollen. Bitte gib "
-"unten die Bankdaten und einen kurzen Projektbeschrieb an."
+"Du hast angegeben, dass %1 der von den Gruppenteilnehmer*innen erlaufenen "
+"Gelder einem Gruppenprojekt zufliessen sollen. Bitte gib unten die Bankdaten "
+"und einen kurzen Projektbeschrieb an."
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:131
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:141
 msgid "Account IBAN"
 msgstr "Konto IBAN"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:137
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:147
 msgid "Account address"
 msgstr "Konto-Adresse"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:141
-msgid "The Olten Jumpers Verein\\n4600 Olten"
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:151
+msgid ""
+"The Olten Jumpers Verein\n"
+"4600 Olten"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:146
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:156
 msgid "Group Project"
 msgstr "Gruppenprojekt"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:150
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:160
 msgid "What are you going to use the money for?"
 msgstr "Wofür soll das Geld eingesetzt werden?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:192 lib/O2hSrv/GuiPlugin/PartForm.pm:295
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:202 lib/O2hSrv/GuiPlugin/PartForm.pm:320
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:193 lib/O2hSrv/GuiPlugin/PartForm.pm:296
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:203 lib/O2hSrv/GuiPlugin/PartForm.pm:321
 msgid "Your changes have been saved."
 msgstr "Die Änderungen sind gespeichert."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:44
+#: lib/O2hSrv/GuiPlugin/Part.pm:47
 msgid "search words ..."
 msgstr "suchen ..."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:56
+#: lib/O2hSrv/GuiPlugin/Part.pm:59
 msgid "male"
 msgstr "männlich"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:57
+#: lib/O2hSrv/GuiPlugin/Part.pm:60
 msgid "female"
 msgstr "weiblich"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:82 lib/O2hSrv/GuiPlugin/PartForm.pm:138
+#: lib/O2hSrv/GuiPlugin/Part.pm:85 lib/O2hSrv/GuiPlugin/PartForm.pm:143
 msgid "Sex"
 msgstr "Geschlecht"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:89 lib/O2hSrv/GuiPlugin/PartForm.pm:156
+#: lib/O2hSrv/GuiPlugin/Part.pm:92 lib/O2hSrv/GuiPlugin/PartForm.pm:161
 msgid "Year of Birth"
 msgstr "Jahrgang"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:110
+#: lib/O2hSrv/GuiPlugin/Part.pm:113
 msgid "TrackTok"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:117 lib/O2hSrv/GuiPlugin/PartForm.pm:173
+#: lib/O2hSrv/GuiPlugin/Part.pm:120 lib/O2hSrv/GuiPlugin/PartForm.pm:178
 #, fuzzy
 msgid "Group"
 msgstr "Gruppe"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:124 lib/O2hSrv/GuiPlugin/PartForm.pm:185
+#: lib/O2hSrv/GuiPlugin/Part.pm:127 lib/O2hSrv/GuiPlugin/PartForm.pm:190
 msgid "Relay"
 msgstr "Stafette"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:131
+#: lib/O2hSrv/GuiPlugin/Part.pm:134
 msgid "Distance in km"
 msgstr "Distanz in km"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:138
+#: lib/O2hSrv/GuiPlugin/Part.pm:141
 msgid "Distance Source"
 msgstr "Datenquelle Distanzmessung"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:146
+#: lib/O2hSrv/GuiPlugin/Part.pm:149
 msgid "Shirt"
 msgstr "T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:153
+#: lib/O2hSrv/GuiPlugin/Part.pm:156
 #, fuzzy
 msgid "Shirt Address"
 msgstr "Zustelladresse T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:161
+#: lib/O2hSrv/GuiPlugin/Part.pm:164
 msgid "Pubish"
 msgstr "Veröffentlichung"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:168
+#: lib/O2hSrv/GuiPlugin/Part.pm:171
 msgid "Cancellation"
 msgstr "Abmeldung"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:189 lib/O2hSrv/GuiPlugin/Part.pm:194
+#: lib/O2hSrv/GuiPlugin/Part.pm:192 lib/O2hSrv/GuiPlugin/Part.pm:197
 msgid "New Participant"
 msgstr "Neu"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:208 lib/O2hSrv/GuiPlugin/Part.pm:213
+#: lib/O2hSrv/GuiPlugin/Part.pm:211 lib/O2hSrv/GuiPlugin/Part.pm:216
 msgid "Edit Participant"
 msgstr "Bearbeiten"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:230
+#: lib/O2hSrv/GuiPlugin/Part.pm:233
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Löschen"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:233
+#: lib/O2hSrv/GuiPlugin/Part.pm:236
 msgid ""
 "Do you really want to delete the selected Participant. This will only work "
 "if there are no other entries refering to that participant. Maybe edit the "
 "Cancellation Date instead."
 msgstr "Willst du die selektierte Anmeldung wirklich löschen?"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:254
+#: lib/O2hSrv/GuiPlugin/Part.pm:257
 msgid "Failed to remove participant"
 msgstr "Anmeldung konnte nicht gelöscht werden."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:264 lib/O2hSrv/GuiPlugin/Part.pm:269
+#: lib/O2hSrv/GuiPlugin/Part.pm:267 lib/O2hSrv/GuiPlugin/Part.pm:272
 msgid "Edit Sponsorlist"
 msgstr "Sponsorliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:112
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:116
 msgid "PartId"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:146
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:151
 msgid "Select Sex"
 msgstr "Geschlecht wählen"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:162
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:167
 msgid "expected year"
 msgstr "Jahr erwartet"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:165
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:170
 msgid "too old"
 msgstr "zu alt"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:166
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:171
 msgid "too young"
 msgstr "zu jung"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:178
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:183
 msgid "Not part of a group"
 msgstr "Nicht Teil einer Gruppe"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:188
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:193
 msgid "Runnig as part of Relay with others."
 msgstr "Teilnahme an einer Stafette"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:194
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:199
 msgid "Mailinglist"
 msgstr "Mailingliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:202
 msgid "Keep me informed about future events."
 msgstr "Bitte informiert mich über zukünftige Veranstaltungen."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:205
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:210
 msgid "Please publish my results."
 msgstr "Bitte publiziert meine Resultate."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:210
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:215
 msgid "TrackTok Tag"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:214
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:219
 msgid "Start the TrackTok App on your Mobile to find your Tag."
 msgstr "Starte die App TrackTok auf dem Handy, um deinen Tag zu sehen."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:219
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:224
 msgid "Unbekannter Tag"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:227
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:231
+msgid "Sponsor-Link"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:232
+msgid ""
+"Ask your firends to go to the following link, to commit to sponsoring you. "
+"Click to copy!"
+msgstr ""
+"Sende diesen Link an deine Bekannten damit sie dich direkt sponsern koennen. "
+"Drauf klicken zum Kopieren!"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:237
+msgid "SponsorLink"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:252
 msgid "Lauf T-Shirt Order"
 msgstr "Bestellung Lauf-T-Shirt "
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:228
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:253
 msgid ""
 "If you would like to order a tshirt to commemorate your participation in "
 "this event. Please fill in the information below. Upon request we will also "
@@ -551,43 +568,43 @@ msgid ""
 "fill in your address. Otherwise we will inform you when the tshirt is ready "
 "for pickup at Cafe Grogg in Olten."
 msgstr ""
-"Wenn du das Lauf-T-Shirt bestellen willst, fülle bitte die "
-"untenstehenden Felder aus. Du erhältst von uns eine Rechnung und eine E-Mail, "
-"sobald das Shirt im Cafe Grogg zum Abholen bereit ist. Falls wir das Shirt "
-"per Post zustellen sollen, trage auch deine Postadresse ein (Porto: 10 "
-"CHF). Shirts, die bis zum 24. August 2020 bestellt werden, werden wir noch "
-"vor dem Lauf produzieren. Die Notation <em>xWyL</em> steht für die Breite und "
-"Länge des Shirts in cm."
+"Wenn du das Lauf-T-Shirt bestellen willst, fülle bitte die untenstehenden "
+"Felder aus. Du erhältst von uns eine Rechnung und eine E-Mail, sobald das "
+"Shirt im Cafe Grogg zum Abholen bereit ist. Falls wir das Shirt per Post "
+"zustellen sollen, trage auch deine Postadresse ein (Porto: 10 CHF). Shirts, "
+"die bis zum 24. August 2020 bestellt werden, werden wir noch vor dem Lauf "
+"produzieren. Die Notation <em>xWyL</em> steht für die Breite und Länge des "
+"Shirts in cm."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:233
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:258
 msgid "Shirt Size"
 msgstr "T-Shirt-Grösse"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:239
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:264
 msgid "I need no Shirt"
 msgstr "Ich bestelle kein T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:247
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:272
 msgid "Shirt Shipping Address"
 msgstr "Zustelladresse"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:280
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:305
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:307
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:332
 msgid "Edit Sponsor List"
 msgstr "Sponsorliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:311
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:336
 msgid "Sponsor Table"
 msgstr "Sponsorliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:312
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:337
 msgid "Close"
 msgstr "Schliessen"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:327
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:352
 msgid "Enroll Participant"
 msgstr "Anmeldung speichern"
 
@@ -606,8 +623,8 @@ msgid ""
 "your mailbox for an email with your token and enter this value into the "
 "Token field."
 msgstr ""
-"Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN "
-"an. Du findest den PIN in deiner Mailbox."
+"Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN an. Du "
+"findest den PIN in deiner Mailbox."
 
 #: lib/O2hSrv/GuiPlugin/Registration.pm:58
 msgid "Step 2 - Complete the Enrolment Form"
@@ -682,8 +699,8 @@ msgid ""
 "your mailbox for an email with your token and enter this value into the "
 "Token field."
 msgstr ""
-"Gib deine E-Mail-Adresse ein und fordere mit [PIN senden] einen PIN "
-"an. Du  findest den PIN in deiner Mailbox."
+"Gib deine E-Mail-Adresse ein und fordere mit [PIN senden] einen PIN an. Du  "
+"findest den PIN in deiner Mailbox."
 
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:115
 msgid "Step 2 - Set new Password"
@@ -781,7 +798,7 @@ msgstr "T-Shirt hinzufügen"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:82
 msgid "eMail"
-msgstr ""
+msgstr "E-Mail"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:89
 msgid "CHF fix"
@@ -818,7 +835,6 @@ msgid "New Sponsor"
 msgstr "Neu"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:177
-#, fuzzy
 msgid "Edit Sponsor"
 msgstr "Bearbeiten"
 
@@ -827,37 +843,35 @@ msgid "Remove Sponsor"
 msgstr "Löschen"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:196
-#, fuzzy
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr "Willst du den gewählten Sponsor wirklich löschen?"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:210 lib/O2hSrv/GuiPlugin/Sponsor.pm:244
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:263 lib/O2hSrv/GuiPlugin/Sponsor.pm:279
-#, fuzzy
 msgid "access denied"
 msgstr "Zugriff verweigert"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:224
 msgid "Failed delete sponsor"
-msgstr ""
+msgstr "Sponsor konnte nicht geloescht werden."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:66
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:67
 msgid "Part"
 msgstr "Teilnehmer*in"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:79
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:80
 msgid "Betrag fix (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:84
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:85
 msgid "Betrag pro km (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:89
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:90
 msgid "Sponsor Contact EMail"
 msgstr "E-Mail"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:91
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:92
 msgid ""
 "When you save this form, we will send email to your sponsor, asking for "
 "confirmation of the sponsorship. There will be a link in the email message "
@@ -865,34 +879,34 @@ msgid ""
 "email or you want to collect the sponsorship money in person. Act as a proxy "
 "and enter your own email address here."
 msgstr ""
-"Wenn du dieses Formular speicherst, senden wir dem Sponsor bzw. der Sponsorin eine E-Mail, um "
-"anzufragen, ob das Sponsoring in Ordnung geht. In der Sponsoren "
-"übersicht kannst du sehen, wer das Sponsoring bestätigt hat."
+"Wenn du dieses Formular speicherst, senden wir dem Sponsor bzw. der "
+"Sponsorin eine E-Mail, um anzufragen, ob das Sponsoring in Ordnung geht. In "
+"der Sponsoren übersicht kannst du sehen, wer das Sponsoring bestätigt hat."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:95
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:96
 msgid "Email"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:103
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:104
 msgid "Custom Address for Invoice"
 msgstr "Adresse für Rechnung"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:105
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:106
 msgid ""
 "After the event, we will send an invoice to your Sponsor. We will be sending "
 "the invoice by eMail, normally it will just have the name of your sponsor "
 "printed on. But as some companies require an exact address you can use this "
 "field to specify it."
 msgstr ""
-"Nach der Veranstaltung erhält der Sponsor bzw. die Sponsorin von uns eine Rechnung. Die "
-"Rechnung versenden wir per E-Mail; in diesem Feld kann die Adresse, die auf "
-"der Rechnung steht, bearbeitet werden."
+"Nach der Veranstaltung erhält der Sponsor bzw. die Sponsorin von uns eine "
+"Rechnung. Die Rechnung versenden wir per E-Mail; in diesem Feld kann die "
+"Adresse, die auf der Rechnung steht, bearbeitet werden."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:109
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:110
 msgid "Address"
 msgstr "Adresse"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:113
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:114
 msgid ""
 "Dr. Peter Marx\n"
 "Director\n"
@@ -901,25 +915,25 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:129
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:130
 msgid "Access denied"
 msgstr "Zugriff verweigert"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:135
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:136
 msgid "The sponsor amount is missing."
-msgstr "Das Sponsorkonto fehlt."
+msgstr "Der Sponsorbetrag fehlt."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:165
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166
 msgid "Add Sponsor"
 msgstr "Konto hinzufügen"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:167
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
 msgstr ""
-"Wir werden dem Sponsoren bzw. der Sponsorin eine E-Mail senden, um anzufragen, ob das Sponsoring "
-"so in Ordnung ist. OK?"
+"Wir werden dem Sponsoren bzw. der Sponsorin eine E-Mail senden, um "
+"anzufragen, ob das Sponsoring so in Ordnung ist. OK?"
 
 #: lib/O2hSrv/Model/Email.pm:103
 msgid "Failed to send mail to %1"
