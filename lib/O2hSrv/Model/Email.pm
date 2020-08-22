@@ -68,28 +68,44 @@ sub sendMail ($self,$cfg) {
                     // $self->app->config->cfgHash->{BACKEND}{sender_address},
             ],
             attributes  => {
-                content_type => "multipart/alternative",
+                content_type => "multipart/mixed",
             },
             parts => [
                 Email::MIME->create(
-                    attributes => {
-                        content_type => "text/plain",
-                        disposition  => "inline",
-                        encoding     => "quoted-printable",
-                        charset      => "UTF-8",
+                    attributes  => {
+                        content_type => "multipart/alternative",
                     },
-                    body_str => $in->{text},
+                    parts => [
+                        Email::MIME->create(
+                            attributes => {
+                                content_type => "text/plain",
+                                disposition  => "inline",
+                                encoding     => "quoted-printable",
+                                charset      => "UTF-8",
+                            },
+                            body_str => $in->{text},
+                        ),
+                        Email::MIME->create(
+                            attributes => {
+                                content_type => "text/html",
+                                disposition  => "inline",
+                                encoding     => "quoted-printable",
+                                charset      => "UTF-8",
+                            },
+                            body_str => $in->{html},
+                        )
+                    ]
                 ),
-                Email::MIME->create(
+                map {
+                   Email::MIME->create(
                     attributes => {
-                        content_type => "text/html",
-                        disposition  => "inline",
                         encoding     => "quoted-printable",
-                        charset      => "UTF-8",
+                        %{$_->{attributes}},
                     },
-                    body_str => $in->{html},
-                )
-            ]
+                    body =>  $_->{body}
+                   );
+                } @{$cfg->{attachements}//[]}
+            ],
         );
         my %MT;
         if ($self->mailTransport) {

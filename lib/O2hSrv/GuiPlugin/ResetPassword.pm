@@ -214,7 +214,7 @@ sub createAction ($self,$args) {
     };
 }
 
-has mailer => sub ($self) {
+sub mailer ($self) {
     O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
 };
 

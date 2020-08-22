@@ -40,23 +40,30 @@ SQL_END
 };
 
 sub goForm ($self) {
-    $self->openapi->valid_input or return;
+    #$self->openapi->valid_input or return;
     my $rec = $self->part or return;
-    return $self->render(
+    $self->stash(
+        step2 => $self->app->config->cfgHash->{BACKEND}{base_url}.'/REST/v1/go/'.$rec->{part_id},
+    );
+    return  $self->render(
         status=>200,
-        template => 'sponsorNew'
+        template => 'sponsorNew',
     );
 }
 
 sub goEmail ($self) {
     $self->openapi->valid_input or return;
-    my $v = $self->validation;
-    return $self->render(text => 'Bad CSRF token!', status => 403)
-        if $v->csrf_protect->has_error('csrf_token');
+    # my $v = $self->validation;
+    # return $self->render(text => 'Bad CSRF token!', status => 403)
+    #     if $v->csrf_protect->has_error('csrf_token');
     my $part = $self->part or return;
     my $email = $self->param('spon_email');
     if (not $email or $email !~ m{\S+\@\S+}) {
-        $self->stash(spon_email => $email, spon_error => 'Gueltige eMail notwendig');
+        $self->stash(
+            spon_email => $email, 
+            spon_error => 'Gueltige eMail notwendig',
+            step2 => "",
+        );
         return $self->render(
             status=>200,
             template => 'sponsorNew'

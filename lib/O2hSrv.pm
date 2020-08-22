@@ -48,6 +48,9 @@ has config => sub ($self) {
     $s->{properties}{base_url} = {
         type => 'string'
     };
+    $s->{properties}{latex} = {
+        type => 'string'
+    };
 
     unshift @{$config->pluginPath}, __PACKAGE__.'::GuiPlugin';
     return $config;
@@ -79,6 +82,10 @@ has userObject => sub ($self) {
 };
 
 sub startup ($self) {
+    $self->routes->get('/:partId' => [ partId => qr/\d+/ ])->to(
+        controller => 'Sponsor',
+        action => 'goForm'
+    );
     $self->plugin("OpenAPI" => {
         spec => $self->home->child('share', 'openapi.yaml'),
         schema => 'v3',
@@ -205,7 +212,7 @@ CREATE TABLE spon (
 CREATE TABLE grop (
     grop_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     grop_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
-    grop_boss INTEGER REFERENCES part(part_id),
+    grop_boss INTEGER NOT NULL REFERENCES part(part_id),
     grop_name TEXT NOT NULL,
     grop_private BOOL NOT NULL default FALSE,
     grop_money BOOL NOT NULL default FALSE,
@@ -216,3 +223,27 @@ CREATE TABLE grop (
 
 CREATE UNIQUE INDEX gropev ON grop(grop_evnt,grop_name);
 CREATE UNIQUE INDEX gropevb ON grop(grop_evnt,grop_boss);
+
+-- 2 up
+
+CREATE TABLE invo (
+    invo_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    invo_type TEXT NOT NULL,
+    invo_create_ts INTEGER NOT NULL,
+    invo_storno_ts INTEGER,
+    invo_replaced_by_invo INTEGER REFERENCES invo(invo_id)
+);
+
+CREATE TABLE paid (
+    paid_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    paid_invo INTEGER NOT NULL REFERENCES invo(invo_id),
+    paid_create_ts INTEGER NOT NULL,
+    paid_origin TEXT NOT NULL,
+    paid_amount DOUBLE NOT NULL,
+    paid_fee DOUBLE NOT NULL,
+    paid_meta_json TEXT,
+    paid_comment TEXT
+);
+
+ALTER TABLE part ADD part_invo INTEGER REFERENCES invo(invo_id);
+ALTER TABLE spon ADD spon_invo INTEGER REFERENCES invo(invo_id);

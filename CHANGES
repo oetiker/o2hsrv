@@ -1,7 +1,8 @@
-0.1.2 2020-08-19 01:16:02 +0200 Tobias Oetiker <tobi@oetiker.ch>
-
+0.1.2 2020-08-19 01:19:09 +0200 Tobias Oetiker <tobi@oetiker.ch>
+ - relax number fields
  - add sponsor link
  - update layout
+ - update templates
 
 0.1.1 2020-08-17 20:36:33 +0200 Tobias Oetiker <tobi@oetiker.ch>
 

@@ -67,12 +67,9 @@ paths:
             schema:
               type: object
               properties:
-                csrf_token:
-                  type: string
                 spon_email:
                   type: string
               required:
-                - csrf_token
                 - spon_email
               additionalProperties: false
       responses:

@@ -5,6 +5,8 @@ use CallBackery::Exception qw(mkerror);
 use Mojo::JSON qw(true false);
 use Mojo::Util qw(dumper);
 use Time::Piece;
+use O2hSrv::Model::InvoiceShirt;
+use O2hSrv::Model::Email;
 
 =head1 NAME
 
@@ -27,6 +29,9 @@ has checkAccess => sub ($self) {
 
 has evntId => sub ($self) {
     $self->app->config->cfgHash->{BACKEND}{evnt_id};
+};
+
+has iv => sub ($self) {
 };
 
 =head1 METHODS
@@ -84,7 +89,12 @@ Returns a Configuration Structure for the Location Entry Form.
 
 has formCfg => sub ($self) {
     my $db = $self->db;
-    
+    my $id = $self->args && $self->args->{selection}{part_id}
+     // $self->user->partId;
+    my $gotIv = ($db->select('part','part_invo',{
+        part_id => $id
+    })->hash // {})->{part_invo};
+
     my $shirts = $db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,
@@ -165,7 +175,7 @@ has formCfg => sub ($self) {
             },
             validator => sub ($value,$fieldName,$form) {
                 return trm('expected year')
-                    unless $value =~ /^[12]\d{3}$/;
+                    unless $value =~ s/^\s*([12]\d{3})\s*$/$1/;
                 my $age = localtime->year - $value;
                 return trm('too old') if $age > 106;
                 return trm('too young') if $age < 0;
@@ -219,6 +229,7 @@ has formCfg => sub ($self) {
                 placeholder => trm('Start the TrackTok App on your Mobile to find your Tag.')
             },
             validator => sub ($value,$fieldName,$form) {
+                $value =~ s/^\s*(\S+)\s*$/$1/;
                 my $tti = ($self->db->select('tracktok','tracktok_id',{
                         tracktok_tag => uc($value) })->hash // {})->{tracktok_id};
                 return trm('Unbekannter Tag') unless $tti;
@@ -254,9 +265,21 @@ has formCfg => sub ($self) {
                 key => 'shirttitle'
             },
             {
+                key => 'shirt_name',
+                label => trm('Shirt Size'),
+                widget => 'text',
+                set => {
+                    readOnly => true,
+                    visibility => $gotIv ? 'visible' : 'excluded',
+                },
+            },
+            {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),
                 widget => 'selectBox',
+                set => {
+                    visibility => $gotIv ? 'excluded' : 'visible'
+                },
                 cfg => {
                     structure => [
                         {
@@ -272,6 +295,7 @@ has formCfg => sub ($self) {
                 label => trm('Shirt Shipping Address'),
                 widget => 'textArea',
                 set => {
+                    readOnly => $gotIv ? true : false,
                     placeholder => "Maria Muster\nBeispielstrass 42\n3432 Example"
                 }
             } ) : (),
@@ -282,11 +306,13 @@ has actionCfg => sub {
     my $self = shift;
     my $type = $self->config->{type} // 'add';
     my $mode = $self->config->{mode};
-    
+   
     my $handler = sub {
         my $self = shift;
         my $args = shift;
         my %metaInfo;
+        my $db = $self->db;
+        my $gotIv;
         $args->{part_evnt} = $self->app->evntId;
         my $fieldMap = { (map { 
                 "part_".$_ => $args->{"part_".$_} 
@@ -297,15 +323,24 @@ has actionCfg => sub {
                 part_mailinglist => $args->{part_mailinglist}
             ): ()
         };
+
         if ($type eq 'add')  {
             $fieldMap->{part_create_ts} = time;
-            $metaInfo{recId} = $self->db->insert('part',$fieldMap)->last_insert_id;
+            $args->{part_id} = $metaInfo{recId} = 
+                $db->insert('part',$fieldMap)->last_insert_id;
         }
         else {
             die mkerror(5739,trm("No, you may not edit this user!"))
                 unless $self->user->mayIEditPart($args->{part_id});
             delete $fieldMap->{part_enroller};
-            my $db = $self->db;
+            
+            if ($gotIv = $db->select('part','part_invo',{
+                part_id => $args->{part_id}
+            })->hash->{part_invo}){
+                delete $fieldMap->{part_shirt};
+                delete $fieldMap->{part_shirt_address};
+            }
+
             $db->update('part', $fieldMap,{ 
                 part_id => $args->{part_id},
                 part_evnt => $self->app->evntId,
@@ -314,9 +349,12 @@ has actionCfg => sub {
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
         }
+        
+        $self->confirmMail($args->{part_id});
+
         return $mode eq 'self' ?
         { 
-            action => 'showMessage',
+            action => 'dataSaved',
             title => trm('Saved'),
             message => trm('Your changes have been saved.'),
             metaInfo => \%metaInfo
@@ -328,7 +366,8 @@ has actionCfg => sub {
     };
 
     return [
-        $mode eq 'self' ? {
+        $mode eq 'self' ? (
+        {
             label => trm('Edit Sponsor List'),
             action => 'popup',
             key => 'sponsor',
@@ -345,7 +384,38 @@ has actionCfg => sub {
                     mode => 'part'
                 }
             }
-        } : (),
+        },
+        # {
+        #     label => trm('Invoice'),
+        #     action => 'download',
+        #     key => 'invoice',
+        #     actionHandler => sub ($self,$args) {
+        #         my $partId = $args->{part_id};
+        #         die mkerror(5739,trm("No, you may not access this user!"))
+        #             unless $self->user->mayIEditPart($partId);
+        #         my $iv = O2hSrv::Model::InvoiceShirt->new(
+        #             app => $self->app,
+        #             log => $self->log,
+        #             partId => $partId,
+        #         );
+        #         my $asset = Mojo::Asset::Memory->new;
+        #         $asset->add_chunk($iv->getPdf);
+        #         return {
+        #             asset => $asset,
+        #             type => 'application/pdf',
+        #             filename => localtime->strftime(    ('tshirt-invoice-%Y-%m-%d-%H-%M-%S.pdf')
+        #             )
+        #         }
+        #     },
+
+        #     backend => {
+        #         plugin => 'Sponsor',
+        #         config => {
+        #             mode => 'part'
+        #         }
+        #     }
+        # }
+        ) : (),
         {
             label => $type =~ /^edit/
                ? trm('Save Changes')
@@ -388,26 +458,98 @@ SELECT
     part_family,
     part_sex,
     part_yearofbirth,
-    part_relay,
+    part_relay, 
     part_publish,
     part_mailinglist,
+    shirt_name,
     tracktok_tag as part_tracktok,
     part_grop,
     part_shirt,
     part_shirt_address
 FROM part
 LEFT JOIN tracktok ON part_tracktok = tracktok_id
+LEFT JOIN shirt ON part_shirt = shirt_id
 WHERE part_id = ? AND part_evnt = ?
 SQL_END
-    $data->{part_cancellation_ts} = localtime
-        ->strptime($data->{part_cancellation_ts},"%s")
+    $data->{part_cancellation_ts} = localtime($data->{part_cancellation_ts})
         ->strftime("%d.%m.%Y") 
         if $data->{part_cancellation_ts};
     $data->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
-        . '/REST/v1/go/'.$data->{part_id};
+        . '/'.$data->{part_id} if $data->{part_id};
     return $data;
 }
 
+sub mailer ($self) {
+    O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
+}
+
+sub confirmMail ($self,$partId) {
+    my $db = $self->db;
+    my $rec = $db->query(<<SQL_END,$partId)->hash;
+SELECT
+    pe.part_given AS enroller_given,
+    pe.part_family AS enroller_family,
+    pe.part_email AS enroller_email,
+    invo_create_ts,
+    shirt_name,
+    pp.part_id,
+    pp.part_shirt_address,
+    pp.part_given,
+    pp.part_family,
+    pp.part_yearofbirth,
+    sex_name,
+    pp.part_email,
+    evnt_name,
+    pp.part_relay,
+    pp.part_mailinglist,
+    pp.part_publish,
+    grop_name,
+    pp.part_create_ts,
+    tracktok_tag
+FROM part AS pp
+JOIN evnt ON pp.part_evnt = evnt_id
+JOIN sex ON pp.part_sex = sex_id
+LEFT JOIN invo ON pp.part_invo = invo_id
+LEFT JOIN grop ON pp.part_grop = grop_id
+LEFT JOIN shirt ON pp.part_shirt = shirt_id
+LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
+LEFT JOIN tracktok ON pp.part_tracktok = tracktok_id
+WHERE pp.part_id = ?
+SQL_END
+    for my $key (keys %$rec) {
+        next unless $key =~ /_ts$/;
+        $rec->{$key} = localtime($rec->{$key})
+            ->strftime("%d.%m.%Y %H:%M") if $rec->{$key};
+    }
+    my @attachements;
+    if ($rec->{shirt_name} and not $rec->{invo_create_ts}){
+        my $iv = O2hSrv::Model::InvoiceShirt->new(
+          app => $self->app,
+          log => $self->log,
+          partId => $partId,
+        );
+        push @attachements, {
+            attributes => {
+                name => localtime->strftime(
+                    'tshirt-'.$partId.'-%Y-%m-%d-%H-%M-%S.pdf'),
+                content_type => "application/pdf",
+                encoding => 'base64'
+            },
+            body => $iv->getPdf
+        };
+    }
+    $rec->{spon_link} = 
+        $self->app->config->cfgHash->{BACKEND}{base_url}
+        . '/'.$rec->{part_id};
+    $self->log->debug(dumper $rec);
+    $self->mailer->sendMail({
+        to => $rec->{enroller_email} 
+            // $rec->{part_email},
+        template => 'part',
+        args => $rec,
+        attachements => \@attachements,
+    });
+}
 
 1;
 __END__

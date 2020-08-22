@@ -198,7 +198,7 @@ has actionCfg => sub {
                     ->hash->{c} == 1;
         }
         return {
-            action => 'showMessage',
+            action => 'dataSaved',
             title => trm('Saved'),
             message => trm('Your changes have been saved.'),
             metaInfo => \%metaInfo

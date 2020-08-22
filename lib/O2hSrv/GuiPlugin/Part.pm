@@ -130,26 +130,26 @@ has tableCfg => sub {
             key => 'part_relay',
             sortable => false,
         },
-        {
-            label => trm('Distance in km'),
-            type => 'string',
-            width => '6*',
-            key => 'part_distance_km',
-            sortable => false,
-        },
-        {
-            label => trm('Distance Source'),
-            type => 'string',
-            width => '6*',
-            key => 'daso_key',
-            sortable => false,
-        },
+        # {
+        #     label => trm('Distance in km'),
+        #     type => 'string',
+        #     width => '6*',
+        #     key => 'part_distance_km',
+        #     sortable => false,
+        # },
+        # {
+        #     label => trm('Distance Source'),
+        #     type => 'string',
+        #     width => '6*',
+        #     key => 'daso_key',
+        #     sortable => false,
+        # },
         $shirt ? (
         {
             label => trm('Shirt'),
             type => 'string',
             width => '6*',
-            key => 'shirt',
+            key => 'shirt_name',
             sortable => false,
         },
         {
@@ -164,16 +164,16 @@ has tableCfg => sub {
             label => trm('Pubish'),
             type => 'string',
             width => '6*',
-            key => 'part_published',
+            key => 'part_publish',
             sortable => true,
         },
-        {
-            label => trm('Cancellation'),
-            type => 'string',
-            width => '6*',
-            key => 'part_cancellation_ts',
-            sortable => true,
-        },
+        # {
+        #     label => trm('Cancellation'),
+        #     type => 'string',
+        #     width => '6*',
+        #     key => 'part_cancellation_ts',
+        #     sortable => true,
+        # },
      ]
 };
 
