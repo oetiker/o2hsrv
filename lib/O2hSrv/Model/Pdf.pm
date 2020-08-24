@@ -5,7 +5,7 @@ use Mojo::Template;
 use Mojo::Util qw(dumper encode);
 use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
-
+use LaTeX::Encode;
 
 
 has app => sub {
@@ -43,9 +43,13 @@ has db => sub ($self) {
 };
 
 sub getPdf ($self) {
+    my $args = $self->args;
+    for my $key (keys %$args){
+        $args->{$key} = latex_encode($args->{$key});
+    }
     my $tex = $self->mt->render_file(
         $self->home->child('templates',$self->template.'.tex.ep'),
-    $self->args);
+    $args);
     $self->log->debug($tex);
     $tex=encode('utf-8',$tex);
     my $pdf;

@@ -82,6 +82,7 @@ has userObject => sub ($self) {
 };
 
 sub startup ($self) {
+    unshift @{$self->commands->namespaces},  __PACKAGE__.'::Command';
     $self->routes->get('/:partId' => [ partId => qr/\d+/ ])->to(
         controller => 'Sponsor',
         action => 'goForm'

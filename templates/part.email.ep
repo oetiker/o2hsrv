@@ -1,4 +1,4 @@
-Subject: Anmeldebebestätung für <%= $part_given %> <%= $part_family %>
+Subject: Anmeldebestätung für <%= $part_given %> <%= $part_family %>
 ----
 <%= $evnt_name %>
 
@@ -24,13 +24,12 @@ Datum der Anmeldung: <%= $part_create_ts %>
 
 Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf https://www.o2h.ch/spon.de.html
 
-Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
+Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
 
-% if ($shirt_name) {
-Du hast das T-Shirt "<%= $shirt_name %>" bestellt.
-
+% if ($shirt_name) { # the slash on the next line is to drop the newline
+Du hast das T-Shirt "<%= $shirt_name %>" bestellt. \
 %   if (not $invo_create_ts) {
-Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend damit wir den Druck in auftrag geben können.
+Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.
 %   } else {
 Die Rechnung für das T-Shirt wurde mit E-Mail vom <%= $invo_create_ts %> zugestellt.
 %   }
@@ -62,7 +61,7 @@ tr:hover {background-color: #ddd;}
 </style>
 </head>
 <body>
-<h1>Anmeldebebestätung</h1>
+<h1>Anmeldebestätung</h1>
 <h2><%= $evnt_name %></h2>
 
 <p>Guten Tag <%= $enroller_given // $part_given %></p>
@@ -87,15 +86,14 @@ tr:hover {background-color: #ddd;}
 
 <p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://www.o2h.ch/spon.de.html">Tipps zusammengestellt</a>.</p>
 
-<p>Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
+<p>Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
 
 % if ($shirt_name) {
-<p>Du hast das T-Shirt "<%= $shirt_name %>" bestellt.</p>
-
+<p>Du hast das T-Shirt "<%= $shirt_name %>" bestellt.
 %   if (not $invo_create_ts) {
-<p>Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend damit wir den Druck in auftrag geben können.</p>
+Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.</p>
 %   } else {
-<p>Die Rechnung für das T-Shirt haben wir dir mir mit der E-Mail vom <%= $invo_create_ts %> zugestellt.</p>
+Die Rechnung für das T-Shirt haben wir dir mir mit der E-Mail vom <%= $invo_create_ts %> zugestellt.</p>
 %   }
 % }
 

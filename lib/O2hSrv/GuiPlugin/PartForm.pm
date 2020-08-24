@@ -41,7 +41,7 @@ All the methods of L<CallBackery::GuiPlugin::AbstractForm> plus:
 =cut
 
 sub db ($self) {
-    $self->user->mojoSqlDb;
+    $self->app->database->sql->db;
 }
 
 

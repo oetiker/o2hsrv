@@ -9,3 +9,4 @@ requires 'String::Random';
 requires 'Crypt::ScryptKDF';
 requires 'Time::Piece';
 requires 'LaTeX::Driver';
+requires 'LaTeX::Encode';

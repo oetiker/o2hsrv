@@ -101,6 +101,14 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
+  Carp-Always-0.16
+    pathname: F/FE/FERREIRA/Carp-Always-0.16.tar.gz
+    provides:
+      Carp::Always 0.16
+    requirements:
+      Carp 0
+      ExtUtils::MakeMaker 0
+      perl 5.006
   Class-Accessor-0.51
     pathname: K/KA/KASEI/Class-Accessor-0.51.tar.gz
     provides:
@@ -933,6 +941,19 @@ DISTRIBUTIONS
       Test::More 0.88
       parent 0
       perl 5.008005
+  LaTeX-Encode-0.092.0
+    pathname: E/EI/EINHVERFR/LaTeX-Encode-0.092.0.tar.gz
+    provides:
+      LaTeX::Encode 0.092
+    requirements:
+      Carp::Always 0
+      ExtUtils::MakeMaker 0
+      Getopt::Long 0
+      HTML::Entities 0
+      Pod::LaTeX 0
+      Pod::Usage 0
+      Readonly 0
+      Test::More 0
   Locale-PO-0.27
     pathname: C/CO/COSIMO/Locale-PO-0.27.tar.gz
     provides:
@@ -1336,6 +1357,17 @@ DISTRIBUTIONS
       strict 0
       vars 0
       warnings 0
+  Pod-LaTeX-0.61
+    pathname: T/TJ/TJENNESS/Pod-LaTeX-0.61.tar.gz
+    provides:
+      Pod::LaTeX 0.61
+    requirements:
+      Pod::Find 0
+      Pod::ParseUtils 0.3
+      Pod::Parser 0
+      Pod::Select 0
+      Test::More 0
+      if 0
   Readonly-2.05
     pathname: S/SA/SANKO/Readonly-2.05.tar.gz
     provides:
