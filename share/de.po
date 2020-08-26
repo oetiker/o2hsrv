@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-26 13:39+0200\n"
+"POT-Creation-Date: 2020-08-26 15:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -923,15 +923,15 @@ msgstr ""
 "Wir werden dem Sponsoren bzw. der Sponsorin eine E-Mail senden, um "
 "anzufragen, ob das Sponsoring so in Ordnung ist. OK?"
 
-#: lib/O2hSrv/Model/Email.pm:119
+#: lib/O2hSrv/Model/Email.pm:125
 msgid "Failed to send mail to %1"
 msgstr "Mail an %1 konnte nicht gesendet werden."
 
-#~ msgid "Distance in km"
-#~ msgstr "Distanz in km"
+#~ msgid "Cancellation"
+#~ msgstr "Abmeldung"
 
 #~ msgid "Distance Source"
 #~ msgstr "Datenquelle Distanzmessung"
 
-#~ msgid "Cancellation"
-#~ msgstr "Abmeldung"
+#~ msgid "Distance in km"
+#~ msgstr "Distanz in km"

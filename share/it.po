@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-24 14:09+0200\n"
+"POT-Creation-Date: 2020-08-26 15:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -886,6 +886,6 @@ msgid ""
 "amount if you continue now."
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:119
+#: lib/O2hSrv/Model/Email.pm:125
 msgid "Failed to send mail to %1"
 msgstr ""
