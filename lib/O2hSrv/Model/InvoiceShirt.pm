@@ -53,8 +53,6 @@ SQL_END
         $tx->commit;
     }
     $rec->{invo_create_ts} = localtime($rec->{invo_create_ts})->strftime("%d.%m.%Y");
-    $rec->{part_shirt_address} =~ s{\n}{\\\\}g
-        if $rec->{part_shirt_address};
     my $id = $rec->{invo_id};
     my $ref = ('0' x (26 - length($id))) 
         . $id.$self->esrChecksum($id);

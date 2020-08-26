@@ -45,22 +45,25 @@ has db => sub ($self) {
 sub getPdf ($self) {
     my $args = $self->args;
     for my $key (keys %$args){
+        next unless $args->{$key};
         $args->{$key} = latex_encode($args->{$key});
+        $args->{$key} =~ s{\n}{\\\\}g
     }
     my $tex = $self->mt->render_file(
         $self->home->child('templates',$self->template.'.tex.ep'),
     $args);
-    $self->log->debug($tex);
     $tex=encode('utf-8',$tex);
     my $pdf;
     my $drv = LaTeX::Driver->new(
         paths => {
             lualatex => $self->latex,
         },
+        # DEBUG => 1,
+        # cleanup => 'none',
         source  => \$tex,
         output  => \$pdf,
         format  => 'pdf(lualatex)',
-        texinputs => $self->home->child('share/tex'),
+        texinputs => [$self->home->child('share/tex')],
     );
     my $ok    = eval {
         $drv->run;

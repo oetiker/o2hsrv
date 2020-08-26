@@ -5,6 +5,8 @@
         icon=swiss-cross,
         billinginfo=false,
         separate=symbol,
+        sep-iban=4,
+        sep-reference=-5,
 ]{qrbill}
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
 \usepackage[ngerman]{babel}
@@ -33,7 +35,7 @@ anmeldung@o2h.ch
 \vspace{2ex}
 \hspace*{0.6\textwidth}\begin{minipage}{0.3\textwidth}
 <%= $part_given.' '.$part_family %>\\\\
-<%= $part_email %>
+<%= $part_email//'' %>
 \end{minipage}
 
 \vspace{4ex}

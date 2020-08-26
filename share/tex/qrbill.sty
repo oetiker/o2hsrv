@@ -38,7 +38,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \RequirePackage{expl3}
-\ProvidesExplPackage{qrbill}{2020/08/23}{1.02}{
+\ProvidesExplPackage{qrbill}{2020/08/25}{1.02}{
   Template for QR-bills based on the Swiss Payment Standards
 }
 \RequirePackage{iftex}
@@ -132,6 +132,14 @@
   ,
   separate / false .code:n = {\bool_gset_false:N \g__qrbill_separateinfo_bool},
   separate .initial:n = text,
+  sep-iban .int_gset:N = \g__qrbill_ibansep_int,
+  sep-iban .initial:n = 0,
+  ibanseperator .tl_gset:N = \g__qrbill_ibansep_tl,
+  ibanseperator  .initial:n = {\,},
+  sep-reference .int_gset:N = \g__qrbill_referencesep_int,
+  sep-reference .initial:n = 0,
+  referenceseperator .tl_gset:N = \g__qrbill_referencesep_tl,
+  referenceseperator .initial:n = {\,}
 }
 
 \ProcessKeysOptions{qrbill}
@@ -228,14 +236,16 @@
         \vbox_to_ht:nn {56mm}{
           {\qrbill_headingR_font:\qrbillaccountname\par}
           {
-            \qrbill_valueR_font:\tl_use:c {l_qrbill_data_Account_tl}\par
+            \qrbill_valueR_font:
+            \__qrbill_sep_tl:nV {iban} \l_qrbill_data_Account_tl\par
             \qrbill_insert_address:N \g__qrbill_creditorprefix_tl
             \par\vskip\baselineskip
           }
           \tl_if_empty:NF \l_qrbill_data_Reference_tl {
             {\qrbill_headingR_font:\qrbillreferencename\par}
             {
-              \qrbill_valueR_font:\tl_use:c {l_qrbill_data_Reference_tl}
+              \qrbill_valueR_font:
+              \__qrbill_sep_tl:nV {reference} \l_qrbill_data_Reference_tl
               \par\vskip\baselineskip
             }
           }
@@ -314,13 +324,15 @@
           \par\nointerlineskip
           {\qrbill_headingP_font:\qrbillaccountname\par}
           {
-            \qrbill_valueP_font:\tl_use:c {l_qrbill_data_Account_tl}\par
+            \qrbill_valueP_font:
+            \__qrbill_sep_tl:nV {iban} \l_qrbill_data_Account_tl \par
             \qrbill_insert_address:N \g__qrbill_creditorprefix_tl
             \par\vskip\baselineskip
           }
           \tl_if_empty:NF \l_qrbill_data_Reference_tl {
             {\qrbill_headingP_font:\qrbillreferencename\par}
-            {\qrbill_valueP_font:\tl_use:c {l_qrbill_data_Reference_tl}
+            {\qrbill_valueP_font:
+              \__qrbill_sep_tl:nV {reference} \l_qrbill_data_Reference_tl
               \par\vskip\baselineskip}
           }
           \exp_args:Nf \tl_if_empty:nF  {
@@ -454,6 +466,35 @@
         }
       }
 }
+
+\cs_new:Nn \__qrbill_sep_tl:nn {
+\int_compare:nTF  {\int_use:c {g__qrbill_#1sep_int} = 0} {
+#2
+}{
+\str_set:Nn \l_tmpa_str {#2}
+\int_compare:nT {\int_use:c  {g__qrbill_#1sep_int} < 0} {
+\tl_reverse:N \l_tmpa_str
+}
+\int_set:Nn \l_tmpb_int {\int_abs:n {\int_use:c {g__qrbill_#1sep_int}}}
+\int_set:Nn \l_tmpa_int {1}
+\tl_clear:N \l_tmpa_tl
+\int_while_do:nn {\l_tmpa_int < \str_count:N \l_tmpa_str} {
+\tl_put_right:Nx \l_tmpa_tl {
+\str_range:Nnn \l_tmpa_str {\l_tmpa_int} {\l_tmpa_int + \l_tmpb_int-1}
+}
+\int_add:Nn \l_tmpa_int {\l_tmpb_int}
+\tl_put_right:Nn \l_tmpa_tl {{\tl_use:c {g__qrbill_#1sep_tl}}}
+}
+\tl_put_right:Nx \l_tmpa_tl {
+\str_range:Nnn \l_tmpa_str {\l_tmpa_int} {\str_count:N \l_tmpa_str}
+}
+\int_compare:nT {\int_use:c  {g__qrbill_#1sep_int} < 0} {
+\tl_reverse:N \l_tmpa_tl
+}
+\l_tmpa_tl
+}
+}
+\cs_generate_variant:Nn \__qrbill_sep_tl:nn {nV}
 
 \newcommand*{\insertdebtor}{\null\qrbill_insert_address:N \g__qrbill_debtorprefix_tl}
 \newcommand*{\insertcreditor}{\null\qrbill_insert_address:N \g__qrbill_creditorprefix_tl}

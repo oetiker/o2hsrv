@@ -16,6 +16,96 @@ servers:
     description: loopback access
 
 paths:
+  /shirts:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: shirtList
+      summary: |
+        get list of shirts
+      responses:
+        200:
+          description: shirt report
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+  /webData:
+    parameters:
+      - in: header
+        name: Origin
+        # required: true
+        schema:
+          type: string
+          pattern: "https?://.*"
+    get:
+      x-mojo-to:
+        controller: Report
+        action: webData
+      summary: status info for the webpage
+      responses:
+        200:
+          description: information about the event
+          content:
+            appliaction/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  part:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        given:
+                          type: string
+                        family:
+                          type: string
+                        grop:
+                          type: string
+                          nullable: true
+                        pkm:
+                          type: string
+                          nullable: true
+                        fix:
+                          type: string
+                          nullable: true
+                        link:
+                          type: string
+                  grop:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        name:
+                          type: string
+                        fix:
+                          type: string
+                          nullable: true
+                        pkm:
+                          type: string
+                          nullable: true
+                        parts:
+                          type: string
+                  meta:
+                    type: object
+                    additionalProperties: false
+                    properties:
+                      parts:
+                        type: string
+                      fix:
+                        type: string
+                        nullable: true
+                      pkm:
+                        type: string
+                        nullable: true
+        default:
+          $ref: '#/components/responses/ErrorResponse'                 
+
   /go/{partId}:
     get:
       x-mojo-to:

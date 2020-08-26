@@ -1,0 +1,101 @@
+package O2hSrv::Controller::Report;
+
+use Mojo::Base 'Mojolicious::Controller',-signatures;
+use Mojo::Util qw(dumper b64_encode sha1_bytes);
+#use O2hSrv::GuiPlugin::SponsorForm;
+use Time::Piece;
+
+sub db ($c) {
+    $c->app->database->sql->db;
+}
+
+sub shirtList ($c) {
+    my $ev = $c->app->evntId;
+    my $shirts = $c->db->query(<<SQL_END,$ev)->hashes->to_array;
+SELECT COUNT(*) AS count,
+    shirt_name AS model
+FROM part
+JOIN shirt ON part_shirt = shirt_id
+WHERE part_evnt = ?
+GROUP BY part_shirt
+ORDER BY shirt_id
+SQL_END
+    $c->stash(
+        shirts => $shirts,
+        now => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return  $c->render(
+        status=>200,
+        template => 'shirtList',
+    );
+}
+
+sub webData ($c) {
+    $c->openapi->cors_exchange->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
+    my $db = $c->db;
+    $c->render(openapi=>{
+        part => $db->query(<<SQL_END,$ev)->hashes->to_array,
+SELECT 
+    part_given AS given,
+    part_family AS family,
+    grop_name AS grop,
+    spon_pkm AS pkm,
+    spon_fix AS fix,
+    '${bu}' || part_id AS link
+FROM part
+LEFT JOIN grop ON part_grop = grop_id
+LEFT JOIN (SELECT 
+    spon_part,
+    SUM(spon_pkm) AS spon_pkm,
+    SUM(spon_fix) AS spon_fix
+FROM spon
+GROUP BY spon_part ) AS x ON spon_part = part_id
+WHERE
+    part_publish = 1
+    AND part_evnt = ?
+ORDER BY part_family, part_given;
+SQL_END
+        grop => $db->query(<<SQL_END,$ev)->hashes->to_array,
+SELECT
+    grop_name AS name,
+    spon_pkm AS pkm,
+    spon_fix AS fix,
+    parts
+FROM
+    grop
+JOIN (SELECT 
+        part_grop,
+        COUNT(*) AS parts,
+        SUM(spon_fix) AS spon_fix,
+        SUM(spon_pkm) AS spon_pkm
+    FROM part
+    LEFT JOIN ( SELECT spon_part,
+            sum(spon_fix) AS spon_fix,
+            sum(spon_pkm) AS spon_pkm
+        FROM spon
+        GROUP BY spon_part ) ON spon_part = part_id
+    WHERE part_evnt = ?
+    GROUP BY part_grop
+) AS x ON x.part_grop = grop_id
+WHERE parts > 0;
+SQL_END
+        meta => $db->query(<<SQL_END,$ev)->hash,
+SELECT
+    COUNT(*) AS parts,
+    SUM(spon_fix) AS fix,
+    SUM(spon_pkm) AS pkm
+FROM part
+LEFT JOIN (SELECT spon_part,
+        SUM(spon_fix) AS spon_fix,
+        SUM(spon_pkm) AS spon_pkm
+    FROM spon
+    GROUP by spon_part) AS x ON spon_part = part_id
+WHERE part_evnt = ?
+SQL_END
+    })
+}
+
+
+1;

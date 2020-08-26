@@ -10,13 +10,13 @@ sub db ($c) {
     $c->app->database->sql->db;
 }
 
-has sponForm => sub ($self) {
+sub sponForm ($self) {
     O2hSrv::GuiPlugin::SponsorForm->new(
         controller => $self,
         app => $self->app,
         log => $self->log
     );
-};
+}
 
 has part => sub ($self) {
     my $pi = $self->param('partId');

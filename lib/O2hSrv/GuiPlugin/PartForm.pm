@@ -89,12 +89,14 @@ Returns a Configuration Structure for the Location Entry Form.
 
 has formCfg => sub ($self) {
     my $db = $self->db;
+    my $type = $self->config->{type} // 'unknown';
+    my $mode = $self->config->{mode};
     my $id = $self->args && $self->args->{selection}{part_id}
      // $self->user->partId;
-    my $gotIv = ($db->select('part','part_invo',{
+    my $gotIv = $type =~ /^edit/ ? ($db->select('part','part_invo',{
         part_id => $id
-    })->hash // {})->{part_invo};
-
+    })->hash // {})->{part_invo} : false;
+    $self->log->debug("#### gotIf $type $gotIv");
     my $shirts = $db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,
@@ -114,14 +116,12 @@ has formCfg => sub ($self) {
         ]
     )->hashes;
     my %req;
-    my $type = $self->config->{type} // 'unknown';
-    my $mode = $self->config->{mode};
-
+    
     if ($type ne 'new'){
         $req{required} = true;
     }
     return [
-        $self->config->{type} =~ /^edit/ ? ( {
+        $type =~ /^edit/ ? ( {
             key => 'part_id',
             label => trm('PartId'),
             widget => 'text',
