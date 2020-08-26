@@ -21,7 +21,7 @@ body {
 </style>
 </head>
 <body>
-<h1>Zahlungsbestätigung Rechnung <%= $invo_id %></h1>
+<h1>Zahlungsbestätigung Rechnung #<%= $invo_id %></h1>
 <h2><%= $evnt_name %></h2>
 
 <p>Guten Tag <%= $enroller_given // $part_given // $spon_name %></p>
