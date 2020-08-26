@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-26 15:04+0200\n"
+"POT-Creation-Date: 2020-08-26 18:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -174,22 +174,14 @@ msgid "Register New Account"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Registration.pm:57
-msgid ""
-"Before starting the enrolment process, you must validate your email address, "
-"enter the address and then press the [Request Token] button. Now check in "
-"your mailbox for an email with your token and enter this value into the "
-"Token field."
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/Registration.pm:58
 msgid "Step 2 - Complete the Enrolment Form"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Registration.pm:59
+#: lib/O2hSrv/GuiPlugin/Registration.pm:58
 msgid "Now you can fill in your enrolment information."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Registration.pm:71
+#: lib/O2hSrv/GuiPlugin/Registration.pm:70
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:192
 msgid "%1 is required"
 msgstr ""
@@ -658,11 +650,11 @@ msgstr ""
 msgid "SponsorLink"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:263
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:262
 msgid "Lauf T-Shirt Order"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:264
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:263
 msgid ""
 "If you would like to order a tshirt to commemorate your participation in "
 "this event. Please fill in the information below. Upon request we will also "

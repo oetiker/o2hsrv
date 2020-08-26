@@ -54,7 +54,6 @@ has formCfg => sub ($self) {
     local $SIG{__DIE__} = \&Carp::confess;
     my $partForm = $self->partForm;
     my $formCfg = $partForm->formCfg;
-    $form->[1]{note} = trm('Before starting the enrolment process, you must validate your email address, enter the address and then press the [Request Token] button. Now check in your mailbox for an email with your token and enter this value into the Token field.'),
     $form->[1]{label} = trm('Step 2 - Complete the Enrolment Form');
     $form->[1]{note} = trm('Now you can fill in your enrolment information.');
     my @partForm = map {
@@ -86,6 +85,7 @@ sub createAction ($self,$args) {
     };
     $self->log->debug(dumper $fieldMap);
     $metaInfo{recId} = $self->db->insert('part',$fieldMap)->last_insert_id;
+    $self->partForm->confirmMail($metaInfo{recId});
     return {
         metaInfo => \%metaInfo,
         action => 'dataSaved'

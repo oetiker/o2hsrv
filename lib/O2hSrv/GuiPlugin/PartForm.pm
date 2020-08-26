@@ -95,7 +95,7 @@ has formCfg => sub ($self) {
      // $self->user->partId;
     my $gotIv = $type =~ /^edit/ ? ($db->select('part','part_invo',{
         part_id => $id
-    })->hash // {})->{part_invo} : false;
+    })->hash // {})->{part_invo} : undef;
     $self->log->debug("#### gotIf $type $gotIv");
     my $shirts = $db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
@@ -237,7 +237,7 @@ has formCfg => sub ($self) {
                 return "";
             },
         },
-          $self->config->{type} =~ /^edit/ ? ( {
+        $type =~ /^edit/ ? ( {
                 widget => 'header',
                 label => trm('Sponsor-Link'),
                 note => trm('Ask your firends to go to the following link, to commit to sponsoring you. Click to copy!'),
@@ -255,8 +255,7 @@ has formCfg => sub ($self) {
                 nativeContextMenu => true,
             },
         },
-        
-         ) : (),
+        ) : (),
         $shirts->size ? (
             {
                 widget => 'header',
@@ -264,7 +263,8 @@ has formCfg => sub ($self) {
                 note => trm('If you would like to order a tshirt to commemorate your participation in this event. Please fill in the information below. Upon request we will also mail the shirt to your for 10 Franks extra. If you would like this please fill in your address. Otherwise we will inform you when the tshirt is ready for pickup at Cafe Grogg in Olten.'),
                 key => 'shirttitle'
             },
-            {
+            
+            $type ne 'new' ? ({
                 key => 'shirt_name',
                 label => trm('Shirt Size'),
                 widget => 'text',
@@ -272,13 +272,13 @@ has formCfg => sub ($self) {
                     readOnly => true,
                     visibility => $gotIv ? 'visible' : 'excluded',
                 },
-            },
+            }):(),
             {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),
                 widget => 'selectBox',
                 set => {
-                    visibility => $gotIv ? 'excluded' : 'visible'
+                    visibility => $gotIv ? 'excluded' : 'visible',
                 },
                 cfg => {
                     structure => [
