@@ -31,14 +31,20 @@ has mailTransport => sub ($self) {
 };
 
 sub getText ($self,$template,$args) {
-    my ($head,$text,$html) = split /\n-{4}\s*\n/,
-        $self->template->render_file(
+    my $render = $self->template->render_file(
             $self->home->child('templates',$template.'.email.ep'),
-        $args),3;
+        $args);
+    if (ref $render eq 'Mojo::Exception') {
+        die("Faild to process $template: ".$render->message);
+    }
+    my ($head,$text,$html) = split /\n-{4}\s*\n/,$render,3;
     my %headers;
     while ($head =~ m/(\S+):\s+(.+(:?\n\s.+)*)/g){
         $headers{$1} = $2;
         $headers{$1} =~ s/\n\s+/ /g;
+    }
+    if (not $headers{Subject}) {
+        $self->log->error('Subject header is missing: '.dumper(\%headers));
     }
     return {
         head => \%headers,

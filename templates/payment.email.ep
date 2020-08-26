@@ -1,0 +1,34 @@
+Subject: Rechnung #<%= $invo_id %> beglichen
+----
+<%= $evnt_name %>
+
+Guten Tag <%= $enroller_given // $part_given // $spon_name %>
+
+Wir haben von <%= $camt54_dbtr %> eine Zahlung von <%= $camt54_amount.' '.$camt54_currency %> zur Begleichung von Rechnung #<%= $invo_id %> erhalten.
+
+Herzlichen Dank
+OK <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<h1>Zahlungsbestätigung Rechnung <%= $invo_id %></h1>
+<h2><%= $evnt_name %></h2>
+
+<p>Guten Tag <%= $enroller_given // $part_given // $spon_name %></p>
+
+<p>Wir haben von <%= $camt54_dbtr %> eine Zahlung von  <%= $camt54_amount.' '.$camt54_currency %> zur Begleichung von Rechnung #<%= $invo_id %> erhalten.</p>
+
+<p>Herzlichen Dank<br/>
+OK <%= $evnt_name %></p>
+</body>
+</html>

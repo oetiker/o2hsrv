@@ -51,6 +51,7 @@ LEFT JOIN (SELECT
     SUM(spon_pkm) AS spon_pkm,
     SUM(spon_fix) AS spon_fix
 FROM spon
+WHERE spon_confirmed_ts IS NOT NULL
 GROUP BY spon_part ) AS x ON spon_part = part_id
 WHERE
     part_publish = 1
@@ -75,6 +76,7 @@ JOIN (SELECT
             sum(spon_fix) AS spon_fix,
             sum(spon_pkm) AS spon_pkm
         FROM spon
+        WHERE spon_confirmed_ts IS NOT NULL
         GROUP BY spon_part ) ON spon_part = part_id
     WHERE part_evnt = ?
     GROUP BY part_grop
@@ -91,6 +93,7 @@ LEFT JOIN (SELECT spon_part,
         SUM(spon_fix) AS spon_fix,
         SUM(spon_pkm) AS spon_pkm
     FROM spon
+    WHERE spon_confirmed_ts IS NOT NULL
     GROUP by spon_part) AS x ON spon_part = part_id
 WHERE part_evnt = ?
 SQL_END

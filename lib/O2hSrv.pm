@@ -235,16 +235,19 @@ CREATE TABLE invo (
     invo_replaced_by_invo INTEGER REFERENCES invo(invo_id)
 );
 
-CREATE TABLE paid (
-    paid_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    paid_invo INTEGER NOT NULL REFERENCES invo(invo_id),
-    paid_create_ts INTEGER NOT NULL,
-    paid_origin TEXT NOT NULL,
-    paid_amount DOUBLE NOT NULL,
-    paid_fee DOUBLE NOT NULL,
-    paid_meta_json TEXT,
-    paid_comment TEXT
-);
-
 ALTER TABLE part ADD part_invo INTEGER REFERENCES invo(invo_id);
 ALTER TABLE spon ADD spon_invo INTEGER REFERENCES invo(invo_id);
+
+-- 3 up
+
+CREATE TABLE camt54 (
+    camt54_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    camt54_ref TEXT NOT NULL UNIQUE,
+    camt54_invo INTEGER NOT NULL REFERENCES invo(invo_id),
+    camt54_amount DOUBLE NOT NULL,
+    camt54_xml TEXT NOT NULL,
+    camt54_currency TEXT NOT NULL,
+    camt54_dbtr TEXT,
+    camt54_create_ts INTEGER NOT NULL,
+    camt54_booking_ts INTEGER NOT NULL
+);
