@@ -48,6 +48,9 @@ has config => sub ($self) {
     $s->{properties}{base_url} = {
         type => 'string'
     };
+    $s->{properties}{bcc} = {
+        type => 'string'
+    };
     $s->{properties}{latex} = {
         type => 'string'
     };

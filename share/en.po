@@ -859,6 +859,6 @@ msgid ""
 "amount if you continue now."
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:125
+#: lib/O2hSrv/Model/Email.pm:131
 msgid "Failed to send mail to %1"
 msgstr ""

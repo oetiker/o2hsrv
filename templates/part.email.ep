@@ -1,4 +1,4 @@
-Subject: Anmeldebestätung für <%= $part_given %> <%= $part_family %>
+Subject: Anmeldebestätigung für <%= $part_given %> <%= $part_family %>
 ----
 <%= $evnt_name %>
 

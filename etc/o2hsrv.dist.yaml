@@ -9,6 +9,7 @@ BACKEND:
   sender_address: anmeldung@o2h.ch
   base_url: http://localhost:3626
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
+  bcc: oetiker@gmail.com
 FRONTEND:
   logo: o2h33-logo.svg
   logo_small: o2h33-logo-small.svg

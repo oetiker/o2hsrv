@@ -65,13 +65,16 @@ sub getText ($self,$template,$args) {
 sub sendMail ($self,$cfg) {
 
     my $in = $self->getText($cfg->{template},$cfg->{args});
+    my $bcfg = $self->app->config->cfgHash->{BACKEND};
+    my $from = $cfg->{from} // $bcfg->{sender_address};
+    my $to = $cfg->{to};
+    my @bcc = ($bcfg->{bcc} ? ($bcfg->{bcc}) : ());
     eval {
         my $msg = Email::MIME->create(
             header_str => [
                 %{$in->{head}},
-                To      => $cfg->{to},
-                From    => $cfg->{from}
-                    // $self->app->config->cfgHash->{BACKEND}{sender_address},
+                To      => $to,
+                From    => $from
             ],
             attributes  => {
                 content_type => "multipart/mixed",
@@ -113,7 +116,10 @@ sub sendMail ($self,$cfg) {
                 } @{$cfg->{attachements}//[]}
             ],
         );
-        my %MT;
+        my %MT = (
+            to => [$to, @bcc],
+            from => $from,
+        );
         if ($self->mailTransport) {
             $MT{transport} = $self->mailTransport
         }
