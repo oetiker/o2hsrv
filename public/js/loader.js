@@ -1,4 +1,14 @@
 function o2hLoader(url) {
+    var indexLetter;
+    Handlebars.registerHelper('bold_index', function (aString) {
+        var first = aString.substr(0,1);
+        if (indexLetter != first){
+            indexLetter = first;
+            aString = '<b>' + Handlebars.escapeExpression(first) + '</b>' + Handlebars.escapeExpression(aString.substr(1));
+        }
+        return new Handlebars.SafeString(aString);
+    });
+
     var runPage = function(data) {
         var tmpl = Handlebars.compile(document.body.innerHTML,{
             strict: true

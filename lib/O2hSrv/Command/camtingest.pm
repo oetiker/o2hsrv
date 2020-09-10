@@ -67,8 +67,8 @@ sub run  ($self, @args)  {
 SQL_END
         $self->mailer->sendMail({
             to => $data->{enroller_email} 
-                // $data->{part_email} 
-                // $data->{spon_email},
+                || $data->{part_email} 
+                || $data->{spon_email},
             template => 'payment',
             args => $data
         });
@@ -79,6 +79,8 @@ SQL_END
 }
 
 1;
+
+   
 
 __END__
 

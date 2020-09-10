@@ -2,7 +2,8 @@
 % title 'Sponsoring-Anfrage';
     <div class="uk-text-lead uk-text-bold">Sponsoring-Link: <%= $part_given.' '.$part_family %></div>
     <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
-    <div>Wenn Sie <%= $part_given %> als Sponsor*in unterstützen wollen, geben Sie hier Ihre E-Mail-Adresse an. Sie erhalten dann einen Link, mit dem Sie ihren Sponsorenbeitrag erfassen können.</div>
+    <div>Wenn Sie <%= $part_given %> als Sponsor*in unterstützen wollen, geben Sie hier Ihre E-Mail-Adresse an. Sie erhalten dann einen Link, mit dem Sie
+    Ihren Sponsorenbeitrag erfassen können.</div>
  
 
         <form method="POST" action="<%= $step2 %>" enctype="multipart/form-data" class="uk-form-stacked">

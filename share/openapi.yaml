@@ -3,7 +3,7 @@ info:
   title: O2hSrv
   description: |
     O2hSrv the server component of the o2h application 
-  version: 0.0.2
+  version: 0.0.3
   license:
     name: GNU GPL Version 3
     url: https://www.gnu.org/licenses/gpl-3.0.en.html
@@ -21,6 +21,22 @@ paths:
       x-mojo-to:
         controller: Report
         action: shirtList
+      summary: |
+        get list of shirts
+      responses:
+        200:
+          description: shirt report
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+  /shirtPlus:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: shirtListPlus
       summary: |
         get list of shirts
       responses:
@@ -272,10 +288,10 @@ paths:
                   type: string
                 spon_pkm:
                   type: string
-                  pattern: ^(\d+(\.\d+)?)?$
+                  pattern: ^\s*([oOl\d+]([\.,][oOl\d]+)?)?\s*$
                 spon_fix:
                   type: string
-                  pattern: ^(\d+(\.\d+)?)?$
+                  pattern: ^\s*([oOl\d+]([\.,][oOl\d]+)?)?\s*$
                 spon_postaladdress:
                   type: string
               required:
@@ -306,6 +322,90 @@ paths:
                 type: string
         default:
           $ref: '#/components/responses/ErrorResponse'
+
+  /track:
+    post:
+      x-mojo-to:
+        controller: TrackTokApi
+        action: track
+      summary: |
+        tracking events
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - pubKey
+                - nonce
+                - signature
+                - tracks
+                - event
+                - start_ts
+              properties:
+                pubKey:
+                  type: string
+                  format: byte
+                nonce:
+                  type: string
+                  format: byte
+                signature:
+                  type: string
+                  format: byte
+                event:
+                  type: integer
+                start_ts:
+                  type: integer
+                tracks:
+                  type: array
+                  items:
+                    type: object
+                    required:
+                      - distance_m
+                      - duration_s
+                      - up_m
+                      - down_m
+                      - steps
+                    additionalProperties: false
+                    properties:
+                      distance_m:
+                        type: integer
+                        minimum: 0
+                      duration_s:
+                        type: integer
+                        minimum: 0
+                      up_m:
+                        type: integer
+                        minimum: 0
+                      down_m:
+                        type: integer
+                        minimum: 0
+                      steps:
+                        type: integer
+                        minimum: 0
+      responses:
+        200:
+          description: current list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    - name
+                    - distance_m
+                  properties:
+                    name:
+                      type: string
+                    distance_m:
+                      type: integer
+                      minimum: 0
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
   /register:
     post:
       x-mojo-to:
@@ -329,6 +429,7 @@ paths:
                   format: byte
                 nonce:
                   type: string
+                  format: byte
                 signature:
                   type: string
                   format: byte
@@ -352,12 +453,12 @@ paths:
                       type: object
                       additionalProperties: false
                       required:
-                        - duration
+                        - duration_s
                         - start_first_ts
                         - start_official_ts
                         - start_last_ts
                         - name
-                        - part
+                        - parts
                         - id
                       properties:
                         id:

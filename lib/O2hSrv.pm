@@ -148,10 +148,13 @@ CREATE TABLE tracktok (
 
 CREATE TABLE track (
     track_id  INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    track_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
     track_tracktok INTEGER NOT NULL REFERENCES tracktok(tracktok_id),
     track_start_ts INTEGER NOT NULL,
     track_duration_s INTEGER NOT NULL,
-    track_distance_km DOUBLE,
+    track_distance_m INTEGER NOT NULL,
+    track_up_m INTEGER,
+    track_down_m INTEGER,
     track_steps INTEGER
 );
 
@@ -254,3 +257,4 @@ CREATE TABLE camt54 (
     camt54_create_ts INTEGER NOT NULL,
     camt54_booking_ts INTEGER NOT NULL
 );
+

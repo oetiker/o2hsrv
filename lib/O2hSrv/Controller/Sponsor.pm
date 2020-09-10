@@ -89,11 +89,20 @@ sub update ($self) {
     my $v = $self->validation;
     return $self->render(text => 'Bad CSRF token!', status => 403)
     if $v->csrf_protect->has_error('csrf_token');
-    $self->db->update('spon',{
+    my $data = {
         map {
             "spon_".$_ => $self->param("spon_".$_)
         } qw(name pkm fix postaladdress)
-    }, {
+    };
+
+    for my $f (qw(pkm fix)){
+        $data->{"spon_$f"} =~ /\s+//g;
+        $data->{"spon_$f"} =~ /[oO]/0/g;
+        $data->{"spon_$f"} =~ /l/1/g;
+        $data->{"spon_$f"} =~ /,/./;
+    }
+    
+    $self->db->update('spon',}, {
         spon_id => $spon_id
     });
     $self->form;

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-08-26 18:24+0200\n"
+"POT-Creation-Date: 2020-09-09 08:47+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -468,11 +468,11 @@ msgid ""
 "Cancellation Date instead."
 msgstr "Willst du die selektierte Anmeldung wirklich löschen?"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:257
+#: lib/O2hSrv/GuiPlugin/Part.pm:260
 msgid "Failed to remove participant"
 msgstr "Anmeldung konnte nicht gelöscht werden."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:267 lib/O2hSrv/GuiPlugin/Part.pm:272
+#: lib/O2hSrv/GuiPlugin/Part.pm:270 lib/O2hSrv/GuiPlugin/Part.pm:275
 msgid "Edit Sponsorlist"
 msgstr "Sponsorenliste"
 
@@ -537,8 +537,8 @@ msgid ""
 "Ask your firends to go to the following link, to commit to sponsoring you. "
 "Click to copy!"
 msgstr ""
-"Sende diesen Link an deine Bekannten damit sie dich direkt sponsern koennen. "
-"Drauf klicken zum Kopieren!"
+"Sende diesen Link an deine Bekannten, damit sie dich direkt sponsern "
+"koennen. Drauf klicken zum Kopieren!"
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:248
 msgid "SponsorLink"

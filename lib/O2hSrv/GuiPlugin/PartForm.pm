@@ -96,7 +96,7 @@ has formCfg => sub ($self) {
     my $gotIv = $type =~ /^edit/ ? ($db->select('part','part_invo',{
         part_id => $id
     })->hash // {})->{part_invo} : undef;
-    $self->log->debug("#### gotIf $type $gotIv");
+    $self->log->debug("#### gotIf $type $gotIv") if $gotIv;
     my $shirts = $db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,

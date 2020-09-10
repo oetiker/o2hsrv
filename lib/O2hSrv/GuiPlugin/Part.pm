@@ -69,7 +69,7 @@ has tableCfg => sub {
         {
             label => trm('Id'),
             type => 'number',
-            width => '1*',
+            width => '2*',
             key => 'part_id',
             sortable => true,
             primary => true
@@ -78,7 +78,7 @@ has tableCfg => sub {
             label => trm('Name'),
             type => 'string',
             width => '6*',
-            key => 'part_name',
+            key => 'the_name',
             sortable => true,
         },
         {
@@ -211,14 +211,14 @@ has actionCfg => sub ($self) {
             label => trm('Edit Participant'),
             action => 'popup',
             key => 'edit',
-            addToContextMenu => false,
+            addToContextMenu => true,
             name => 'EditPartForm',
             popupTitle => trm('Edit Participant'),
             buttonSet => {
                 enabled => false
             },
             set => {
-                height => 680,
+                height => 800,
                 width => 550
             },
             backend => {
@@ -252,7 +252,10 @@ has actionCfg => sub ($self) {
                     $adm ? () : (
                         part_enroller => $partId
                     ),
-                    part_evnt => $evntId
+                    part_evnt => $evntId,
+                    part_invo => {
+                        '!=' => undef
+                    }
                 });
                 die mkerror(9834,trm("Failed to remove participant"))
                    unless $self->db->query('SELECT changes() AS c')
@@ -267,7 +270,7 @@ has actionCfg => sub ($self) {
             label => trm('Edit Sponsorlist'),
             action => 'popup',
             key => 'sponsor',
-            addToContextMenu => false,
+            addToContextMenu => true,
             name => 'EditSponsorList',
             popupTitle => trm('Edit Sponsorlist'),
             buttonSet => {
@@ -351,7 +354,8 @@ sub getTableData ($self,$args,$options){
     my $dbh = $db->dbh;
     my $sql = SQL::Abstract->new;
     if ( $args->{sortColumn} ){
-        $SORT = $dbh->quote_identifier($args->{sortColumn}).(
+        my $prefix = $args->{sortColumn} =~ /^part/ ? 'p.':'';
+        $SORT = $prefix.$dbh->quote_identifier($args->{sortColumn}).(
             $args->{sortDesc} 
             ? ' DESC' 
             : ' ASC' 
@@ -363,7 +367,7 @@ sub getTableData ($self,$args,$options){
     my $data = $db->query(<<"SQL_END",
     SELECT 
         p.part_id,
-        p.part_given || ' ' || p.part_family AS part_name,
+        p.part_given || ' ' || p.part_family AS the_name,
         sex_name,
         p.part_email,
         p.part_enroller,
@@ -375,6 +379,7 @@ sub getTableData ($self,$args,$options){
         shirt_name,
         p.part_shirt_address,
         p.part_publish,
+        p.part_invo,
         p.part_mailinglist,
         daso_key,
         p.part_distance_km,
@@ -404,7 +409,7 @@ SQL_END
                 enabled => $ok
             },
             delete => {
-                enabled => $ok,
+                enabled => ($ok and not $row->{part_invo}) ? true : false,
             },
             sponsor => {
                 enabled => $ok,

@@ -6,7 +6,7 @@ use Mojo::Util qw(dumper encode);
 use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
 use LaTeX::Encode;
-
+use Mojo::IOLoop;
 
 has app => sub {
     die "app property must be set";
@@ -73,6 +73,12 @@ sub getPdf ($self) {
     }
     $self->log->error($@);
     die mkerror(8374,"There was a problem $@");
+}
+
+sub getPdf_p ($self) {
+    return Mojo::IOLoop->subprocess->run_p(sub {
+            return $self->getPdf();
+    });
 }
 
 1;

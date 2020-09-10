@@ -50,10 +50,10 @@ DISTRIBUTIONS
       Term::ReadKey 0
       strict 0
       warnings 0
-  CallBackery-0.34.15
-    pathname: O/OE/OETIKER/CallBackery-0.34.15.tar.gz
+  CallBackery-0.34.16
+    pathname: O/OE/OETIKER/CallBackery-0.34.16.tar.gz
     provides:
-      CallBackery 0.034015
+      CallBackery 0.034016
       CallBackery::Config undef
       CallBackery::Controller::RpcService undef
       CallBackery::Database undef

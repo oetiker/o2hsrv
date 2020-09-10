@@ -30,6 +30,44 @@ SQL_END
     );
 }
 
+sub shirtListPlus ($c) {
+    my $ev = $c->app->evntId;
+    my $shirts = $c->db->query(<<SQL_END,$ev)->hashes->to_array;
+SELECT pp.part_id,
+       pp.part_given,
+       pp.part_family,
+       pp.part_email,
+       pp.part_shirt_address,
+       pe.part_email AS enroller_email,
+       pe.part_given AS enroller_given,
+       pe.part_family AS enroller_family,
+       shirt.*,
+       camt54.*,
+       invo.*
+       FROM part AS pp
+       JOIN shirt ON pp.part_shirt = shirt_id
+       LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
+       LEFT JOIN camt54 ON camt54_invo = pp.part_invo
+       LEFT JOIN invo ON invo_id = pp.part_invo
+WHERE pp.part_evnt = ?
+ORDER BY pp.part_family, pp.part_given
+SQL_END
+    for my $row (@$shirts){
+     for my $key (keys %$row){
+      next unless $key =~ /_ts$/;
+      $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d %H:%M") if $row->{$key};
+     }
+    }
+    $c->stash(
+        shirts => $shirts,
+        now => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return  $c->render(
+        status=>200,
+        template => 'shirtListPlus',
+    );
+}
+
 sub webData ($c) {
     $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
@@ -41,8 +79,8 @@ SELECT
     part_given AS given,
     part_family AS family,
     grop_name AS grop,
-    spon_pkm AS pkm,
-    spon_fix AS fix,
+    CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
+    CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
     '${bu}' || part_id AS link
 FROM part
 LEFT JOIN grop ON part_grop = grop_id
@@ -61,8 +99,8 @@ SQL_END
         grop => $db->query(<<SQL_END,$ev)->hashes->to_array,
 SELECT
     grop_name AS name,
-    spon_pkm AS pkm,
-    spon_fix AS fix,
+    CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
+    CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
     parts
 FROM
     grop
