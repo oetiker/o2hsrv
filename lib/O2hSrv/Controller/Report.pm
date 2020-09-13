@@ -99,6 +99,8 @@ SQL_END
         grop => $db->query(<<SQL_END,$ev)->hashes->to_array,
 SELECT
     grop_name AS name,
+    grop_project AS project,
+    grop_money AS money,
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
     parts
@@ -119,7 +121,7 @@ JOIN (SELECT
     WHERE part_evnt = ?
     GROUP BY part_grop
 ) AS x ON x.part_grop = grop_id
-WHERE parts > 0;
+WHERE parts > 1;
 SQL_END
         meta => $db->query(<<SQL_END,$ev)->hash,
 SELECT

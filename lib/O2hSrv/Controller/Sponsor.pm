@@ -96,13 +96,13 @@ sub update ($self) {
     };
 
     for my $f (qw(pkm fix)){
-        $data->{"spon_$f"} =~ /\s+//g;
-        $data->{"spon_$f"} =~ /[oO]/0/g;
-        $data->{"spon_$f"} =~ /l/1/g;
-        $data->{"spon_$f"} =~ /,/./;
+        $data->{"spon_$f"} =~ s/\s+//g;
+        $data->{"spon_$f"} =~ s/[oO]/0/g;
+        $data->{"spon_$f"} =~ s/l/1/g;
+        $data->{"spon_$f"} =~ s/,/./;
     }
     
-    $self->db->update('spon',}, {
+    $self->db->update('spon',$data, {
         spon_id => $spon_id
     });
     $self->form;
@@ -139,6 +139,7 @@ SQL_END
         },{
             spon_id => $spon_id
         });
+        $self->sendSponsorStatus($spon_id);
         return $self->render(
             status=>200,
             template => 'sponsorRefusal',
@@ -150,6 +151,9 @@ SQL_END
         },{
             spon_id => $spon_id
         });
+    if ($self->req->method eq 'POST') {
+        $self->sendSponsorStatus($spon_id);
+    }
     return $self->render(
         status=>200,
         template => $self->req->method eq 'GET'
@@ -173,4 +177,36 @@ sub validate ($self) {
     return $spon_id;
 }
 
+sub sendSponsorStatus ($self,$spon_id) {
+    my $spon_email = $self->db->select('spon','spon_email',{
+        spon_id => $spon_id
+    })->hash->{spon_email};
+    my $data = $self->db->select(\'spon join part on spon_part = part_id','spon.*,part_given,part_family,part_id',{
+        spon_email => $spon_email,
+        part_evnt => $self->app->evntId,
+        -or => [
+            spon_fix => { '!=' => undef},
+            spon_pkm => { '!=' => undef}, 
+        ]
+    })->hashes->to_array;
+    for my $row (@$data) {
+        for my $key (keys %$row) {
+            next unless $key =~ /_ts$/ and $row->{$key};
+            $row->{$key} = localtime($row->{$key})->strftime("%d.%m.%Y %H:%M");
+        }
+        $row->{href} = $self->app->config->cfgHash->{BACKEND}{base_url}
+        . "/REST/v1/sc/$row->{spon_id}/"
+        . $self->sponForm->sponToken($row->{spon_id});
+    }
+    $self->sponForm->mailer->sendMail({
+        to => $spon_email,
+        template => 'sponstatus',
+        args => {
+            spon => $data,
+            evnt => $self->db->select('evnt',undef,{
+                evnt_id => $self->app->evntId
+            })->hash,
+        }
+    });
+}
 1;

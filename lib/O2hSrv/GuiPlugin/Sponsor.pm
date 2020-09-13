@@ -38,6 +38,12 @@ has formCfg => sub ($self) {
             widget => 'hiddenText',
         },
         {
+                widget => 'header',
+                label => trm('Confirmed'),
+                key => 'sum_label'
+        },
+
+        {
             key => 'sum_fix',
             widget => 'text',
             set => {
@@ -245,7 +251,9 @@ sub getAllFieldValues ($self,$args,$current,$options) {
         unless $partId and $self->user->mayIEditPart($partId);
     my $sum = $self->db->select('spon',
         [\'SUM(spon_fix) AS sum_fix',\'SUM(spon_pkm) AS sum_pkm'], {
-            spon_part => $partId
+            spon_part => $partId,
+            spon_confirmed_ts => { '!=' => undef },
+            spon_refused_ts => undef,
         })->hash;
     return {
         sum_pkm => sprintf("%.2f CHF/km",$sum->{sum_pkm}//0),

@@ -253,9 +253,7 @@ has actionCfg => sub ($self) {
                         part_enroller => $partId
                     ),
                     part_evnt => $evntId,
-                    part_invo => {
-                        '!=' => undef
-                    }
+                    part_invo => undef                    
                 });
                 die mkerror(9834,trm("Failed to remove participant"))
                    unless $self->db->query('SELECT changes() AS c')

@@ -99,6 +99,11 @@ paths:
                       properties:
                         name:
                           type: string
+                        project:
+                          type: string
+                          nullable: true
+                        money:
+                          type: string
                         fix:
                           type: string
                           nullable: true
@@ -288,10 +293,10 @@ paths:
                   type: string
                 spon_pkm:
                   type: string
-                  pattern: ^\s*([oOl\d+]([\.,][oOl\d]+)?)?\s*$
+                  pattern: ^\s*([oOl\d]+([\.,][oOl\d]+)?)?\s*$
                 spon_fix:
                   type: string
-                  pattern: ^\s*([oOl\d+]([\.,][oOl\d]+)?)?\s*$
+                  pattern: ^\s*([oOl\d]+([\.,][oOl\d]+)?)?\s*$
                 spon_postaladdress:
                   type: string
               required:

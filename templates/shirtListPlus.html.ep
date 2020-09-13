@@ -1,0 +1,36 @@
+% layout 'wide';
+% title 'Shirt List';
+<h1>Shirt Bestellungen</h1>
+<div class="uk-overflow-auto">
+<table class="uk-table uk-table-justify uk-table-small uk-table-striped">
+  <thead>
+    <tr><td>Id</td>
+	<th>Participant</th>
+	<th>Paid</th>
+	<th>Pay Date</th>
+	<th>Invoice Date</th>
+	<th>Shirt</th> 
+        <th>Contact</th>
+        <th>Shipping Address</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $l (@$shirts) {
+%   next if $l->{invo_create_ts} ge "2020-09-04";
+    <tr><td><%= $l->{part_id} %></td>
+	<td><%= $l->{part_given} %> <%= $l->{part_family} %></td>
+	<td><%= $l->{camt54_amount} %></td>
+	<td><%= $l->{camt54_create_ts} %></td>
+	<td><%= $l->{invo_create_ts} %></td>
+	<td><%= $l->{shirt_name} %> / <%= $l->{shirt_price} .' CHF' . ( $l->{part_shirt_address} ? " +10
+CHF" :"" ) %></td> 
+        <td><%= $l->{part_email} // "$l->{enroller_given}
+        $l->{enroller_family} <$l->{enroller_email}>" %></td>
+% my $adr = $l->{part_shirt_address};
+% $adr =~ s{\n}{<br/>}g if $adr;
+        <td><%== $adr//'' %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+</div>

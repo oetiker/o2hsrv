@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-09 08:47+0200\n"
+"POT-Creation-Date: 2020-09-13 23:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:67 lib/O2hSrv/GuiPlugin/Evnt.pm:41
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:132
+msgid "Confirmed"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:73 lib/O2hSrv/GuiPlugin/Evnt.pm:41
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:62 lib/O2hSrv/GuiPlugin/EvntForm.pm:69
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:53 lib/O2hSrv/GuiPlugin/Part.pm:70
 #: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/ShirtForm.pm:54
@@ -25,77 +29,73 @@ msgstr ""
 msgid "Id"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:75 lib/O2hSrv/GuiPlugin/Evnt.pm:49
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:81 lib/O2hSrv/GuiPlugin/Evnt.pm:49
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:72 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:61 lib/O2hSrv/GuiPlugin/Part.pm:78
 #: lib/O2hSrv/GuiPlugin/Group.pm:65
 msgid "Name"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:82
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:88
 msgid "eMail"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:89
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:95
 msgid "CHF fix"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:96
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:102
 msgid "CHF/km"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:104
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:110
 msgid "Postal Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:112
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:118
 msgid "Created"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:119
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:125
 msgid "Emailed"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:126
-msgid "Confirmed"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:133
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:139
 msgid "Refused"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:154 lib/O2hSrv/GuiPlugin/Shirt.pm:89
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160 lib/O2hSrv/GuiPlugin/Shirt.pm:89
 #: lib/O2hSrv/GuiPlugin/Group.pm:127
 msgid "Add"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:159
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:165
 msgid "New Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:172 lib/O2hSrv/GuiPlugin/Shirt.pm:107
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:178 lib/O2hSrv/GuiPlugin/Shirt.pm:107
 #: lib/O2hSrv/GuiPlugin/Group.pm:145
 msgid "Edit"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:177
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:183
 msgid "Edit Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:193
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
 msgid "Remove Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:196
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:202
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:210 lib/O2hSrv/GuiPlugin/Sponsor.pm:244
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:263 lib/O2hSrv/GuiPlugin/Sponsor.pm:279
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216 lib/O2hSrv/GuiPlugin/Sponsor.pm:250
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:271 lib/O2hSrv/GuiPlugin/Sponsor.pm:287
 msgid "access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:224
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230
 msgid "Failed delete sponsor"
 msgstr ""
 
@@ -512,11 +512,11 @@ msgid ""
 "Cancellation Date instead."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:260
+#: lib/O2hSrv/GuiPlugin/Part.pm:258
 msgid "Failed to remove participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:270 lib/O2hSrv/GuiPlugin/Part.pm:275
+#: lib/O2hSrv/GuiPlugin/Part.pm:268 lib/O2hSrv/GuiPlugin/Part.pm:273
 msgid "Edit Sponsorlist"
 msgstr ""
 

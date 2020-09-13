@@ -1,0 +1,104 @@
+% use Time::Piece;
+% my $now = localtime->strftime("%d.%m.%Y %H:%M");
+Subject: Sponsor Status <%= $now %> (<%= $evnt->{evnt_name} %>) - <%= $spon->[0]->{spon_email} %>
+----
+<%= $evnt->{evnt_name} %>
+------------------------------------------------------
+Sponsoring Status for <%= $spon->[0]->{spon_email} %>
+
+% for my $sp (@$spon) {
+
+Zugusten von <%= $sp->{part_id} %> - <%= $sp->{part_given} . ' ' .$sp->{part_family} %>
+
+% if ( $sp->{spon_fix} ) {
+<%= $sp->{spon_fix} %> CHF unabhaengig von der Distanz
+% }
+% if ( $sp->{spon_pkm} ) {
+<%= $sp->{spon_pkm} %> CHF pro KM
+% }
+% if ( $sp->{spon_refused_ts} ) {
+Status: Abgelehnt (<%= $sp->{spon_refused_ts} %>)
+Bearbeiten: <%= $sp->{href} %>/yes
+% } elsif ( $sp->{spon_confirmed_ts} ) {
+Status: Bestaetigt (<%= $sp->{spon_confirmed_ts} %>)
+Bearbeiten: <%= $sp->{href} %>/yes
+% } elsif ( $sp->{spon_emailed_ts} ) {
+Status: Unbestaetigt (<%= $sp->{spon_emailed_ts} %>)
+Bestaetigen: <%= $sp->{href} %>/yes
+Ablehnen: <%= $sp->{href} %>/yes
+% }
+
+Sponsor <%= $sp->{spon_name} %>
+% if ( $sp->{spon_postaladdress}) {
+<%= $sp->{spon_postaladdress} %>
+% }
+
+
+% }
+
+Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.
+
+Freundliche Grüsse
+OK <%= $evnt->{evnt_name} %>
+----
+<!doctype html>
+<html>
+<body>
+<h3><%== $evnt->{evnt_name} %><h3>
+<h2>Sponsoring Status for <%== $spon->[0]->{spon_email} %></h2>
+
+<style>
+dl {
+    margin-bottom: 2ex;
+}
+dd {
+    font-weigth: normal;
+}
+dt {
+    font-weigth: bold;
+}
+</style>
+
+% for my $sp (@$spon) {
+<h3><%= $sp->{part_id} %> - <%== $sp->{part_given} . ' ' .$sp->{part_family} %></h3>
+
+<dl>
+% if ( $sp->{spon_fix} ) {
+<dt>Distanzunabhaengiger Sponsorbetrag</dt>
+<dd><%= $sp->{spon_fix} %> CHF</dd>
+% }
+% if ( $sp->{spon_pkm} ) {
+<dt>Distanzabhaengiger Sponsorbetrag</dt>
+<dd><%= $sp->{spon_pkm} %> CHF/km</dd>
+% }
+<dt>Status</dt>
+% if ( $sp->{spon_refused_ts} ) {
+<dd><b>Abgelehnt (<%= $sp->{spon_refused_ts} %>)</b>
+<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></dd>
+% } elsif ( $sp->{spon_confirmed_ts} ) {
+<dd><b>Bestaetigt (<%= $sp->{spon_confirmed_ts} %>)</b>
+<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></dd>
+% } elsif ( $sp->{spon_emailed_ts} ) {
+<dd><b>Noch nicht entschieden (<%= $sp->{spon_emailed_ts} %>)</b>
+<a href="<%= $sp->{href} %>/yes">Bestaetigen</a> / 
+<a href="<%= $sp->{href} %>/no">Ablehnen</a></dd>
+% }
+<dt>Sponsor</dt>
+<dd><b><%== $sp->{spon_name} %></b>
+% if ( $sp->{spon_postaladdress}) {
+<br/>
+% my $spa = $sp->{spon_postaladdress};
+% $spa =~ s/\n/<br\/>/g;
+<%= $spa %>
+% }
+</dd>
+</dl>
+% }
+
+<p>Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.</p>
+
+<p>Freundliche Grüsse<br/>
+OK <%= $evnt->{evnt_name} %></p>
+
+</body>
+</html>
