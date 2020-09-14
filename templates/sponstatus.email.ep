@@ -28,8 +28,10 @@ Bestaetigen: <%= $sp->{href} %>/yes
 Ablehnen: <%= $sp->{href} %>/yes
 % }
 
-Sponsor <%= $sp->{spon_name} %>
+Name der Sponsorin oder des Sponsors <%= $sp->{spon_name} %>
 % if ( $sp->{spon_postaladdress}) {
+
+Rechnungsanschrift im Rechnungs-PDF (inkl Name)
 <%= $sp->{spon_postaladdress} %>
 % }
 
@@ -43,56 +45,59 @@ OK <%= $evnt->{evnt_name} %>
 ----
 <!doctype html>
 <html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+table {
+  border-collapse: collapse;
+}
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+tr:nth-child(even){background-color: #f2f2f2;}
+tr:hover {background-color: #ddd;}
+</style>
 <body>
 <h3><%== $evnt->{evnt_name} %><h3>
 <h2>Sponsoring Status for <%== $spon->[0]->{spon_email} %></h2>
 
-<style>
-dl {
-    margin-bottom: 2ex;
-}
-dd {
-    font-weigth: normal;
-}
-dt {
-    font-weigth: bold;
-}
-</style>
 
 % for my $sp (@$spon) {
 <h3><%= $sp->{part_id} %> - <%== $sp->{part_given} . ' ' .$sp->{part_family} %></h3>
 
-<dl>
+<table>
 % if ( $sp->{spon_fix} ) {
-<dt>Distanzunabhaengiger Sponsorbetrag</dt>
-<dd><%= $sp->{spon_fix} %> CHF</dd>
+<tr><td>Distanzunabhaengiger Sponsorbetrag</td><td><%= $sp->{spon_fix} %> CHF</td></tr>
 % }
 % if ( $sp->{spon_pkm} ) {
-<dt>Distanzabhaengiger Sponsorbetrag</dt>
-<dd><%= $sp->{spon_pkm} %> CHF/km</dd>
+<tr><td>Distanzabhaengiger Sponsorbetrag</td><td><%= $sp->{spon_pkm} %> CHF/km</td></tr>
 % }
-<dt>Status</dt>
+<tr><td>Status</td>
 % if ( $sp->{spon_refused_ts} ) {
-<dd><b>Abgelehnt (<%= $sp->{spon_refused_ts} %>)</b>
-<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></dd>
+<td><b>Abgelehnt</b> (<%= $sp->{spon_refused_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></td></tr>
 % } elsif ( $sp->{spon_confirmed_ts} ) {
-<dd><b>Bestaetigt (<%= $sp->{spon_confirmed_ts} %>)</b>
-<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></dd>
+<td><b>Bestätigt</b> (<%= $sp->{spon_confirmed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></td></tr>
 % } elsif ( $sp->{spon_emailed_ts} ) {
-<dd><b>Noch nicht entschieden (<%= $sp->{spon_emailed_ts} %>)</b>
-<a href="<%= $sp->{href} %>/yes">Bestaetigen</a> / 
-<a href="<%= $sp->{href} %>/no">Ablehnen</a></dd>
+<td><b>Noch nicht entschieden</b> (<%= $sp->{spon_emailed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Bestätigen</a> / 
+<a href="<%= $sp->{href} %>/no">Ablehnen</a></td></tr>
 % }
-<dt>Sponsor</dt>
-<dd><b><%== $sp->{spon_name} %></b>
+<tr><td>Name der Sponsorin oder des Sponsors</td>
+<td><b><%== $sp->{spon_name} %></b></td></tr>
 % if ( $sp->{spon_postaladdress}) {
-<br/>
 % my $spa = $sp->{spon_postaladdress};
 % $spa =~ s/\n/<br\/>/g;
-<%= $spa %>
+<tr><td>Rechnungsanschrift für Rechnungs-PDF (inkl Name)</td>
+<td><%= $spa %></td></tr>
 % }
-</dd>
-</dl>
+</td></tr>
+</table>
 % }
 
 <p>Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.</p>

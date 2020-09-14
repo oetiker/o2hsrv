@@ -6,7 +6,7 @@ Guten Tag <%= $enroller_given // $part_given %>
 
 Wir haben deine Anmeldung für <%= $evnt_name %> mit folgenden Daten erhalten:
 
-
+TN Nummer: <%= $part_id %>
 Vorname: <%= $part_given %>
 Name: <%= $part_family %>
 Jahrgang: <%= $part_yearofbirth %>
@@ -69,6 +69,7 @@ tr:hover {background-color: #ddd;}
 <p>Wir haben deine Anmeldung für den <%= $evnt_name %> mit folgenden Daten erhalten:</p>
 
 <table>
+<tr><td>TN Nummer:</td><td><%= $part_id %></td></tr>
 <tr><td>Name:</td><td><%= $part_given %> <%= $part_family %></td></tr>
 <tr><td>Jahrgang:</td><td> <%= $part_yearofbirth %></td></tr>
 <tr><td>Sex:</td><td><%= $sex_name %></td></tr>
