@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-13 23:54+0200\n"
+"POT-Creation-Date: 2020-09-18 23:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -182,7 +182,7 @@ msgid "Now you can fill in your enrolment information."
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Registration.pm:70
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:192
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:193
 msgid "%1 is required"
 msgstr ""
 
@@ -249,7 +249,7 @@ msgid "The sponsor amount is missing."
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151 lib/O2hSrv/GuiPlugin/EvntForm.pm:198
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:203
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:348 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 msgid "Failed to update record"
 msgstr ""
@@ -316,50 +316,50 @@ msgstr ""
 msgid "Reset Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:58
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:59
 msgid "Invalid email address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:61
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:62
 msgid "Unknown email address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:68
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:69
 msgid "email address in use"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:78
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:79
 msgid "Invalid token"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:86
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:87
 msgid "Passwords must be 8 chars or longer"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:88
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:89
 msgid "Passwords < 20 chars must contain upper- and lowercase letters"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:90
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:91
 msgid ""
 "Passwords < 16 chars must contain upper- and lowercase letters and numbers"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:92
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:93
 msgid ""
 "Passwords < 12 chars must contain upper- and lowercase letters and numbers "
 "and special characters"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:97
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:98
 msgid "Passwords must match"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:106
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:107
 msgid "Step 1 - eMail Address Validation"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:108
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:109
 msgid ""
 "Before setting your new password, you must validate your email address, "
 "enter the address and then press the [Request Token] button. Now check in "
@@ -367,63 +367,63 @@ msgid ""
 "Token field."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:115
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:116
 msgid "Step 2 - Set new Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:117
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:118
 msgid "Enter your new password below."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:124
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:125
 msgid "Email Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:137
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:138
 msgid "your@email.address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:142
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:143
 msgid "Validation Token"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:147
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:148
 msgid "the token is in your mailbox"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:160
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:161
 msgid "New Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:164
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:165
 msgid "type your new password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:173
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:174
 msgid "Repeat Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:176
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:177
 msgid "repeat the password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:186
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:187
 msgid "Set New Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:210
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:211
 msgid "Failed to update password for %1"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:229
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:230
 msgid "Request Token"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:243
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:244
 msgid "Token sent"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:244
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:245
 msgid "The token has been sent to your Mailbox."
 msgstr ""
 

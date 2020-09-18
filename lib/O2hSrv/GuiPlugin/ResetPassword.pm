@@ -55,6 +55,7 @@ has formCfg => sub {
     my $args = $self->args // {};
     my $form = $args->{currentFormData} // {};
     my $emailCheck = sub ($email,$fieldName=undef,$form={}) {
+        $email = lc($email//'');
         return trm("Invalid email address")
             unless $email and $email =~ /^[^@\s]+@[^@\s]+$/;
         if ($self->accountMustExist) {
@@ -67,7 +68,7 @@ has formCfg => sub {
         else {
             return trm("email address in use")
                 if $self->db->select('part',undef,{
-                    part_email => $email,
+                    part_email => lc($email),
                     part_evnt => $self->app->evntId,
                 })->hash;
         }
@@ -197,7 +198,7 @@ sub createAction ($self,$args) {
         $db->update('part',{
             part_hash => scrypt_hash($args->{pass1})
         },{
-            part_email => $args->{email},
+            part_email => lc($args->{email}),
             part_evnt => $self->app->evntId,
         });
         die mkerror(3834,trm("Failed to update record"))
@@ -207,7 +208,7 @@ sub createAction ($self,$args) {
     if ($@) {
         $self->log->error($@);
         die mkerror(3884,
-            trm("Failed to update password for %1",$args->{email}));
+            trm("Failed to update password for %1",lc($args->{email})));
     }
     return {
         action => 'dataSaved'
@@ -231,11 +232,11 @@ has actionCfg => sub {
             key => 'sendToken',
             actionHandler => sub ($self,$args) {
                 $self->mailer->sendMail({
-                    to => $args->{email},
+                    to => lc($args->{email}),
                     template => 'tokenmail',
                     args => {
-                        token => $self->getToken($args->{email}),
-                        email => $args->{email},
+                        token => $self->getToken(lc($args->{email})),
+                        email => lc($args->{email}),
                     }
                 });
                 return {
@@ -264,7 +265,7 @@ sub getAllFieldValues {
 
 sub getToken ($self,$email,$slot=sprintf("%04x",int(time / (8*3600)))) {
     return "no-token" unless $email;
-    return $slot.'g'.substr(md5_sum($email.$self->app->secrets->[0].$slot),0,4);
+    return $slot.'g'.substr(md5_sum(lc($email).$self->app->secrets->[0].$slot),0,4);
 }
 
 sub checkToken ($self,$email,$token) {

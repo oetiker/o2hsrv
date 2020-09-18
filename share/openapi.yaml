@@ -112,6 +112,7 @@ paths:
                           nullable: true
                         parts:
                           type: string
+                  
                   meta:
                     type: object
                     additionalProperties: false
@@ -124,6 +125,60 @@ paths:
                       pkm:
                         type: string
                         nullable: true
+        default:
+          $ref: '#/components/responses/ErrorResponse'                 
+
+  /webResults:
+    parameters:
+      - in: header
+        name: Origin
+        # required: true
+        schema:
+          type: string
+          pattern: "https?://.*"
+    get:
+      x-mojo-to:
+        controller: Report
+        action: webResults
+      summary: results for the webpage
+      responses:
+        200:
+          description: resulst for the webpage
+          content:
+            appliaction/json:
+              schema:
+                type: object
+                additionalProperties: false
+                properties:
+                  results:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        name:
+                          type: string
+                        grop:
+                          type: string
+                          nullable: true
+                        chf:
+                          type: string
+                          nullable: true
+                        dist:
+                          type: string
+                          nullable: true
+                        active:
+                          type: boolean
+                          nullable: true
+                        speed:
+                          type: string
+                          nullable: true
+                        start:
+                          type: string
+                          nullable: true
+                        duration:
+                          type: string
+                          nullable: true
         default:
           $ref: '#/components/responses/ErrorResponse'                 
 
@@ -293,10 +348,10 @@ paths:
                   type: string
                 spon_pkm:
                   type: string
-                  pattern: ^\s*([oOl\d]+([\.,][oOl\d]+)?)?\s*$
+                  pattern: ^\s*((-+|[oOl\d]+)([\.,][-oOl\d]*)?)?\s*$
                 spon_fix:
                   type: string
-                  pattern: ^\s*([oOl\d]+([\.,][oOl\d]+)?)?\s*$
+                  pattern: ^\s*((-+|[oOl\d]+)([\.,][-oOl\d]*)?)?\s*$
                 spon_postaladdress:
                   type: string
               required:

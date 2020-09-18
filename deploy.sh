@@ -8,6 +8,6 @@ echo ' -' >> CHANGES.new
 echo >> CHANGES.new
 cat CHANGES >> CHANGES.new && mv CHANGES.new CHANGES
 $EDITOR CHANGES
-./bootstrap
+#./bootstrap
 make dist
 cat $T-$V.tar.gz | ssh o2h@freddie 'tar zxf -;cd '$T'-'$V';./configure --prefix=$HOME/opt/'$T';make install;$HOME/start-o2hsrv.sh'

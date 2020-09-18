@@ -72,7 +72,7 @@ sub createAction ($self,$args) {
     }
     my $db = $self->db;
     my %metaInfo;
-    $args->{part_email} = delete $args->{email};
+    $args->{part_email} = lc(delete $args->{email});
     $args->{part_email_validated_ts} = time;
     $args->{part_evnt} = $self->app->evntId;
     $args->{part_hash} = scrypt_hash($args->{pass1});

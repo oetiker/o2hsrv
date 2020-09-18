@@ -16,7 +16,7 @@
   </thead>
   <tbody>
 % for my $l (@$shirts) {
-%   next if $l->{invo_create_ts} ge "2020-09-04";
+%   next if $l->{invo_create_ts} ge "2020-09-12";
     <tr><td><%= $l->{part_id} %></td>
 	<td><%= $l->{part_given} %> <%= $l->{part_family} %></td>
 	<td><%= $l->{camt54_amount} %></td>

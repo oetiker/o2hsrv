@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-13 23:54+0200\n"
+"POT-Creation-Date: 2020-09-18 23:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -274,7 +274,7 @@ msgstr "Rundenlänge zu kurz"
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:198 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:348
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:203
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
@@ -613,7 +613,7 @@ msgid "Now you can fill in your enrolment information."
 msgstr "Jetzt kannst du deine Anmeldung ausfüllen."
 
 #: lib/O2hSrv/GuiPlugin/Registration.pm:70
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:192
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:193
 msgid "%1 is required"
 msgstr "%1 ist erforderlich"
 
@@ -621,40 +621,40 @@ msgstr "%1 ist erforderlich"
 msgid "Reset Password"
 msgstr "Passwort zurücksetzen"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:58
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:59
 msgid "Invalid email address"
 msgstr "Ungültige E-Mail-Adresse"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:61
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:62
 msgid "Unknown email address"
 msgstr "Unbekannte E-Mail-Adresse"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:68
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:69
 msgid "email address in use"
 msgstr "E-Mail-Adresse schon in Gebrauch."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:78
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:79
 msgid "Invalid token"
 msgstr "PIN ungültig"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:86
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:87
 msgid "Passwords must be 8 chars or longer"
 msgstr "Das Passwort muss mindestens 8 Zeichen lang sein."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:88
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:89
 msgid "Passwords < 20 chars must contain upper- and lowercase letters"
 msgstr ""
 "Passwörter mit weniger als 20 Zeichen müssen Gross- und Kleinbuchstaben "
 "enthalten."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:90
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:91
 msgid ""
 "Passwords < 16 chars must contain upper- and lowercase letters and numbers"
 msgstr ""
 "Passwörter mit weniger als 16 Zeichen müssen Gross- und Kleinbuchstaben und "
 "Zahlen enthalten."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:92
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:93
 msgid ""
 "Passwords < 12 chars must contain upper- and lowercase letters and numbers "
 "and special characters"
@@ -662,15 +662,15 @@ msgstr ""
 "Passwörter mit weniger als 12 Zeichen müssen Grossbuchstaben, "
 "Kleinbuchstaben, Zahlen und Sonderzeichen enthalten."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:97
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:98
 msgid "Passwords must match"
 msgstr "Die Passwörter müssen übereinstimmen."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:106
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:107
 msgid "Step 1 - eMail Address Validation"
 msgstr "Schritt 1 – E-Mail-Adresse prüfen"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:108
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:109
 msgid ""
 "Before setting your new password, you must validate your email address, "
 "enter the address and then press the [Request Token] button. Now check in "
@@ -680,63 +680,63 @@ msgstr ""
 "Gib deine E-Mail-Adresse ein und fordere mit [PIN senden] einen PIN an. Du  "
 "findest den PIN in deiner Mailbox."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:115
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:116
 msgid "Step 2 - Set new Password"
 msgstr "Schritt 2 – Neues Passwort"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:117
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:118
 msgid "Enter your new password below."
 msgstr "Gib dein neues Passwort ein."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:124
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:125
 msgid "Email Address"
 msgstr "E-Mail-Adresse"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:137
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:138
 msgid "your@email.address"
 msgstr "deine@email.adresse"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:142
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:143
 msgid "Validation Token"
 msgstr "PIN"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:147
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:148
 msgid "the token is in your mailbox"
 msgstr "Der PIN ist in deiner Mailbox"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:160
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:161
 msgid "New Password"
 msgstr "Neues Passwort"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:164
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:165
 msgid "type your new password"
 msgstr "Tippen sie ihr Passwort"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:173
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:174
 msgid "Repeat Password"
 msgstr "Passwort bestätigen"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:176
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:177
 msgid "repeat the password"
 msgstr "Passwort wiederholen"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:186
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:187
 msgid "Set New Password"
 msgstr "Passwort setzen"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:210
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:211
 msgid "Failed to update password for %1"
 msgstr "Passwort für %1 konnte nicht gesetzt werden."
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:229
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:230
 msgid "Request Token"
 msgstr "PIN senden"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:243
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:244
 msgid "Token sent"
 msgstr "PIN gesendet"
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:244
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:245
 msgid "The token has been sent to your Mailbox."
 msgstr "Der PIN wurde an deine E-Mail-Adresse gesendet."
 
@@ -917,15 +917,6 @@ msgstr ""
 msgid "Failed to send mail to %1"
 msgstr "Mail an %1 konnte nicht gesendet werden."
 
-#~ msgid "Distance in km"
-#~ msgstr "Distanz in km"
-
-#~ msgid "Distance Source"
-#~ msgstr "Datenquelle Distanzmessung"
-
-#~ msgid "Cancellation"
-#~ msgstr "Abmeldung"
-
 #~ msgid ""
 #~ "Before starting the enrolment process, you must validate your email "
 #~ "address, enter the address and then press the [Request Token] button. Now "
@@ -934,3 +925,12 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 #~ msgstr ""
 #~ "Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN an. "
 #~ "Du findest den PIN in deiner Mailbox."
+
+#~ msgid "Cancellation"
+#~ msgstr "Abmeldung"
+
+#~ msgid "Distance Source"
+#~ msgstr "Datenquelle Distanzmessung"
+
+#~ msgid "Distance in km"
+#~ msgstr "Distanz in km"

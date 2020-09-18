@@ -68,11 +68,55 @@ SQL_END
     );
 }
 
+sub webResults ($c) {
+    $c->openapi->cors_exchange->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
+    my $db = $c->db;
+    my $now = time;
+    $c->render(openapi=>{
+        results => $db->query(<<SQL_END,$now,$ev,$ev)->hashes->to_array,
+SELECT part_given || ' ' || 
+       part_family AS name,
+       grop_name AS grop,
+       printf('%.1f',distance / 1000.0) AS dist,
+       printf('%.1f',spon_fix +
+       spon_pkm * distance / 1000) AS chf,
+       track_start_ts + duration + 300 > CAST(? AS integer) AS active,
+       strftime('%M''%S"', 1000 * duration / distance,'unixepoch') AS speed,
+       strftime('%d.%m %H:%M',track_start_ts,
+            'unixepoch','localtime') AS start,
+       strftime('%H:%Mh',t.duration,'unixepoch') AS duration 
+FROM part
+LEFT JOIN grop ON part_grop = grop_id
+JOIN  (SELECT a.track_tracktok, 
+        a.track_duration_s AS duration, 
+        a.track_distance_m AS distance,
+        a.track_start_ts
+       FROM track AS a
+       LEFT JOIN track AS b
+            ON a.track_tracktok = b.track_tracktok
+            AND a.track_distance_m < b.track_distance_m
+       WHERE b.track_tracktok IS NULL
+    ) AS t ON part_tracktok = t.track_tracktok
+LEFT JOIN (SELECT spon_part,
+        SUM(spon_fix) AS spon_fix,
+        SUM(spon_pkm) AS spon_pkm
+    FROM spon
+    WHERE spon_confirmed_ts IS NOT NULL
+    GROUP by spon_part) AS x ON x.spon_part = part_id
+WHERE part_evnt = CAST(? AS INTEGER) AND part_publish AND CAST(dist AS REAL) > 0.1
+ORDER BY distance DESC
+SQL_END
+    })
+}
+
 sub webData ($c) {
     $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
+    my $now = time;
     $c->render(openapi=>{
         part => $db->query(<<SQL_END,$ev)->hashes->to_array,
 SELECT 
@@ -137,7 +181,7 @@ LEFT JOIN (SELECT spon_part,
     GROUP by spon_part) AS x ON spon_part = part_id
 WHERE part_evnt = ?
 SQL_END
-    })
+    });
 }
 
 

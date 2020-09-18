@@ -24,7 +24,7 @@ sub login ($self,$login,$password) {
     if (my $evntId = $self->evntId){
         my $db = $self->mojoSqlDb;
         if (my $part = $db->select('part',undef,{
-            part_email => $login,
+            part_email => lc($login),
             part_evnt => $evntId,
             part_email_validated_ts => { -not => undef }
         })->hash){
