@@ -235,7 +235,8 @@ has actionCfg => sub {
                     action => 'reload',
                 };
             }
-        }
+        },
+        $self->makeExportAction()
     ];
 };
 
@@ -262,12 +263,12 @@ sub getAllFieldValues ($self,$args,$current,$options) {
     };
 }
 
-sub getTableRowCount ($self,$args,$options) {
+sub getTableRowCount ($self,$args,$options={}) {
+    $self->log->debug(dumper $args);
     my $partId =
         $self->config->{mode} eq 'part'
-        ? $args->{parentFormData}{part_id}
-        : $args->{parentFormData}{selection}{part_id};
-    $self->log->debug(dumper $args);
+        ? $args->{parentFormData}{part_id} // $args->{part_id}
+        : $args->{parentFormData}{selection}{part_id} // $args->{part_id};
     die mkerror(8888,trm('access denied'))
         unless $partId and $self->user->mayIEditPart($partId);
 
@@ -276,14 +277,15 @@ sub getTableRowCount ($self,$args,$options) {
     })->hash->{count};
 }
 
-sub getTableData ($self,$args,$options) {
+sub getTableData ($self,$args,$options={}) {
     my $SORT = '';
     my $db = $self->db;
     my $dbh = $db->dbh;
+    $self->log->debug('getTableData'.dumper $args);
     my $partId =
         $self->config->{mode} eq 'part'
-        ? $args->{parentFormData}{part_id}
-        : $args->{parentFormData}{selection}{part_id};
+        ? $args->{parentFormData}{part_id} // $args->{formData}{part_id}
+        : $args->{parentFormData}{selection}{part_id} // $args->{formData}{part_id};
     die mkerror(2883,trm('access denied'))
         unless $partId and $self->user->mayIEditPart($partId);
 
