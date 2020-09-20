@@ -67,36 +67,93 @@ SQL_END
         template => 'shirtListPlus',
     );
 }
+sub trackTokDump ($self) {
+    $self->openapi->valid_input or return;
+    my $tag = $self->param('tag');
+    my $ev = $self->app->evntId;
+    my $tracks = $self->db->query(<<SQL_END,$tag,$ev)->hashes->to_array;
+SELECT track.*
+FROM track JOIN tracktok ON track_tracktok = tracktok_id
+WHERE tracktok_tag = ? AND track_evnt = CAST(? AS INTEGER)
+ORDER BY track_duration_s
+SQL_END
+    my $prev;
+    for my $row (@$tracks){
+        if ($prev) {
+            my $step = $row->{step} =$row->{track_distance_m} 
+            - $prev->{track_distance_m};
+            $row->{speed} = gmtime((
+                $row->{track_duration_s} 
+                - $prev->{track_duration_s}) / 
+                $step * 1000)->strftime('%M\'%S"')
+                if $step > 0;
+        }
+        $row->{duration} = gmtime($row->{track_duration_s})->strftime("%H:%M");
+        $row->{start} = localtime($row->{track_start_ts})->strftime("%d.%m.%Y %H:%M:%S");
+        $prev = $row;
+    }
+    $self->stash(
+        tracks => $tracks,
+        tag => $tag,
+    );
+    return  $self->render(
+        status=>200,
+        template => 'trackTokDump',
+    );
+}
 
+my %webResultsCache;
 sub webResults ($c) {
+    if ($webResultsCache{ts} + 60 > time) {
+        return $c->render(openapi=>$webResultsCache{data})
+    };
+
     $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
     my $now = time;
-    $c->render(openapi=>{
+    $webResultsCache{ts} = $now;
+    $c->render(openapi => $webResultsCache{data} = {
         results => $db->query(<<SQL_END,$now,$ev,$ev)->hashes->to_array,
 SELECT part_given || ' ' || 
        part_family AS name,
        grop_name AS grop,
-       printf('%.1f',distance / 1000.0) AS dist,
-       printf('%.1f',spon_fix +
-       spon_pkm * distance / 1000) AS chf,
-       track_start_ts + duration + 300 > CAST(? AS integer) AS active,
-       strftime('%M''%S"', 1000 * duration / distance,'unixepoch') AS speed,
-       strftime('%d.%m %H:%M',track_start_ts,
-            'unixepoch','localtime') AS start,
-       strftime('%H:%Mh',t.duration,'unixepoch') AS duration 
+       printf('%.1f',COALESCE(part_distance_km,distance / 1000.0)) AS dist,
+       printf('%.2f',COALESCE(spon_fix,0) +
+        COALESCE(spon_pkm,0) * COALESCE(part_distance_km,distance / 1000.0)) AS chf,
+        CASE WHEN part_distance_km >= 0 
+            THEN 0 
+            ELSE track_start_ts + duration + 300 > CAST(? AS integer) 
+        END AS active,
+       CASE WHEN part_distance_km  >= 0  
+            THEN strftime('%M''%S"', 2*3600 / part_distance_km,'unixepoch') 
+            ELSE strftime('%M''%S"', 
+                CASE 
+                  WHEN 1000 * duration / distance < 3600 
+                  THEN 1000 * duration / distance 
+                  ELSE NULL 
+                END,'unixepoch')
+        END AS speed,
+       CASE WHEN part_distance_km  >= 0  
+            THEN 'SD' 
+            ELSE strftime('%d.%m %H:%M',track_start_ts,
+            'unixepoch','localtime') 
+        END AS start,
+       CASE WHEN part_distance_km  >= 0  
+            THEN '02:00h'
+            ELSE strftime('%H:%Mh',t.duration,'unixepoch') 
+        END AS duration 
 FROM part
 LEFT JOIN grop ON part_grop = grop_id
-JOIN  (SELECT a.track_tracktok, 
+LEFT JOIN  (SELECT a.track_tracktok, 
         a.track_duration_s AS duration, 
         a.track_distance_m AS distance,
         a.track_start_ts
        FROM track AS a
        LEFT JOIN track AS b
             ON a.track_tracktok = b.track_tracktok
-            AND a.track_distance_m < b.track_distance_m
+            AND a.track_distance_m + a.track_duration_s / 10000.0 < 1.0*b.track_distance_m + b.track_duration_s / 10000.0
        WHERE b.track_tracktok IS NULL
     ) AS t ON part_tracktok = t.track_tracktok
 LEFT JOIN (SELECT spon_part,
@@ -105,19 +162,26 @@ LEFT JOIN (SELECT spon_part,
     FROM spon
     WHERE spon_confirmed_ts IS NOT NULL
     GROUP by spon_part) AS x ON x.spon_part = part_id
-WHERE part_evnt = CAST(? AS INTEGER) AND part_publish AND CAST(dist AS REAL) > 0.1
-ORDER BY distance DESC
+WHERE part_evnt = CAST(? AS INTEGER) 
+AND part_publish 
+AND CAST(dist AS REAL) > 0.1
+ORDER BY CAST(dist AS REAL) DESC
 SQL_END
     })
 }
 
+my %webDataCache;
 sub webData ($c) {
+    if ($webDataCache{ts} + 60 > time) {
+        return $c->render(openapi=>$webDataCache{data})
+    }
     $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
     my $now = time;
-    $c->render(openapi=>{
+    $webDataCache{ts} = $now;
+    $c->render(openapi=>$webDataCache{data}={
         part => $db->query(<<SQL_END,$ev)->hashes->to_array,
 SELECT 
     part_given AS given,
@@ -170,8 +234,25 @@ SQL_END
         meta => $db->query(<<SQL_END,$ev)->hash,
 SELECT
     COUNT(*) AS parts,
+    SUM(CASE WHEN COALESCE(
+            part_distance_km,
+            track_distance_km
+        ) IS NULL THEN 0 ELSE 1 END) AS completed,
     SUM(spon_fix) AS fix,
-    SUM(spon_pkm) AS pkm
+    SUM(spon_pkm) AS pkm,
+    printf('%.0f',SUM(
+        COALESCE(
+            part_distance_km,
+            track_distance_km
+        )
+    )) AS totalkm,
+    printf('%.0f',SUM(
+        COALESCE(
+            part_distance_km,
+            track_distance_km
+        ) * COALESCE(spon_pkm,0.0) 
+        + COALESCE(spon_fix,0.0)
+    )) AS totalchf
 FROM part
 LEFT JOIN (SELECT spon_part,
         SUM(spon_fix) AS spon_fix,
@@ -179,7 +260,12 @@ LEFT JOIN (SELECT spon_part,
     FROM spon
     WHERE spon_confirmed_ts IS NOT NULL
     GROUP by spon_part) AS x ON spon_part = part_id
-WHERE part_evnt = ?
+LEFT JOIN  (SELECT track_tracktok, 
+        MAX(track_distance_m)/1000.0 as track_distance_km
+        FROM track
+        GROUP by track_tracktok
+    ) AS t ON part_tracktok = track_tracktok
+WHERE part_evnt = ? 
 SQL_END
     });
 }

@@ -96,6 +96,9 @@ has formCfg => sub ($self) {
     my $gotIv = $type =~ /^edit/ ? ($db->select('part','part_invo',{
         part_id => $id
     })->hash // {})->{part_invo} : undef;
+    my $evntStarted = $db->select('evnt',undef,{
+        evnt_id => $self->app->evntId
+    })->hash->{evnt_start_first_ts} < time;
     $self->log->debug("#### gotIf $type $gotIv") if $gotIv;
     my $shirts = $db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
@@ -224,6 +227,7 @@ has formCfg => sub ($self) {
             key => 'part_tracktok',
             label => trm('TrackTok Tag'),
             widget => 'text',
+            triggerFormReset => true,
             set => {
                 liveUpdateOnRxMatch => '^\S{4}-\S{4}$',
                 placeholder => trm('Start the TrackTok App on your Mobile to find your Tag.')
@@ -237,6 +241,39 @@ has formCfg => sub ($self) {
                 return "";
             },
         },
+        ($evntStarted ? (
+         {
+                widget => 'header',
+                label => trm('Distanzmessung'),
+                note => trm('You have two options for reporting your running distance. Either use the TrackTok App to automatically report your distance or enter the distance by hand.'),
+                key => 'distance_header'
+        },
+        {
+            key => 'token_distance',
+            label => trm('TrackTok Distance'),
+            widget => 'text',
+            set => {
+                readOnly => true,
+            },
+        },
+        {
+            key => 'part_distance_km',
+            label => trm('Selfreported Distance (km)'),
+            widget => 'text',
+            set => {
+                placeholder => trm('x.y    (in Kilometer)')
+            },
+            validator => sub ($value,$fieldName,$form) {
+                if (not $value =~ s/^\s*(\d+(?:\.\d+)?)\s*$/$1/){
+                    return trm("Invalid Number");
+                }
+                if ($value > 44) {
+                    return trm("You should try running a marathon!");
+                }
+                $_[0] = $value;
+                return "";
+            },
+        }):()),
         $type =~ /^edit/ ? ( {
                 widget => 'header',
                 label => trm('Sponsor-Link'),
@@ -316,7 +353,7 @@ has actionCfg => sub {
         $args->{part_evnt} = $self->app->evntId;
         my $fieldMap = { (map { 
                 "part_".$_ => $args->{"part_".$_} 
-            } qw(given evnt family sex tracktok yearofbirth grop relay publish
+            } qw(given evnt family sex distance_km tracktok yearofbirth grop relay publish
             shirt shirt_address)),
             part_enroller => $self->user->partId,
             $mode eq 'self' ? (
@@ -340,7 +377,9 @@ has actionCfg => sub {
                 delete $fieldMap->{part_shirt};
                 delete $fieldMap->{part_shirt_address};
             }
-
+            # sqlite is particular in this way
+            $fieldMap->{part_distance_km} = undef 
+                unless $fieldMap->{part_distance_km};
             $db->update('part', $fieldMap,{ 
                 part_id => $args->{part_id},
                 part_evnt => $self->app->evntId,
@@ -449,7 +488,7 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} if $self->config->{type} !~ /^edit/;
     my $id = $args->{selection}{part_id} // $self->user->partId;
     return {} unless $id;
-    return {} unless $self->user->mayIEditPart($id);
+    return {} unless $self->user->may('admin') or $self->user->mayIEditPart($id);
     my $db = $self->db;
     my $data = $db->query(<<SQL_END,$id,$self->app->evntId)->hash;
 SELECT
@@ -463,11 +502,19 @@ SELECT
     part_mailinglist,
     shirt_name,
     tracktok_tag as part_tracktok,
+    token_distance,
+    part_distance_km,
     part_grop,
     part_shirt,
     part_shirt_address
 FROM part
-LEFT JOIN tracktok ON part_tracktok = tracktok_id
+LEFT JOIN tracktok ON part.part_tracktok = tracktok_id
+LEFT JOIN (
+    SELECT track_tracktok,track_evnt,
+      printf('%.1f km',MAX(track_distance_m)/1000) AS token_distance
+    FROM track
+    GROUP BY track_tracktok,track_evnt
+) x ON x.track_tracktok = part.part_tracktok AND part_evnt = x.track_evnt
 LEFT JOIN shirt ON part_shirt = shirt_id
 WHERE part_id = ? AND part_evnt = ?
 SQL_END
