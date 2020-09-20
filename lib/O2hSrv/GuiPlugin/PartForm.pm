@@ -511,7 +511,7 @@ FROM part
 LEFT JOIN tracktok ON part.part_tracktok = tracktok_id
 LEFT JOIN (
     SELECT track_tracktok,track_evnt,
-      printf('%.1f km',MAX(track_distance_m)/1000) AS token_distance
+      printf('%.1f km',MAX(track_distance_m)/1000.0) AS token_distance
     FROM track
     GROUP BY track_tracktok,track_evnt
 ) x ON x.track_tracktok = part.part_tracktok AND part_evnt = x.track_evnt

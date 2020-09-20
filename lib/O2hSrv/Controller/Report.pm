@@ -146,7 +146,7 @@ SELECT part_given || ' ' ||
         END AS duration 
 FROM part
 LEFT JOIN grop ON part_grop = grop_id
-LEFT JOIN  (SELECT a.track_tracktok, 
+LEFT JOIN  (SELECT DISTINCT a.track_tracktok, 
         a.track_duration_s AS duration, 
         a.track_distance_m AS distance,
         a.track_start_ts
