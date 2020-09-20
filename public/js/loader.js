@@ -52,7 +52,7 @@ function o2hLoader(url, cssClass, interval) {
         var reqListener = function (e) {
             if (oReq.status == 200){
                 var data = JSON.parse(oReq.response);
-                data['now'] = Date();
+                data['now'] = Date().substring(0,24);
                 runPage(data);
             }
         }

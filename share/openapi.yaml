@@ -48,6 +48,30 @@ paths:
                 type: string
         default:
           $ref: '#/components/responses/ErrorResponse'
+  /trackTokDump/{tag}:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: trackTokDump
+      parameters:
+        - name: tag
+          in: path
+          required: true
+          description: tracktok tag
+          schema:
+            type: string
+      summary: |
+        see all data recorded for a track tok tag
+      responses:
+        200:
+          description: tracktok dump
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
   /webData:
     parameters:
       - in: header
@@ -119,10 +143,18 @@ paths:
                     properties:
                       parts:
                         type: string
+                      completed:
+                        type: string 
                       fix:
                         type: string
                         nullable: true
                       pkm:
+                        type: string
+                        nullable: true
+                      totalkm:
+                        type: string
+                        nullable: true
+                      totalchf:
                         type: string
                         nullable: true
         default:
