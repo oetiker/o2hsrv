@@ -73,18 +73,18 @@ paths:
           $ref: '#/components/responses/ErrorResponse'
 
   /webData:
-    parameters:
-      - in: header
-        name: Origin
-        # required: true
-        schema:
-          type: string
-          pattern: "https?://.*"
     get:
       x-mojo-to:
         controller: Report
         action: webData
       summary: status info for the webpage
+      parameters:
+        - in: header
+          name: Origin
+          # required: true
+          schema:
+            type: string
+            pattern: https?://.+
       responses:
         200:
           description: information about the event
@@ -160,19 +160,41 @@ paths:
         default:
           $ref: '#/components/responses/ErrorResponse'                 
 
+  /partList/{pass}:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: partList
+      summary: who is here
+      parameters:
+        - name: pass
+          in: path
+          required: true
+          description: access
+          schema:
+            type: string
+      responses:
+        200:
+          description: information about the event
+          content:
+            text/plain:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'                 
+
   /webResults:
-    parameters:
-      - in: header
-        name: Origin
-        # required: true
-        schema:
-          type: string
-          pattern: "https?://.*"
     get:
       x-mojo-to:
         controller: Report
         action: webResults
       summary: results for the webpage
+      parameters:
+        - in: header
+          name: Origin
+          schema:
+            type: string
+            pattern: https?://.+
       responses:
         200:
           description: resulst for the webpage
@@ -211,6 +233,8 @@ paths:
                         duration:
                           type: string
                           nullable: true
+                        link:
+                          type: string
         default:
           $ref: '#/components/responses/ErrorResponse'                 
 

@@ -23,21 +23,21 @@ FRONTEND:
       width: 400
       height: 330
 
-  registration_popup:
-    plugin: RegisterNewAccount
-    set:
-      width: 630
-      height: 640
-
+#  registration_popup:
+#    plugin: RegisterNewAccount
+#    set:
+#      width: 630
+#      height: 640
+#
 PLUGIN:
   - ResetPassword:
       module: ResetPassword
       unlisted: true
       tab-name: Passwort vergessen
-  - RegisterNewAccount:
-      module: Registration
-      unlisted: true
-      tab-name: Für den Lauf Anmelden
+#  - RegisterNewAccount:
+#      module: Registration
+#      unlisted: true
+#      tab-name: Für den Lauf Anmelden
   - InitialUser:
       module: UserForm
       mode: init

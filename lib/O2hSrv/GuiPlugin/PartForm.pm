@@ -23,7 +23,7 @@ The Location Edit Form
 =cut
 
 has checkAccess => sub ($self) {
-    return 1 if $self->user->partId;
+    return 1 if $self->user->partId or $self->user->may('admin');
     return 0;
 };
 
@@ -167,6 +167,11 @@ has formCfg => sub ($self) {
                             qw(sex_name)
                         ]
                 )->hashes->to_array}]
+            },
+            validator => sub ($value,$fieldName,$form) {
+                return trm("Please decide on your gender")
+                    unless $value;
+                return;
             }
         },
         {

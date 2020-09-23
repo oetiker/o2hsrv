@@ -5,9 +5,9 @@
  *********************************************************************** */
 qx.Theme.define("o2hsrv.theme.Theme", {
     meta : {
-        /* color : qx.theme.tangible.ColorDark,
+       /* color : qx.theme.tangible.ColorLight,
         decoration : qx.theme.tangible.Decoration,
-        font : qx.theme.tangible.Font,
+        font : o2hsrv.theme.Font,
         icon : qx.theme.icon.Tango,
         appearance : qx.theme.tangible.Appearance */
         color : callbackery.theme.Color,

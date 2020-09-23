@@ -102,13 +102,35 @@ SQL_END
     );
 }
 
+sub partList ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
+    my $db = $c->db;
+    my @cols = qw(part_id part_given part_family part_email part_publish part_mailinglist part_enroller);
+    my $cols = join(",",@cols);
+    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
+SELECT $cols from part where part_evnt = ? order by part_id;
+SQL_END
+    my $all = '';
+    for my $row (@$data){
+       if (not $all) {
+         $all = join("\t", @cols)."\n";
+       }
+       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
+    }
+    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    $c->render(text => $all);
+}
+
 my %webResultsCache;
 sub webResults ($c) {
-    if ($webResultsCache{ts} + 60 > time) {
+    $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
+    $c->openapi->cors_exchange->openapi->valid_input or return;
+    if ($webResultsCache{ts}//0 + 60 > time) {
         return $c->render(openapi=>$webResultsCache{data})
     };
 
-    $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
@@ -143,7 +165,8 @@ SELECT part_given || ' ' ||
        CASE WHEN part_distance_km  >= 0  
             THEN '02:00h'
             ELSE strftime('%H:%Mh',t.duration,'unixepoch') 
-        END AS duration 
+        END AS duration,
+        '${bu}' || part_id AS link 
 FROM part
 LEFT JOIN grop ON part_grop = grop_id
 LEFT JOIN  (SELECT DISTINCT a.track_tracktok, 
@@ -172,10 +195,11 @@ SQL_END
 
 my %webDataCache;
 sub webData ($c) {
-    if ($webDataCache{ts} + 60 > time) {
+    $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
+    $c->openapi->cors_exchange->openapi->valid_input or return;
+    if ($webDataCache{ts}//0 + 60 > time) {
         return $c->render(openapi=>$webDataCache{data})
     }
-    $c->openapi->cors_exchange->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
