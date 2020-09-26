@@ -7,6 +7,7 @@ use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
 use LaTeX::Encode;
 use Mojo::IOLoop;
+use Storable qw(freeze thaw);
 
 has app => sub {
     die "app property must be set";
@@ -42,13 +43,43 @@ has db => sub ($self) {
     $self->app->database->sql->db;
 };
 
-sub getPdf ($self) {
-    my $args = $self->args;
-    for my $key (keys %$args){
-        next unless $args->{$key};
-        $args->{$key} = latex_encode($args->{$key});
-        $args->{$key} =~ s{\n}{\\\\}g
+sub latexEscape ($value) {
+    return '' if not defined $value;
+    my $ret = latex_encode($value);
+    $ret =~ s{\r?\n}{\\\\}g;
+    return $ret;
+}
+
+sub walk;
+sub walk ($in) {
+    if (my $r = ref $in) {
+        if ($r eq 'HASH'){
+            for my $k (keys %$in){
+                walk($in->{$k});
+            }            
+        }
+        elsif ($r eq 'ARRAY') {
+            for my $v (@$in) {
+                walk($v);
+            };
+        }
+        else {
+            warn "skipping $r";
+        }
     }
+    else {
+        $_[0] = latexEscape($in)
+    }
+}
+
+sub getPdf ($self) {
+    my $args = $self->args or do {
+        $self->log->debug("skipping empty invoice");
+        return;
+    };
+    $args = thaw(freeze($args));
+    walk($args); # escape latex
+    #$self->log->debug(dumper $args);
     my $tex = $self->mt->render_file(
         $self->home->child('templates',$self->template.'.tex.ep'),
     $args);
@@ -72,6 +103,7 @@ sub getPdf ($self) {
         return $pdf;
     }
     $self->log->error($@);
+    $self->log->debug("TEX:".$tex);
     die mkerror(8374,"There was a problem $@");
 }
 
@@ -81,4 +113,12 @@ sub getPdf_p ($self) {
     });
 }
 
+sub esrChecksum ($self,$input) {
+    my @map = ( 0, 9, 4, 6, 8, 2, 7, 1, 3, 5 );
+    my $keep = 0;
+    for my $number ($input =~ m/(\d)/g){
+        $keep = $map[($keep+$number) % 10 ];
+    }
+    return ((10 - $keep) % 10);
+};
 1;

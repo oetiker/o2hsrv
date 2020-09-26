@@ -905,3 +905,7 @@ msgstr ""
 #: lib/O2hSrv/Model/Email.pm:131
 msgid "Failed to send mail to %1"
 msgstr ""
+
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:95 lib/O2hSrv/Model/InvoiceSponsor.pm:96
+msgid "%d.%m.%Y"
+msgstr ""

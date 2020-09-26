@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-23 14:55+0200\n"
+"POT-Creation-Date: 2020-09-27 00:09+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -805,6 +805,10 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/GroupForm.pm:164
 msgid "What are you going to use the money for?"
+msgstr ""
+
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:95 lib/O2hSrv/Model/InvoiceSponsor.pm:96
+msgid "%d.%m.%Y"
 msgstr ""
 
 #: lib/O2hSrv/Model/Email.pm:131

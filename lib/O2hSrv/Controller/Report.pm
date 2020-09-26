@@ -137,54 +137,28 @@ sub webResults ($c) {
     my $now = time;
     $webResultsCache{ts} = $now;
     $c->render(openapi => $webResultsCache{data} = {
-        results => $db->query(<<SQL_END,$now,$ev,$ev)->hashes->to_array,
-SELECT part_given || ' ' || 
-       part_family AS name,
+        results => $db->query(<<SQL_END,$now,$ev,$ev,$ev)->hashes->to_array,
+SELECT part_given || ' ' || part_family AS name,
        grop_name AS grop,
-       printf('%.1f',COALESCE(part_distance_km,distance / 1000.0)) AS dist,
-       printf('%.2f',COALESCE(spon_fix,0) +
-        COALESCE(spon_pkm,0) * COALESCE(part_distance_km,distance / 1000.0)) AS chf,
-        CASE WHEN part_distance_km >= 0 
-            THEN 0 
-            ELSE track_start_ts + duration + 300 > CAST(? AS integer) 
-        END AS active,
-       CASE WHEN part_distance_km  >= 0  
+       printf('%.1f',partview_distance_km) AS dist,
+       printf('%.2f',partview_spon_chf) AS chf,
+       CASE WHEN track_start_ts + track_duration_s + 300 > CAST(? AS integer) 
+            THEN true ELSE false END AS active,
+       CASE WHEN part_distance_km  > 0  
             THEN strftime('%M''%S"', 2*3600 / part_distance_km,'unixepoch') 
-            ELSE strftime('%M''%S"', 
-                CASE 
-                  WHEN 1000 * duration / distance < 3600 
-                  THEN 1000 * duration / distance 
-                  ELSE NULL 
-                END,'unixepoch')
-        END AS speed,
-       CASE WHEN part_distance_km  >= 0  
+            ELSE strftime('%M''%S"', trackview_speed,'unixepoch')
+       END AS speed,
+       CASE WHEN part_distance_km  > 0  
             THEN 'SD' 
             ELSE strftime('%d.%m %H:%M',track_start_ts,
             'unixepoch','localtime') 
-        END AS start,
-       CASE WHEN part_distance_km  >= 0  
+       END AS start,
+       CASE WHEN part_distance_km  > 0  
             THEN '02:00h'
-            ELSE strftime('%H:%Mh',t.duration,'unixepoch') 
+            ELSE strftime('%H:%Mh',track_duration_s,'unixepoch') 
         END AS duration,
         '${bu}' || part_id AS link 
-FROM part
-LEFT JOIN grop ON part_grop = grop_id
-LEFT JOIN  (SELECT DISTINCT a.track_tracktok, 
-        a.track_duration_s AS duration, 
-        a.track_distance_m AS distance,
-        a.track_start_ts
-       FROM track AS a
-       LEFT JOIN track AS b
-            ON a.track_tracktok = b.track_tracktok
-            AND a.track_distance_m + a.track_duration_s / 10000.0 < 1.0*b.track_distance_m + b.track_duration_s / 10000.0
-       WHERE b.track_tracktok IS NULL
-    ) AS t ON part_tracktok = t.track_tracktok
-LEFT JOIN (SELECT spon_part,
-        SUM(spon_fix) AS spon_fix,
-        SUM(spon_pkm) AS spon_pkm
-    FROM spon
-    WHERE spon_confirmed_ts IS NOT NULL
-    GROUP by spon_part) AS x ON x.spon_part = part_id
+FROM partview
 WHERE part_evnt = CAST(? AS INTEGER) 
 AND part_publish 
 AND CAST(dist AS REAL) > 0.1
@@ -258,37 +232,12 @@ SQL_END
         meta => $db->query(<<SQL_END,$ev)->hash,
 SELECT
     COUNT(*) AS parts,
-    SUM(CASE WHEN COALESCE(
-            part_distance_km,
-            track_distance_km
-        ) IS NULL THEN 0 ELSE 1 END) AS completed,
+    SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
     SUM(spon_fix) AS fix,
     SUM(spon_pkm) AS pkm,
-    printf('%.0f',SUM(
-        COALESCE(
-            part_distance_km,
-            track_distance_km
-        )
-    )) AS totalkm,
-    printf('%.0f',SUM(
-        COALESCE(
-            part_distance_km,
-            track_distance_km
-        ) * COALESCE(spon_pkm,0.0) 
-        + COALESCE(spon_fix,0.0)
-    )) AS totalchf
-FROM part
-LEFT JOIN (SELECT spon_part,
-        SUM(spon_fix) AS spon_fix,
-        SUM(spon_pkm) AS spon_pkm
-    FROM spon
-    WHERE spon_confirmed_ts IS NOT NULL
-    GROUP by spon_part) AS x ON spon_part = part_id
-LEFT JOIN  (SELECT track_tracktok, 
-        MAX(track_distance_m)/1000.0 as track_distance_km
-        FROM track
-        GROUP by track_tracktok
-    ) AS t ON part_tracktok = track_tracktok
+    printf('%.0f',SUM(partview_distance_km)) AS totalkm,
+    printf('%.0f',SUM(partview_spon_chf)) AS totalchf
+FROM partview
 WHERE part_evnt = ? 
 SQL_END
     });

@@ -41,7 +41,7 @@ SQL_END
         $rec->{invo_create_ts} = time;
         my $db = $self->db;
         my $tx = $db->begin;
-        $rec->{invo_id} = $self->db->insert('invo',{
+        $rec->{invo_id} = $db->insert('invo',{
             invo_type => 'shirt',
             invo_create_ts => $rec->{invo_create_ts}
         })->last_insert_id;
@@ -63,13 +63,5 @@ SQL_END
     return;
 };
 
-sub esrChecksum ($self,$input) {
-    my @map = ( 0, 9, 4, 6, 8, 2, 7, 1, 3, 5 );
-    my $keep = 0;
-    for my $number ($input =~ m/(\d)/g){
-        $keep = $map[($keep+$number) % 10 ];
-    }
-    return ((10 - $keep) % 10);
-};
 
 1;

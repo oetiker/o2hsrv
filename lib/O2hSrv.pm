@@ -258,3 +258,62 @@ CREATE TABLE camt54 (
     camt54_booking_ts INTEGER NOT NULL
 );
 
+-- 4 up
+
+ALTER TABLE invo ADD invo_amount DOUBLE;
+
+-- 5 up
+
+CREATE VIEW trackview AS SELECT DISTINCT 
+        a.track_tracktok, 
+        a.track_duration_s, 
+        a.track_distance_m,
+        a.track_distance_m / 1000.0 AS trackview_distance_km,
+        CASE 
+            WHEN 1000 * a.track_duration_s / a.track_distance_m  < 3600 
+            THEN 1000 * a.track_duration_s / a.track_distance_m 
+            ELSE NULL 
+        END AS trackview_speed,
+        a.track_start_ts,
+        a.track_evnt
+    FROM track AS a 
+    JOIN (SELECT 
+            track_tracktok,
+            track_evnt,
+            MAX(track_distance_m+track_duration_s/100000.0) AS distdur
+        FROM track
+        WHERE track_distance_m > 0
+        GROUP by track_evnt,track_tracktok) AS b 
+    ON a.track_tracktok = b.track_tracktok 
+        AND a.track_evnt = b.track_evnt
+    AND a.track_distance_m + a.track_duration_s / 100000.0 = distdur;
+
+CREATE VIEW sponview AS SELECT spon_part,
+        COALESCE(SUM(spon_fix),0.0) AS spon_fix,
+        COALESCE(SUM(spon_pkm),0.0) AS spon_pkm
+    FROM spon
+    WHERE spon_confirmed_ts > 0
+    GROUP by spon_part;
+
+CREATE VIEW partview AS 
+    SELECT *,
+    partview_distance_km * spon_pkm + spon_fix AS partview_spon_chf
+    FROM ( SELECT *,
+        CASE
+            WHEN part_distance_km > 0.0
+            THEN part_distance_km
+            WHEN trackview_distance_km > 0.0
+            THEN trackview_distance_km
+            ELSE 0.0
+        END AS partview_distance_km  
+        FROM part
+        LEFT JOIN grop ON part_grop = grop_id
+        LEFT JOIN trackview 
+            ON track_tracktok = part_tracktok AND track_evnt = part_evnt
+        LEFT JOIN sponview ON spon_part = part_id
+    );
+
+UPDATE spon 
+SET spon_name = TRIM(spon_name),
+    spon_email = TRIM(spon_email),
+    spon_postaladdress = TRIM(spon_postaladdress);
