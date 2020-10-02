@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-02 17:51+0200\n"
+"POT-Creation-Date: 2020-10-02 18:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -521,7 +521,7 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:141 lib/O2hSrv/GuiPlugin/PartForm.pm:208
+#: lib/O2hSrv/GuiPlugin/Part.pm:141
 msgid "Relay"
 msgstr ""
 
@@ -654,10 +654,6 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:201
 msgid "Not part of a group"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:211
-msgid "Runnig as part of Relay with others."
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:217

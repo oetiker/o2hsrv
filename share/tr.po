@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-02 17:51+0200\n"
+"POT-Creation-Date: 2020-10-02 18:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -447,7 +447,7 @@ msgstr ""
 msgid "Group"
 msgstr "Grup"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:141 lib/O2hSrv/GuiPlugin/PartForm.pm:208
+#: lib/O2hSrv/GuiPlugin/Part.pm:141
 msgid "Relay"
 msgstr "Bayrak koşusu"
 
@@ -519,10 +519,6 @@ msgstr "çok genç"
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:201
 msgid "Not part of a group"
 msgstr "Bir grubun parçası değil"
-
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:211
-msgid "Runnig as part of Relay with others."
-msgstr "Bayrak koşusuna katılım"
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:217
 msgid "Mailinglist"
@@ -995,33 +991,3 @@ msgstr "%1 e-posta gönderilemedi."
 #: lib/O2hSrv/Model/InvoiceSponsor.pm:98 lib/O2hSrv/Model/InvoiceSponsor.pm:101
 msgid "%d.%m.%Y"
 msgstr ""
-
-#~ msgid ""
-#~ "Before starting the enrolment process, you must validate your email "
-#~ "address, enter the address and then press the [Request Token] button. Now "
-#~ "check in your mailbox for an email with your token and enter this value "
-#~ "into the Token field."
-#~ msgstr ""
-#~ "E-posta adresinizi girin ve [PIN Gönder] ile bir PIN isteyin. PIN'i posta "
-#~ "kutunuzda bulabilirsiniz."
-
-#~ msgid "Cancellation"
-#~ msgstr "Oturumu kapat"
-
-#~ msgid "Distance Source"
-#~ msgstr "Mesafe ölçümü veri kaynağı"
-
-#~ msgid "Distance in km"
-#~ msgstr "Mesafe km"
-
-#~ msgid "Betrag pro km (CHF/TL)"
-#~ msgstr "Km başına miktar (CHF/TL)"
-
-#~ msgid "Betrag fix (CHF/TL)"
-#~ msgstr "Sabit miktar (CHF/TL)"
-
-#~ msgid "CHF (TL)/km"
-#~ msgstr "CHF (TL)/km"
-
-#~ msgid "CHF (TL) fix"
-#~ msgstr "CHF (TL) fiks"

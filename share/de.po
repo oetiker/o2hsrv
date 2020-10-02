@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-02 17:51+0200\n"
+"POT-Creation-Date: 2020-10-02 18:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -447,7 +447,7 @@ msgstr ""
 msgid "Group"
 msgstr "Gruppe"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:141 lib/O2hSrv/GuiPlugin/PartForm.pm:208
+#: lib/O2hSrv/GuiPlugin/Part.pm:141
 msgid "Relay"
 msgstr "Stafette"
 
@@ -519,10 +519,6 @@ msgstr "zu jung"
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:201
 msgid "Not part of a group"
 msgstr "Nicht Teil einer Gruppe"
-
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:211
-msgid "Runnig as part of Relay with others."
-msgstr "Teilnahme an einer Stafette"
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:217
 msgid "Mailinglist"
@@ -999,6 +995,9 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 #: lib/O2hSrv/Model/InvoiceSponsor.pm:98 lib/O2hSrv/Model/InvoiceSponsor.pm:101
 msgid "%d.%m.%Y"
 msgstr ""
+
+#~ msgid "Runnig as part of Relay with others."
+#~ msgstr "Teilnahme an einer Stafette"
 
 #~ msgid "Distance in km"
 #~ msgstr "Distanz in km"

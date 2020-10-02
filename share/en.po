@@ -422,7 +422,7 @@ msgstr ""
 msgid "Group"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:141 lib/O2hSrv/GuiPlugin/PartForm.pm:208
+#: lib/O2hSrv/GuiPlugin/Part.pm:141
 msgid "Relay"
 msgstr ""
 
@@ -491,10 +491,6 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:201
 msgid "Not part of a group"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:211
-msgid "Runnig as part of Relay with others."
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:217

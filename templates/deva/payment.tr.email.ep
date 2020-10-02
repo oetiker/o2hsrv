@@ -7,7 +7,8 @@ Merhaba <%= $enroller_given // $part_given // $spon_name %>
 Hesabımıza <%= $camt54_dbtr %> etarafından <%= $camt54_amount.' '.$camt54_currency %> miktarında ulaştı #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır.
 
 <p>Teşekkürler<br/>
-Deva Derneği <%= $evnt_name %>
+Deva Derneği
+<%= $evnt_name %>
 ----
 <!doctype html>
 <html>
@@ -15,7 +16,7 @@ Deva Derneği <%= $evnt_name %>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { 
+body {
     max-width: 60ex;
 }
 </style>
@@ -29,6 +30,7 @@ body {
 <p> Hesabımıza <%= $camt54_dbtr %> tarafından <%= $camt54_amount miktarında ulaştı.' '.$camt54_currency %>  #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır. </p>
 
 <p>Teşekkürler<br/>
-Deva Derneği <%= $evnt_name %></p>
+Deva Derneği <br/>
+<%= $evnt_name %></p>
 </body>
 </html>

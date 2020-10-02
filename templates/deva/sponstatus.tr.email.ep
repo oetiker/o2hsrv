@@ -41,7 +41,8 @@ Fatura adresi (isim dahil)
 Yürüyüşten sonra bir fatura alacaksınız. Aynı isim ve adrese sahip tüm sponsorluklar tek bir faturada özetlenecektir.
 
 Sevgiler
-Deva Derneği <%= $evnt->{evnt_name} %>
+Deva Derneği<br/>
+<%= $evnt->{evnt_name} %>
 ----
 <!doctype html>
 <html>
@@ -63,7 +64,7 @@ tr:hover {background-color: #ddd;}
 </style>
 <body>
 <h3><%== $evnt->{evnt_name} %><h3>
-<h2>Sponsoring Status for <%== $spon->[0]->{spon_email} %></h2>
+<h2>Sponsor Durumu <%== $spon->[0]->{spon_email} %></h2>
 
 
 % for my $sp (@$spon) {
@@ -71,39 +72,40 @@ tr:hover {background-color: #ddd;}
 
 <table>
 % if ( $sp->{spon_fix} ) {
-<tr><td>Distanzunabhaengiger Sponsorbetrag</td><td><%= $sp->{spon_fix} %> CHF</td></tr>
+<tr><td>fiks miktar </td><td><%= $sp->{spon_fix} %> CHF/TL</td></tr>
 % }
 % if ( $sp->{spon_pkm} ) {
-<tr><td>Distanzabhaengiger Sponsorbetrag</td><td><%= $sp->{spon_pkm} %> CHF/km</td></tr>
+<tr><td>KM mikat</td><td><%= $sp->{spon_pkm} %> CHF (TL) / KM</td></tr>
 % }
-<tr><td>Status</td>
+<tr><td>Durum</td>
 % if ( $sp->{spon_refused_ts} ) {
-<td><b>Abgelehnt</b> (<%= $sp->{spon_refused_ts} %>)
-<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></td></tr>
+<td><b>iptal</b> (<%= $sp->{spon_refused_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Düzenle</a></td></tr>
 % } elsif ( $sp->{spon_confirmed_ts} ) {
-<td><b>Bestätigt</b> (<%= $sp->{spon_confirmed_ts} %>)
-<a href="<%= $sp->{href} %>/yes">Bearbeiten</a></td></tr>
+<td><b>Onaylandı</b> (<%= $sp->{spon_confirmed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Düzenle</a></td></tr>
 % } elsif ( $sp->{spon_emailed_ts} ) {
-<td><b>Noch nicht entschieden</b> (<%= $sp->{spon_emailed_ts} %>)
-<a href="<%= $sp->{href} %>/yes">Bestätigen</a> /
-<a href="<%= $sp->{href} %>/no">Ablehnen</a></td></tr>
+<td><b>Henüz karar verilmedi</b> (<%= $sp->{spon_emailed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Onayla</a> /
+<a href="<%= $sp->{href} %>/no">İptal et</a></td></tr>
 % }
-<tr><td>Name der Sponsorin oder des Sponsors</td>
+<tr><td>Sponsor ismi</td>
 <td><b><%== $sp->{spon_name} %></b></td></tr>
 % if ( $sp->{spon_postaladdress}) {
 % my $spa = $sp->{spon_postaladdress};
 % $spa =~ s/\n/<br\/>/g;
-<tr><td>Rechnungsanschrift für Rechnungs-PDF (inkl Name)</td>
+<tr><td>Fatura adresi (isim dahil)</td>
 <td><%= $spa %></td></tr>
 % }
 </td></tr>
 </table>
 % }
 
-<p>Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.</p>
+<p>Yürüyüşten sonra bir fatura alacaksınız. Aynı isim ve adrese sahip tüm sponsorluklar tek bir faturada özetlenecektir.</p>
 
-<p>Freundliche Grüsse<br/>
-OK <%= $evnt->{evnt_name} %></p>
+<p>Sevgiler<br/>
+Deva Derneği<br/>
+<%= $evnt->{evnt_name} %></p>
 
 </body>
 </html>

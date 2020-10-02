@@ -4,7 +4,7 @@ Subject: Başvuru <%= $part_given %> <%= $part_family %>
 
 Merhaba <%= $enroller_given // $part_given %>
 
-Başvurun bu bilgilerle bize ulaştı <%= $evnt_name %>:
+<%= $evnt_name %> için başvurun bu bilgilerle bize ulaştı:
 
 Numara: <%= $part_id %>
 Isim: <%= $part_given %>
@@ -26,10 +26,11 @@ Başvuru tarihi: <%= $part_create_ts %>
 
 Sponsorlarına sana ait özel sponsor linkini gönderebilirsin <%= $spon_link %> Buraya tıklayarak sponsorluklarını kendileri belirtebilirler. </p>
 
-Başvurun <%= $enroller_email // $part_email %> kabul edilmiştir.
+Başvurun <%= $enroller_email // $part_email %> adresiyle kabul edilmiştir.
 
 Sevgiler
-Deva Derneği <%= $evnt_name %>
+Deva Derneği
+<%= $evnt_name %>
 ----
 <!doctype html>
 <html>
@@ -37,7 +38,7 @@ Deva Derneği <%= $evnt_name %>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { 
+body {
     max-width: 60ex;
 }
 table {
@@ -55,9 +56,9 @@ tr:hover {background-color: #ddd;}
 <h1>Başvuru</h1>
 <h2><%= $evnt_name %></h2>
 
-<p>Merhaba<%= $enroller_given // $part_given %></p>
+<p>Merhaba <%= $enroller_given // $part_given %></p>
 
-<p>Başvurun bu bilgilerle bize ulaştı <%= $evnt_name %> :</p>
+<p><%= $evnt_name %> için başvurun bu bilgilerle bize ulaştı <%= $evnt_name %> :</p>
 
 <table>
 <tr><td>Numara:</td><td><%= $part_id %></td></tr>
@@ -82,9 +83,10 @@ tr:hover {background-color: #ddd;}
 <p>Sponsorlarına sana ait özel sponsor linkini gönderebilirsin <%= $spon_link %> Buraya tıklayarak sponsorluklarını kendileri belirtebilirler. </p>
 
 
-<p>Başvurun <%= $enroller_email // $part_email %> kabul edilmiştir</p>
+<p>Başvurun <%= $enroller_email // $part_email %> adresiyle kabul edilmiştir.</p>
 
 <p>Sevgiler<br/>
-Deva Derneği <%= $evnt_name %></p>
+Deva Derneği<br/>
+<%= $evnt_name %></p>
 </body>
 </html>
