@@ -12,5 +12,8 @@
             "group": "xxx"
         }
     ],
-    "sqltools.useNodeRuntime": true
+    "sqltools.useNodeRuntime": true,
+    "remote.SSH.defaultForwardedPorts": [
+            3626
+    ]
 }

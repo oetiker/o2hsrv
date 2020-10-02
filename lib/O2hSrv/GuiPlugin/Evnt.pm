@@ -53,6 +53,13 @@ has tableCfg => sub ($self) {
             sortable => true,
         },
         {
+            label => trm('Tag'),
+            type => 'string',
+            width => '1*',
+            key => 'evnt_tag',
+            sortable => true,
+        },
+        {
             label => trm('URL'),
             type => 'string',
             width => '6*',
@@ -231,12 +238,12 @@ sub getTableData ($self,$args,$options) {
     my $dbh = $db->dbh;
     if ( $args->{sortColumn} ){
         $SORT = 'ORDER BY '.$dbh->quote_identifier($args->{sortColumn}).(
-            $args->{sortDesc} 
-            ? ' DESC' 
-            : ' ASC' 
+            $args->{sortDesc}
+            ? ' DESC'
+            : ' ASC'
         );
     }
-   
+
     my $data = $db->query(<<"SQL_END",
     SELECT * FROM evnt
     $SORT
@@ -258,13 +265,13 @@ SQL_END
             }
         };
 
-        $row->{evnt_duration} = 
+        $row->{evnt_duration} =
             gmtime($row->{evnt_duration_s})
                 ->strftime("%H:%M")
                     if $row->{evnt_duration_s};
         for my $field (qw(official first last)) {
             next unless $row->{"evnt_start_${field}_ts"};
-            $row->{"evnt_start_${field}"} = 
+            $row->{"evnt_start_${field}"} =
                 localtime($row->{"evnt_start_${field}_ts"})
                     ->strftime("%d.%m.%Y %H:%M");
         }

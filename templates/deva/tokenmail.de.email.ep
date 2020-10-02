@@ -1,0 +1,20 @@
+Subject: E-Mail-Adressbestätigung
+----
+Hallo <%= $email %>
+
+Der PIN zur Bestätigung Ihrer E-Mail-Adresse ist: <%= $token %>
+
+Herzliche Grüsse
+das Lauf-OK
+----
+<!doctype html>
+<html>
+<body>
+<p>Hallo <%= $email %></p>
+<p>Der PIN zur Bestätigung Ihrer E-Mail-Adresse ist: <b><code><%= $token %></code></b></p>
+
+<p>Herzliche Grüsse<br/>
+das Lauf-OK</p>
+
+</body>
+</html>

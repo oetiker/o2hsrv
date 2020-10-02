@@ -52,7 +52,7 @@ has formCfg => sub ($self) {
             required => true,
         },
         validator => sub ($value,$fieldName,$form) {
-            my $t = eval { 
+            my $t = eval {
                 localtime->strptime($value,"%d.%m.%Y %H:%M")->epoch;
             };
             if ($@) {
@@ -82,6 +82,14 @@ has formCfg => sub ($self) {
             },
         },
         {
+            key => 'evnt_tag',
+            label => trm('Tag'),
+            widget => 'text',
+            set => {
+                required => true,
+            },
+        },
+        {
             key => 'evnt_url',
             label => trm('URL'),
             widget => 'text',
@@ -98,7 +106,7 @@ has formCfg => sub ($self) {
                 placeholder => trm('hh:mm')
             },
             validator => sub ($value,$fieldName,$form) {
-                my $t = eval { 
+                my $t = eval {
                     gmtime->strptime($value,"%H:%M")->epoch;
                 };
                 if ($@) {
@@ -176,15 +184,15 @@ has formCfg => sub ($self) {
 
 has actionCfg => sub ($self) {
     my $type = $self->config->{type} // 'add';
-    
+
     my $handler = sub {
         my $self = shift;
         my $args = shift;
         my %metaInfo;
-        my $fieldMap = { map { 
-            "evnt_".$_ => $args->{"evnt_".$_} 
-            } qw(name url duration_s start_official_ts start_first_ts 
-            start_last_ts kid_year localproject_percentage 
+        my $fieldMap = { map {
+            "evnt_".$_ => $args->{"evnt_".$_}
+            } qw(name url duration_s start_official_ts start_first_ts tag
+            start_last_ts kid_year localproject_percentage
             grop_percentage lap_km)
         };
         if ($type eq 'add')  {
@@ -192,7 +200,7 @@ has actionCfg => sub ($self) {
         }
         else {
             my $db = $self->db;
-            $db->update('evnt', $fieldMap,{ 
+            $db->update('evnt', $fieldMap,{
                 evnt_id => $args->{evnt_id},
             });
             die mkerror(3834,trm("Failed to update record"))
@@ -237,14 +245,14 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     my $db = $self->db;
     my $data = $db->select('evnt',undef,
         {evnt_id => $id})->hash;
-    
-    $data->{evnt_duration_s} = 
+
+    $data->{evnt_duration_s} =
             gmtime($data->{evnt_duration_s})
                 ->strftime("%H:%M")
                     if $data->{evnt_duration_s};
     for (qw(official first last)) {
         next unless $data->{"evnt_start_${_}_ts"};
-        $data->{"evnt_start_${_}_ts"} = 
+        $data->{"evnt_start_${_}_ts"} =
             localtime($data->{"evnt_start_${_}_ts"})
                 ->strftime("%d.%m.%Y %H:%M");
     }

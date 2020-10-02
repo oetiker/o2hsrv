@@ -267,7 +267,7 @@ has actionCfg => sub ($self) {
                         part_enroller => $partId
                     ),
                     part_evnt => $evntId,
-                    part_invo => undef                    
+                    part_invo => undef
                 });
                 die mkerror(9834,trm("Failed to remove participant"))
                    unless $self->db->query('SELECT changes() AS c')
@@ -339,7 +339,7 @@ sub WHERE {
                 my $key = $keyMap->{$1};
                 push @{$where->{-and}},
                     ref $key eq 'CODE' ?
-                    $key->($2) : ($key => $2) 
+                    $key->($2) : ($key => $2)
             }
             else {
                 my $lsearch = "%${search}%";
@@ -368,16 +368,16 @@ sub getTableData ($self,$args,$options){
     if ( $args->{sortColumn} ){
         my $prefix = $args->{sortColumn} =~ /^part/ ? 'p.':'';
         $SORT = $prefix.$dbh->quote_identifier($args->{sortColumn}).(
-            $args->{sortDesc} 
-            ? ' DESC' 
-            : ' ASC' 
+            $args->{sortDesc}
+            ? ' DESC'
+            : ' ASC'
         );
     }
     my $WHERE = $self->WHERE($args);
     my ($where,@where_bind) = $sql->where($WHERE,$SORT);
     $self->log->debug($where);
     my $data = $db->query(<<"SQL_END",
-    SELECT 
+    SELECT
         p.part_id,
         p.part_given || ' ' || p.part_family AS the_name,
         sex_name,
@@ -395,22 +395,13 @@ sub getTableData ($self,$args,$options){
         p.part_mailinglist,
         daso_key,
         p.part_distance_km,
-        track_distance,
+        p.trackview_distance_km,
         p.part_create_ts,
         p.part_cancellation_ts
-    FROM part AS p
+    FROM partview AS p
     JOIN sex ON p.part_sex = sex_id
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
-    LEFT JOIN (SELECT DISTINCT a.track_tracktok, 
-        a.track_distance_m / 1000.0 AS track_distance
-       FROM track AS a
-       LEFT JOIN track AS b
-            ON a.track_tracktok = b.track_tracktok
-            AND a.track_distance_m + a.track_duration_s / 10000.0 < 1.0*b.track_distance_m + b.track_duration_s / 10000.0
-       WHERE b.track_tracktok IS NULL
-    ) AS t ON p.part_tracktok = t.track_tracktok
     LEFT JOIN grop ON p.part_grop = grop_id
-    LEFT JOIN daso ON p.part_distance_daso = daso_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id
     $where
@@ -423,7 +414,7 @@ SQL_END
     my $adm = $self->user->may('admin');
     my $partId = $self->user->partId;
     for my $row (@$data) {
-        my $ok = ( $adm or $row->{part_enroller} == $partId ) 
+        my $ok = ( $adm or $row->{part_enroller} == $partId )
             ? true : false;
         $row->{_actionSet} = {
             edit => {

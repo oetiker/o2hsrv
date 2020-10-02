@@ -1,0 +1,20 @@
+Subject: E-Posta onay
+----
+Merhaba <%= $email %>
+
+E-posta adresinizi onaylamak için kullanacağınız PIN: <%= $token %>
+
+Sevgiler
+Deva Derneği
+----
+<!doctype html>
+<html>
+<body>
+<p>Merhaba <%= $email %></p>
+<p>E-posta adresinizi onaylamak için kullanacağınız PIN: <b><code><%= $token %></code></b></p>
+
+<p>Sevgiler<br/>
+Deva Derneği</p>
+
+</body>
+</html>

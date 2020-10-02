@@ -147,6 +147,7 @@ has actionCfg => sub {
                 spon_id => $args->{spon_id},
                 spon_part => $args->{spon_part},
                 spon_refused_ts => undef,
+                spon_invo => undef,
             });
             die mkerror(3834,trm("Failed to update record"))
                 unless $db->query('SELECT changes() AS c')
@@ -214,7 +215,7 @@ SELECT
     spon_fix, spon_pkm,
     pp.part_email AS part_email,
     pe.part_email AS enro_email
-FROM spon 
+FROM spon
 JOIN part AS pp ON spon_part = pp.part_id
 JOIN evnt ON pp.part_evnt = evnt_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
@@ -229,7 +230,7 @@ SQL_END
     # $self->log->debug(dumper $data);
     $self->mailer->sendMail({
         to => $data->{spon_email},
-        template => 'sponcheck',
+        template => $c->lngTmpl('sponcheck','email'),
         args => $data
     });
     $self->db->update('spon',{

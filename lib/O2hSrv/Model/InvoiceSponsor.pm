@@ -7,7 +7,9 @@ use CallBackery::Translate qw(trm);
 use Time::Piece;
 use O2hSrv::Model::Email;
 
-has template => 'invoice-sponsor';
+has template => sub ($self) {
+    $self->app->evntTag.'/invoice-sponsor';
+};
 
 has sponId => sub ($self) {
     die "sponId must be configured";
@@ -25,7 +27,7 @@ SELECT DISTINCT b.*,
     grop_name,
     evnt_name,
     evnt_url
-FROM spon AS a 
+FROM spon AS a
     JOIN spon AS b
         ON a.spon_name = b.spon_name
         AND a.spon_email = b.spon_email
@@ -43,7 +45,7 @@ FROM spon AS a
         AND b.spon_confirmed_ts > 0
         AND a.spon_id = ?
     JOIN partview ON b.spon_part = part_id
-    JOIN evnt ON part_evnt = evnt_id 
+    JOIN evnt ON part_evnt = evnt_id
         AND evnt_start_last_ts + evnt_duration_s < CAST(? AS INTEGER)
 SQL_END
     return unless @$ivdata;
@@ -79,7 +81,7 @@ SQL_END
             invo_id => $invo_id
         })->hash->{invo_create_ts};
     }
-    
+
     my $iv1 = $ivdata->[0];
     my $addr = $iv1->{spon_postaladdress} ||
         $iv1->{spon_name} ||
@@ -103,7 +105,7 @@ SQL_END
         amount => $sum,
         parts => $ivdata,
 
-        ref => ('0' x (26 - length($invo_id))) 
+        ref => ('0' x (26 - length($invo_id)))
             . $invo_id.$self->esrChecksum($invo_id)
     };
 };

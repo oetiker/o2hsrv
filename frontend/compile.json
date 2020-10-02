@@ -20,7 +20,7 @@
     }
   ],
   "defaultTarget": "source",
-  "locales": ["en","de","fr","it"],
+  "locales": ["en","de","fr","it","tr"],
   "environment": {
       "qx.icontheme": "Tango"
   },

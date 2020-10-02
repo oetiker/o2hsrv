@@ -1,0 +1,13 @@
+% layout 'default';
+% title 'Sponsor-link'i gönderildi';
+    <div class="uk-text-lead uk-text-bold">Teşekkürler, e-posta yolda.</div>
+    <div>Posta kutunuzda,<%= $part_given %> sponsorluğunuzu kaydedebileceğiniz bir link bulacaksınız.
+    </div>
+
+% layout 'default';
+% title 'Sponsor-link'i gönderildi';
+    <div class="uk-text-lead uk-text-bold">Teşekkürler, e-posta yolda.</div>
+    <div>Posta kutunuzda,<%= $part_given %> sponsorluğunuzu kaydedebileceğiniz bir link bulacaksınız.
+   
+    </div>
+

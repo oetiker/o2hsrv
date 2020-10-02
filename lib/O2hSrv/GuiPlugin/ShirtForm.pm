@@ -81,20 +81,20 @@ has formCfg => sub {
 has actionCfg => sub {
     my $self = shift;
     my $type = $self->config->{type} // 'add';
-    
+
     my $handler = sub {
         my $self = shift;
         my $args = shift;
         my %metaInfo;
-        my $fieldMap = { map { 
-            "shirt_".$_ => $args->{"shirt_".$_} 
+        my $fieldMap = { map {
+            "shirt_".$_ => $args->{"shirt_".$_}
             } qw(name price evnt)
         };
         if ($type eq 'add') {
             $metaInfo{recId} = $self->db->insert('shirt',$fieldMap)->last_insert_id;
         }
         else {
-            $self->db->update('shirt', $fieldMap,{ 
+            $self->db->update('shirt', $fieldMap,{
                 shirt_id => $args->{shirt_id}}
             );
         }
@@ -135,7 +135,7 @@ sub getAllFieldValues {
     return {
         shirt_evnt => $args->{evnt_id}
     } if $self->config->{type} ne 'edit';
-    
+
     my $id = $args->{selection}{shirt_id};
     return {} unless $id;
 

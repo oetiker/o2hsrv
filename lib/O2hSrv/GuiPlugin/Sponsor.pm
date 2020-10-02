@@ -142,6 +142,20 @@ has tableCfg => sub {
             key => 'spon_refused_ts',
             sortable => true,
         },
+        {
+            label => trm('IvId'),
+            type => 'text',
+            width => '2*',
+            key => 'spon_invo',
+            sortable => true,
+        },
+        {
+            label => trm('Invoiced'),
+            type => 'text',
+            width => '4*',
+            key => 'spon_invoice_ts',
+            sortable => true,
+        },
      ]
 };
 
@@ -224,6 +238,7 @@ has actionCfg => sub {
                 $self->db->delete('spon',{
                     spon_id => $id, 
                     spon_refused_ts => undef,
+                    spon_invo => undef
                     @OR
                 });
 
@@ -299,9 +314,11 @@ sub getTableData ($self,$args,$options={}) {
     my $data = $db->query(<<"SQL_END",$partId,
     SELECT * FROM (
         SELECT 
-            *
+            spon.*,
+            invo.invo_create_ts AS spon_invoice_ts
         FROM
-            spon 
+            spon
+        LEFT JOIN invo ON invo_id = spon_invo
         WHERE
             spon_part = ?
     )
@@ -312,7 +329,7 @@ SQL_END
        $args->{firstRow},
     )->hashes;
     for my $row (@$data) {
-        for my $f (qw(created emailed confirmed refused)){
+        for my $f (qw(created emailed confirmed refused invoice)){
             my $field = "spon_${f}_ts";
             $row->{$field}
                 = localtime($row->{$field})->strftime('%d.%m.%Y %H:%M')
@@ -320,10 +337,10 @@ SQL_END
         }
         $row->{_actionSet} = {
             edit => {
-                enabled => $row->{spon_refused_ts} ? false : true
+                enabled => $row->{spon_refused_ts} || $row->{spon_invo} ? false : true
             },
             delete => {
-                enabled => $row->{spon_refused_ts} ? false : true,
+                enabled => $row->{spon_refused_ts}  || $row->{spon_invo}? false : true,
             },
         };
 

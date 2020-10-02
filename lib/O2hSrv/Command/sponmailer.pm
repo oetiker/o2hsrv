@@ -42,7 +42,7 @@ sub run ($self,@args) {
     if ($sponInvo) {
         my $iv = $self->db->select('spon',undef,{
             spon_invo => $sponInvo
-        },'spon_id')->hash or 
+        },'spon_id')->hash or
             die "Invoice $sponInvo does not exist!\n";
         $self->app->log->debug(
                "Mailing #$sponInvo => $iv->{spon_name} $iv->{spon_email}");
@@ -108,7 +108,7 @@ sub sendInvoice ($self,$sponId) {
     $self->mailer->sendMail({
         #to => 'tobi+spon@oetiker.ch',
         to => $args->{email},
-        template => 'spon',
+        template => $c->lngTmpl('spon','email'),
         args => $args,
         attachements => \@attachements,
     });

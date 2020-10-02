@@ -46,7 +46,7 @@ sub run  ($self, @args)  {
     }
     for my $rec (@$recs) {
         my $data = $db->query(<<SQL_END,$rec->{camt54_ref})->hash;
-    SELECT 
+    SELECT
         camt54.*,
         pp.*,
         invo.*,
@@ -66,10 +66,10 @@ sub run  ($self, @args)  {
     LIMIT 1;
 SQL_END
         $self->mailer->sendMail({
-            to => $data->{enroller_email} 
-                || $data->{part_email} 
+            to => $data->{enroller_email}
+                || $data->{part_email}
                 || $data->{spon_email},
-            template => 'payment',
+            template => $self->lngTmpl('payment','email'),
             args => $data
         });
     }
@@ -80,7 +80,7 @@ SQL_END
 
 1;
 
-   
+
 
 __END__
 

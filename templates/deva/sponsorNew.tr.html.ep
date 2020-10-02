@@ -1,0 +1,47 @@
+% layout 'default';
+% title 'Sponsor Başvurusu';
+    <div class="uk-text-lead uk-text-bold">Sponsoring-Link: <%= $part_given.' '.$part_family %></div>
+    <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
+    <div>Eğer <%= $part_given %> adlı kişiyi sponsor olarak desteklemek istiyorsanız, buraya E-Mail adresinizi giriniz. Size gönderdiğimiz linkten sponsor miktarını girebilirsiniz.</div>
+ 
+
+        <form method="POST" action="<%= $step2 %>" enctype="multipart/form-data" class="uk-form-stacked">
+        <div  class="uk-margin">
+            <label class="uk-form-label">E-Posta adresiniz</label>
+            <div class="uk-form-controls">
+%= text_field 'spon_email' => $spon_email, class => 'uk-input'.($spon_error ? ' uk-form-danger' : '');
+            </div>
+% if ($spon_error) {
+            <div class="uk-text-meta"><%= $spon_error %></div>
+% }
+        </div>
+        <div class="uk-margin">
+            <button class="uk-button uk-button-primary uk-width-1-1"><span uk-icon="icon: mail"></span> Sponsor-linki gönder</button>
+        </div>
+        </form>
+ 
+
+% layout 'default';
+% title 'Sponsor Başvurusu';
+    <div class="uk-text-lead uk-text-bold">Sponsoring-Link: <%= $part_given.' '.$part_family %></div>
+    <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
+    <div>Eğer <%= $part_given %> adlı kişiyi sponsor olarak desteklemek istiyorsanız, buraya E-Mail adresinizi giriniz. Size gönderdiğimiz linkten sponsor miktarını girebilirsiniz.
+    </div>
+ 
+
+        <form method="POST" action="<%= $step2 %>" enctype="multipart/form-data" class="uk-form-stacked">
+        <div  class="uk-margin">
+            <label class="uk-form-label">E-Posta adresiniz</label>
+            <div class="uk-form-controls">
+%= text_field 'spon_email' => $spon_email, class => 'uk-input'.($spon_error ? ' uk-form-danger' : '');
+            </div>
+% if ($spon_error) {
+            <div class="uk-text-meta"><%= $spon_error %></div>
+% }
+        </div>
+        <div class="uk-margin">
+            <button class="uk-button uk-button-primary uk-width-1-1"><span uk-icon="icon: mail"></span> Sponsor-linki gönder</button>
+        </div>
+        </form>
+ 
+

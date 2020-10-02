@@ -134,6 +134,15 @@ paths:
                         pkm:
                           type: string
                           nullable: true
+                        distance_km:
+                          type: string
+                          nullable: true
+                        expected_chf:
+                          type: string
+                          nullable: true
+                        received_chf:
+                          type: string
+                          nullable: true
                         parts:
                           type: string
                   

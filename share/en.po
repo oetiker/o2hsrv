@@ -87,7 +87,7 @@ msgstr ""
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:465 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:165
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166
 msgid "Save Changes"
 msgstr ""
 
@@ -255,7 +255,7 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:198 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:392
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152
 msgid "Failed to update record"
 msgstr ""
 
@@ -284,7 +284,7 @@ msgid "Bank Desc"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:127 lib/O2hSrv/GuiPlugin/Shirt.pm:89
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:174
 msgid "Add"
 msgstr ""
 
@@ -293,7 +293,7 @@ msgid "New Group"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:178
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:192
 msgid "Edit"
 msgstr ""
 
@@ -805,28 +805,36 @@ msgstr ""
 msgid "Refused"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:165
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
+msgid "IvId"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
+msgid "Invoiced"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:179
 msgid "New Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:183
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:197
 msgid "Edit Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:213
 msgid "Remove Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:202
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216 lib/O2hSrv/GuiPlugin/Sponsor.pm:251
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:272 lib/O2hSrv/GuiPlugin/Sponsor.pm:289
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230 lib/O2hSrv/GuiPlugin/Sponsor.pm:266
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:287 lib/O2hSrv/GuiPlugin/Sponsor.pm:304
 msgid "access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:245
 msgid "Failed delete sponsor"
 msgstr ""
 
@@ -892,11 +900,11 @@ msgstr ""
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:167
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:169
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."

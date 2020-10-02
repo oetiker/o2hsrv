@@ -19,7 +19,7 @@
   creditor={Oltner 2-Stunden-Lauf\\\\4600 Olten\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
   Account=CH1230000001460049484,
-  Message=Sponsoring Oltner 2-Stunden-Lauf 2020,
+  Message=Sponsoring <%= $evnt %>,
   ReferenceType=QRR,
   Reference=<%= $ref %>,
 }
@@ -90,6 +90,12 @@ Zahlungsziel <%= $payGoal %>
 \vspace{3ex}
 \begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
 \end{footnotesize}
+
+% if (@$parts > 5) {
+\vspace{3ex}
+Den Einahlungsschein finden Sie auf der nächsten Seite.
+\newpage
+% }
 
 \begin{textblock}{210}[0,0](0,192)
 \QRbill

@@ -27,8 +27,9 @@ SELECT
     part_given,
     part_family,
     evnt_name,
+    evnt_tag,
     evnt_start_official_ts
-FROM part 
+FROM part
 JOIN evnt ON part_evnt = evnt_id
 WHERE part_id = ? AND evnt_id = ?
 SQL_END
@@ -47,7 +48,7 @@ sub goForm ($self) {
     );
     return  $self->render(
         status=>200,
-        template => 'sponsorNew',
+        template => $c->lngTmpl('sponsorNew','html')
     );
 }
 
@@ -60,13 +61,13 @@ sub goEmail ($self) {
     my $email = $self->param('spon_email');
     if (not $email or $email !~ m{\S+\@\S+}) {
         $self->stash(
-            spon_email => $email, 
+            spon_email => $email,
             spon_error => 'Gueltige eMail notwendig',
             step2 => "",
         );
         return $self->render(
             status=>200,
-            template => 'sponsorNew'
+            template => $c->lngTmpl('sponsorNew','html')
         );
     }
     my $spon_id = $self->db->insert('spon',{
@@ -78,14 +79,14 @@ sub goEmail ($self) {
     $self->sponForm->sendVerificationMail($spon_id);
     return $self->render(
             status=>200,
-            template => 'sponsorNewMailSent'
+            template => $c->lngTmpl('sponsorNewMailSent','html')
         );
 }
 
 sub update ($self) {
     $self->openapi->valid_input or return;
     my $spon_id = $self->validate or return;
-    
+
     my $v = $self->validation;
     return $self->render(text => 'Bad CSRF token!', status => 403)
     if $v->csrf_protect->has_error('csrf_token');
@@ -103,7 +104,7 @@ sub update ($self) {
         $data->{"spon_$f"} =~ s/\.-*$/.0/;
         $data->{"spon_$f"} =~ s/^-+\./0./;
     }
-    
+
     $self->db->update('spon',$data, {
         spon_id => $spon_id
     });
@@ -125,7 +126,7 @@ SELECT
     pp.part_email AS part_email,
     pe.part_email AS enro_email,
     pp.part_sex
-FROM spon 
+FROM spon
 JOIN part AS pp ON spon_part = pp.part_id
 JOIN evnt ON pp.part_evnt = evnt_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
@@ -159,7 +160,7 @@ SQL_END
     return $self->render(
         status=>200,
         template => $self->req->method eq 'GET'
-         ? 'sponsorConfirmationForm' : 'sponsorConfirmationStatic'
+         ? $c->lngTmpl('sponsorConfirmationForm','html') : $c->lngTmpl('sponsorConfirmationStatic','html')
     );
 }
 
@@ -188,7 +189,7 @@ sub sendSponsorStatus ($self,$spon_id) {
         part_evnt => $self->app->evntId,
         -or => [
             spon_fix => { '!=' => undef},
-            spon_pkm => { '!=' => undef}, 
+            spon_pkm => { '!=' => undef},
         ]
     })->hashes->to_array;
     for my $row (@$data) {
@@ -202,7 +203,7 @@ sub sendSponsorStatus ($self,$spon_id) {
     }
     $self->sponForm->mailer->sendMail({
         to => $spon_email,
-        template => 'sponstatus',
+        template => $c->lngTmpl('sponstatus','html'),
         args => {
             spon => $data,
             evnt => $self->db->select('evnt',undef,{

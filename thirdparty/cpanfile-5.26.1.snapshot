@@ -757,6 +757,13 @@ DISTRIBUTIONS
       HTML::Tagset 3.20
     requirements:
       ExtUtils::MakeMaker 0
+  HTTP-AcceptLanguage-0.02
+    pathname: Y/YA/YAPPO/HTTP-AcceptLanguage-0.02.tar.gz
+    provides:
+      HTTP::AcceptLanguage 0.02
+    requirements:
+      Module::Build::Tiny 0.027
+      perl 5.008005
   HTTP-Cookies-6.08
     pathname: O/OA/OALDERS/HTTP-Cookies-6.08.tar.gz
     provides:

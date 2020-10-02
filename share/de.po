@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-27 00:09+0200\n"
+"POT-Creation-Date: 2020-09-30 20:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr "Admin-Konto erzeugen"
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:211 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:465 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:165
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
@@ -275,7 +275,7 @@ msgstr "Rundenlänge zu kurz"
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:198 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:392
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
 
@@ -304,7 +304,7 @@ msgid "Bank Desc"
 msgstr "Konto-Bezeichnung"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:127 lib/O2hSrv/GuiPlugin/Shirt.pm:89
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:174
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -313,7 +313,7 @@ msgid "New Group"
 msgstr "Neue Gruppe"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:178
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:192
 #, fuzzy
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -850,29 +850,37 @@ msgstr "Angefragt"
 msgid "Refused"
 msgstr "Abgelehnt"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:165
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
+msgid "IvId"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
+msgid "Invoiced"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:179
 #, fuzzy
 msgid "New Sponsor"
 msgstr "Neu"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:183
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:197
 msgid "Edit Sponsor"
 msgstr "Bearbeiten"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:213
 msgid "Remove Sponsor"
 msgstr "Löschen"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:202
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr "Willst du den gewählten Sponsor wirklich löschen?"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216 lib/O2hSrv/GuiPlugin/Sponsor.pm:251
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:272 lib/O2hSrv/GuiPlugin/Sponsor.pm:289
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230 lib/O2hSrv/GuiPlugin/Sponsor.pm:266
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:287 lib/O2hSrv/GuiPlugin/Sponsor.pm:304
 msgid "access denied"
 msgstr "Zugriff verweigert"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:245
 msgid "Failed delete sponsor"
 msgstr "Sponsor konnte nicht geloescht werden."
 
@@ -944,11 +952,11 @@ msgstr "Zugriff verweigert"
 msgid "The sponsor amount is missing."
 msgstr "Der Sponsorbetrag fehlt."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:167
 msgid "Add Sponsor"
 msgstr "Speichern"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:169
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -964,6 +972,15 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 msgid "%d.%m.%Y"
 msgstr ""
 
+#~ msgid "Distance in km"
+#~ msgstr "Distanz in km"
+
+#~ msgid "Distance Source"
+#~ msgstr "Datenquelle Distanzmessung"
+
+#~ msgid "Cancellation"
+#~ msgstr "Abmeldung"
+
 #~ msgid ""
 #~ "Before starting the enrolment process, you must validate your email "
 #~ "address, enter the address and then press the [Request Token] button. Now "
@@ -972,12 +989,3 @@ msgstr ""
 #~ msgstr ""
 #~ "Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN an. "
 #~ "Du findest den PIN in deiner Mailbox."
-
-#~ msgid "Cancellation"
-#~ msgstr "Abmeldung"
-
-#~ msgid "Distance Source"
-#~ msgstr "Datenquelle Distanzmessung"
-
-#~ msgid "Distance in km"
-#~ msgstr "Distanz in km"

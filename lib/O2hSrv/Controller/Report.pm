@@ -80,11 +80,11 @@ SQL_END
     my $prev;
     for my $row (@$tracks){
         if ($prev) {
-            my $step = $row->{step} =$row->{track_distance_m} 
+            my $step = $row->{step} =$row->{track_distance_m}
             - $prev->{track_distance_m};
             $row->{speed} = gmtime((
-                $row->{track_duration_s} 
-                - $prev->{track_duration_s}) / 
+                $row->{track_duration_s}
+                - $prev->{track_duration_s}) /
                 $step * 1000)->strftime('%M\'%S"')
                 if $step > 0;
         }
@@ -107,10 +107,10 @@ sub partList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(part_id part_given part_family part_email part_publish part_mailinglist part_enroller);
+    my @cols = qw(part_id part_given part_family part_email part_publish part_mailinglist part_enroller partview_distance_km partview_spon_chf);
     my $cols = join(",",@cols);
     my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
-SELECT $cols from part where part_evnt = ? order by part_id;
+SELECT $cols from partview where part_evnt = ? order by part_id;
 SQL_END
     my $all = '';
     for my $row (@$data){
@@ -123,18 +123,18 @@ SQL_END
     $c->render(text => $all);
 }
 
-my %webResultsCache;
+my %webResultsCache = ( ts => 0);
 sub webResults ($c) {
+    my $now = time;
     $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
     $c->openapi->cors_exchange->openapi->valid_input or return;
-    if ($webResultsCache{ts}//0 + 60 > time) {
+    if ($webResultsCache{ts} + 60 > $now) {
         return $c->render(openapi=>$webResultsCache{data})
     };
 
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
-    my $now = time;
     $webResultsCache{ts} = $now;
     $c->render(openapi => $webResultsCache{data} = {
         results => $db->query(<<SQL_END,$now,$ev,$ev,$ev)->hashes->to_array,
@@ -142,46 +142,46 @@ SELECT part_given || ' ' || part_family AS name,
        grop_name AS grop,
        printf('%.1f',partview_distance_km) AS dist,
        printf('%.2f',partview_spon_chf) AS chf,
-       CASE WHEN track_start_ts + track_duration_s + 300 > CAST(? AS integer) 
+       CASE WHEN track_start_ts + track_duration_s + 300 > CAST(? AS integer)
             THEN true ELSE false END AS active,
-       CASE WHEN part_distance_km  > 0  
-            THEN strftime('%M''%S"', 2*3600 / part_distance_km,'unixepoch') 
+       CASE WHEN part_distance_km  > 0
+            THEN strftime('%M''%S"', 2*3600 / part_distance_km,'unixepoch')
             ELSE strftime('%M''%S"', trackview_speed,'unixepoch')
        END AS speed,
-       CASE WHEN part_distance_km  > 0  
-            THEN 'SD' 
+       CASE WHEN part_distance_km  > 0
+            THEN 'SD'
             ELSE strftime('%d.%m %H:%M',track_start_ts,
-            'unixepoch','localtime') 
+            'unixepoch','localtime')
        END AS start,
-       CASE WHEN part_distance_km  > 0  
+       CASE WHEN part_distance_km  > 0
             THEN '02:00h'
-            ELSE strftime('%H:%Mh',track_duration_s,'unixepoch') 
+            ELSE strftime('%H:%Mh',track_duration_s,'unixepoch')
         END AS duration,
-        '${bu}' || part_id AS link 
+        '${bu}' || part_id AS link
 FROM partview
-WHERE part_evnt = CAST(? AS INTEGER) 
-AND part_publish 
+WHERE part_evnt = CAST(? AS INTEGER)
+AND part_publish
 AND CAST(dist AS REAL) > 0.1
 ORDER BY CAST(dist AS REAL) DESC
 SQL_END
     })
 }
 
-my %webDataCache;
+my %webDataCache = ( ts => 0);
 sub webData ($c) {
+    my $now = time;
     $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
     $c->openapi->cors_exchange->openapi->valid_input or return;
-    if ($webDataCache{ts}//0 + 60 > time) {
+    if ($webDataCache{ts} + 60 > $now) {
         return $c->render(openapi=>$webDataCache{data})
     }
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
-    my $now = time;
     $webDataCache{ts} = $now;
     $c->render(openapi=>$webDataCache{data}={
         part => $db->query(<<SQL_END,$ev)->hashes->to_array,
-SELECT 
+SELECT
     part_given AS given,
     part_family AS family,
     grop_name AS grop,
@@ -190,7 +190,7 @@ SELECT
     '${bu}' || part_id AS link
 FROM part
 LEFT JOIN grop ON part_grop = grop_id
-LEFT JOIN (SELECT 
+LEFT JOIN (SELECT
     spon_part,
     SUM(spon_pkm) AS spon_pkm,
     SUM(spon_fix) AS spon_fix
@@ -209,25 +209,26 @@ SELECT
     grop_money AS money,
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
+    CASE WHEN grop_money THEN printf('%.0f',expected_chf) ELSE NULL END AS expected_chf,
+    CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received_chf,
+    printf('%.0f',distance_km) AS distance_km,
     parts
 FROM
     grop
-JOIN (SELECT 
+JOIN (SELECT
         part_grop,
         COUNT(*) AS parts,
         SUM(spon_fix) AS spon_fix,
-        SUM(spon_pkm) AS spon_pkm
-    FROM part
-    LEFT JOIN ( SELECT spon_part,
-            sum(spon_fix) AS spon_fix,
-            sum(spon_pkm) AS spon_pkm
-        FROM spon
-        WHERE spon_confirmed_ts IS NOT NULL
-        GROUP BY spon_part ) ON spon_part = part_id
+        SUM(spon_pkm) AS spon_pkm,
+        SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
+        SUM(partview_distance_km) AS distance_km,
+        0 AS received_chf
+    FROM partview JOIN evnt ON part_evnt = evnt_id
     WHERE part_evnt = ?
     GROUP BY part_grop
 ) AS x ON x.part_grop = grop_id
-WHERE parts > 1;
+WHERE parts > 1
+ORDER BY grop_name
 SQL_END
         meta => $db->query(<<SQL_END,$ev)->hash,
 SELECT
@@ -238,7 +239,7 @@ SELECT
     printf('%.0f',SUM(partview_distance_km)) AS totalkm,
     printf('%.0f',SUM(partview_spon_chf)) AS totalchf
 FROM partview
-WHERE part_evnt = ? 
+WHERE part_evnt = ?
 SQL_END
     });
 }

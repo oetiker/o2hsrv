@@ -1,0 +1,34 @@
+Subject: Ödeme onayı #<%= $invo_id %>
+----
+<%= $evnt_name %>
+
+Merhaba <%= $enroller_given // $part_given // $spon_name %>
+
+Hesabımıza <%= $camt54_dbtr %> etarafından <%= $camt54_amount.' '.$camt54_currency %> miktarında ulaştı #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır.
+
+<p>Teşekkürler<br/>
+Deva Derneği <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<h1>Ödeme onayı #<%= $invo_id %></h1>
+<h2><%= $evnt_name %></h2>
+
+<p>Merhaba <%= $enroller_given // $part_given // $spon_name %></p>
+
+<p> Hesabımıza <%= $camt54_dbtr %> tarafından <%= $camt54_amount miktarında ulaştı.' '.$camt54_currency %>  #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır. </p>
+
+<p>Teşekkürler<br/>
+Deva Derneği <%= $evnt_name %></p>
+</body>
+</html>

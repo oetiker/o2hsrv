@@ -32,7 +32,7 @@ has mailTransport => sub ($self) {
 
 sub getText ($self,$template,$args) {
     my $render = $self->template->render_file(
-            $self->home->child('templates',$template.'.email.ep'),
+        $self->home->child('templates',$template.'.email.ep'),
         $args);
     if (ref $render eq 'Mojo::Exception') {
         die("Faild to process $template: ".$render->message);

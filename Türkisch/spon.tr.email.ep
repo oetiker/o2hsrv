@@ -1,0 +1,40 @@
+Subject: Sponsor Fatura <%= $ivId %> -- <%= $evnt %>
+----
+
+Merhaba <%= $name %>
+
+Ekte <%= $ivId %> faturanızı <%= $evnt %> etkinliği için bulabilirsiniz.
+
+Destekleriniz için teşekkürler!
+
+Sevgiler
+Deva Derneği
+<%= $evnt %>
+
+PS: Eğer birden fazla kişiye sponsor olduysanız ve isimler birebir uyuşmuyorsa birden fazla fatura gelecektir.
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<p>Merhaba <%= $name %></p>
+
+<p>Ekte <%= $ivId %> faturanızı <%= $evnt %> etkinliği için bulabilirsiniz. </a>.</p>
+
+<p>Destekleriniz için teşekkürler!</p>
+
+<p>Sevgiler<br/>
+Deva Derneği
+ <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
+
+<p>PS: Eğer birden fazla kişiye sponsor olduysanız ve isimler birebir uyuşmuyorsa birden fazla fatura gelecektir.</p>
+</body>
+</html>

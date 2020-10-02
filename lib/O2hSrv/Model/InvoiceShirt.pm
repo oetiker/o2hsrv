@@ -7,7 +7,9 @@ use CallBackery::Translate qw(trm);
 use Time::Piece;
 use O2hSrv::Model::Email;
 
-has template => 'invoice-shirt';
+has template => sub ($self) {
+    $self->app->evntTag.'/invoice-shirt';
+};
 
 has partId => sub ($self) {
     die "partId must be configured";
@@ -54,7 +56,7 @@ SQL_END
     }
     $rec->{invo_create_ts} = localtime($rec->{invo_create_ts})->strftime("%d.%m.%Y");
     my $id = $rec->{invo_id};
-    my $ref = ('0' x (26 - length($id))) 
+    my $ref = ('0' x (26 - length($id)))
         . $id.$self->esrChecksum($id);
     $rec->{ref} = $ref;
     if ($rec->{shirt_price}){

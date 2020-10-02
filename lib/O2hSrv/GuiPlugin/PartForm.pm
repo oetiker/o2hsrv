@@ -119,7 +119,7 @@ has formCfg => sub ($self) {
         ]
     )->hashes;
     my %req;
-    
+
     if ($type ne 'new'){
         $req{required} = true;
     }
@@ -187,7 +187,7 @@ has formCfg => sub ($self) {
                 my $age = localtime->year - $value;
                 return trm('too old') if $age > 106;
                 return trm('too young') if $age < 0;
-                return "";                
+                return "";
             },
         },
         $groups->size ? (
@@ -211,7 +211,7 @@ has formCfg => sub ($self) {
                 label => trm('Runnig as part of Relay with others.')
             }
         },
-        $mode eq 'self' ? 
+        $mode eq 'self' ?
         {
             key => 'part_mailinglist',
             label => trm('Mailinglist'),
@@ -305,7 +305,7 @@ has formCfg => sub ($self) {
                 note => trm('If you would like to order a tshirt to commemorate your participation in this event. Please fill in the information below. Upon request we will also mail the shirt to your for 10 Franks extra. If you would like this please fill in your address. Otherwise we will inform you when the tshirt is ready for pickup at Cafe Grogg in Olten.'),
                 key => 'shirttitle'
             },
-            
+
             $type ne 'new' ? ({
                 key => 'shirt_name',
                 label => trm('Shirt Size'),
@@ -325,9 +325,9 @@ has formCfg => sub ($self) {
                 cfg => {
                     structure => [
                         {
-                            key => undef, 
+                            key => undef,
                             title => trm('I need no Shirt')
-                        }, 
+                        },
                         @{$shirts->to_array}
                     ]
                 },
@@ -348,7 +348,7 @@ has actionCfg => sub {
     my $self = shift;
     my $type = $self->config->{type} // 'add';
     my $mode = $self->config->{mode};
-   
+
     my $handler = sub {
         my $self = shift;
         my $args = shift;
@@ -356,8 +356,8 @@ has actionCfg => sub {
         my $db = $self->db;
         my $gotIv;
         $args->{part_evnt} = $self->app->evntId;
-        my $fieldMap = { (map { 
-                "part_".$_ => $args->{"part_".$_} 
+        my $fieldMap = { (map {
+                "part_".$_ => $args->{"part_".$_}
             } qw(given evnt family sex distance_km tracktok yearofbirth grop relay publish
             shirt shirt_address)),
             part_enroller => $self->user->partId,
@@ -368,14 +368,14 @@ has actionCfg => sub {
 
         if ($type eq 'add')  {
             $fieldMap->{part_create_ts} = time;
-            $args->{part_id} = $metaInfo{recId} = 
+            $args->{part_id} = $metaInfo{recId} =
                 $db->insert('part',$fieldMap)->last_insert_id;
         }
         else {
             die mkerror(5739,trm("No, you may not edit this user!"))
                 unless $self->user->mayIEditPart($args->{part_id});
             delete $fieldMap->{part_enroller};
-            
+
             if ($gotIv = $db->select('part','part_invo',{
                 part_id => $args->{part_id}
             })->hash->{part_invo}){
@@ -383,9 +383,9 @@ has actionCfg => sub {
                 delete $fieldMap->{part_shirt_address};
             }
             # sqlite is particular in this way
-            $fieldMap->{part_distance_km} = undef 
+            $fieldMap->{part_distance_km} = undef
                 unless $fieldMap->{part_distance_km};
-            $db->update('part', $fieldMap,{ 
+            $db->update('part', $fieldMap,{
                 part_id => $args->{part_id},
                 part_evnt => $self->app->evntId,
             });
@@ -393,11 +393,11 @@ has actionCfg => sub {
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
         }
-        
+
         $self->confirmMail($args->{part_id});
 
         return $mode eq 'self' ?
-        { 
+        {
             action => 'dataSaved',
             title => trm('Saved'),
             message => trm('Your changes have been saved.'),
@@ -502,7 +502,7 @@ SELECT
     part_family,
     part_sex,
     part_yearofbirth,
-    part_relay, 
+    part_relay,
     part_publish,
     part_mailinglist,
     shirt_name,
@@ -524,7 +524,7 @@ LEFT JOIN shirt ON part_shirt = shirt_id
 WHERE part_id = ? AND part_evnt = ?
 SQL_END
     $data->{part_cancellation_ts} = localtime($data->{part_cancellation_ts})
-        ->strftime("%d.%m.%Y") 
+        ->strftime("%d.%m.%Y")
         if $data->{part_cancellation_ts};
     $data->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
         . '/'.$data->{part_id} if $data->{part_id};
@@ -590,14 +590,14 @@ SQL_END
             body => $iv->getPdf
         };
     }
-    $rec->{spon_link} = 
+    $rec->{spon_link} =
         $self->app->config->cfgHash->{BACKEND}{base_url}
         . '/'.$rec->{part_id};
     $self->log->debug(dumper $rec);
     $self->mailer->sendMail({
-        to => $rec->{enroller_email} 
+        to => $rec->{enroller_email}
             // $rec->{part_email},
-        template => 'part',
+        template => $c->lngTmpl('part','email'),
         args => $rec,
         attachements => \@attachements,
     });

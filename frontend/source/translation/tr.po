@@ -1,0 +1,7 @@
+msgid "Reset Password"
+msgstr "Şifremi Unuttum"
+
+msgid "Register New Account"
+msgstr "Yeni bir hesap oluştur"
+
+# end
