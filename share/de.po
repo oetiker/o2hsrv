@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-02 18:06+0200\n"
+"POT-Creation-Date: 2020-10-02 20:41+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -105,7 +105,7 @@ msgstr "Admin-Konto erzeugen"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:228 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:465 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:466 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:206
 msgid "Save Changes"
 msgstr "Änderungen speichern"
@@ -281,7 +281,7 @@ msgid "Lap length too short"
 msgstr "Rundenlänge zu kurz"
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:215 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:392
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:393
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:192
 msgid "Failed to update record"
@@ -402,11 +402,11 @@ msgstr "Gruppenprojekt"
 msgid "What are you going to use the money for?"
 msgstr "Wofür soll das Geld eingesetzt werden?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:402
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:403
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:403
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:404
 msgid "Your changes have been saved."
 msgstr "Die Änderungen sind gespeichert."
 
@@ -623,23 +623,23 @@ msgstr "Ich bestelle kein T-Shirt"
 msgid "Shirt Shipping Address"
 msgstr "Zustelladresse"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:375
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:376
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:415
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:416
 msgid "Edit Sponsor List"
 msgstr "Sponsorenliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:419
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:420
 msgid "Sponsor Table"
 msgstr "Sponsorenliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:420
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:421
 msgid "Close"
 msgstr "Schliessen"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:466
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:467
 msgid "Enroll Participant"
 msgstr "Anmeldung speichern"
 
@@ -996,18 +996,6 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Runnig as part of Relay with others."
-#~ msgstr "Teilnahme an einer Stafette"
-
-#~ msgid "Distance in km"
-#~ msgstr "Distanz in km"
-
-#~ msgid "Distance Source"
-#~ msgstr "Datenquelle Distanzmessung"
-
-#~ msgid "Cancellation"
-#~ msgstr "Abmeldung"
-
 #~ msgid ""
 #~ "Before starting the enrolment process, you must validate your email "
 #~ "address, enter the address and then press the [Request Token] button. Now "
@@ -1016,3 +1004,15 @@ msgstr ""
 #~ msgstr ""
 #~ "Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN an. "
 #~ "Du findest den PIN in deiner Mailbox."
+
+#~ msgid "Cancellation"
+#~ msgstr "Abmeldung"
+
+#~ msgid "Distance Source"
+#~ msgstr "Datenquelle Distanzmessung"
+
+#~ msgid "Distance in km"
+#~ msgstr "Distanz in km"
+
+#~ msgid "Runnig as part of Relay with others."
+#~ msgstr "Teilnahme an einer Stafette"

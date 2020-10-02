@@ -358,8 +358,9 @@ has actionCfg => sub {
         $args->{part_evnt} = $self->app->evntId;
         my $fieldMap = { (map {
                 "part_".$_ => $args->{"part_".$_}
-            } qw(given evnt family sex distance_km tracktok yearofbirth grop relay publish
+            } qw(given evnt family sex distance_km tracktok yearofbirth grop publish
             shirt shirt_address)),
+            # relay removed
             part_enroller => $self->user->partId,
             $mode eq 'self' ? (
                 part_mailinglist => $args->{part_mailinglist}
