@@ -69,7 +69,11 @@ SQL_END
             to => $data->{enroller_email}
                 || $data->{part_email}
                 || $data->{spon_email},
-            template => $self->lngTmpl('payment','email'),
+            template => $self->lngTmpl('payment',
+            ext=>'email',
+            lng=>$data->{spon_language} // 'de',
+            tag=>$data->{evnt_tag}
+        ),
             args => $data
         });
     }

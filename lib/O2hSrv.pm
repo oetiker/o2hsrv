@@ -5,6 +5,7 @@ use CallBackery::Model::ConfigJsonSchema;
 use Mojo::Util qw(dumper);
 use Digest::SHA;
 use O2hSrv::Model::User;
+use HTTP::AcceptLanguage;
 
 =head1 NAME
 
@@ -63,6 +64,11 @@ has evntId => sub ($self) {
     $self->config->cfgHash->{BACKEND}{evnt_id};
 };
 
+has evntTag => sub ($self) {
+    $self->database->sql->db->select('evnt','evnt_tag',{
+        evnt_id => $self->evntId})->hash->{evnt_tag};
+};
+
 has database => sub ($self) {
     my $database = $self->SUPER::database();
     $database->sql->migrations
@@ -86,9 +92,34 @@ has userObject => sub ($self) {
 
 sub startup ($self) {
     unshift @{$self->commands->namespaces},  __PACKAGE__.'::Command';
+    $self->database; # make sure database migration is done
     $self->routes->get('/:partId' => [ partId => qr/\d+/ ])->to(
         controller => 'Sponsor',
         action => 'goForm'
+    );
+
+    $self->helper(
+        userLang => sub ($c) {
+            if ($c->can('req')) {
+                return ( $c->req->json('/params/2/qxLocale')
+                || HTTP::AcceptLanguage->new(
+                    $c->req->headers->accept_language
+                )->match(qw{de tr}));
+            }
+            return 'de';
+        }
+    );
+    $self->helper(
+        lngTmpl => sub ($c,$tmpl,%args){
+            $args{ext} //='html';
+            $args{lng} //= ( $c->userLang // 'de');
+            $args{tag} //= $self->evntTag;
+            my $base = $args{tag}.'/'.$tmpl.'.'.$args{lng};
+            if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
+                return $base;
+            }
+            return $tmpl.'.'.$args{lng};
+        }
     );
     $self->plugin("OpenAPI" => {
         spec => $self->home->child('share', 'openapi.yaml'),
@@ -264,27 +295,27 @@ ALTER TABLE invo ADD invo_amount DOUBLE;
 
 -- 5 up
 
-CREATE VIEW trackview AS SELECT DISTINCT 
-        a.track_tracktok, 
-        a.track_duration_s, 
+CREATE VIEW trackview AS SELECT DISTINCT
+        a.track_tracktok,
+        a.track_duration_s,
         a.track_distance_m,
         a.track_distance_m / 1000.0 AS trackview_distance_km,
-        CASE 
-            WHEN 1000 * a.track_duration_s / a.track_distance_m  < 3600 
-            THEN 1000 * a.track_duration_s / a.track_distance_m 
-            ELSE NULL 
+        CASE
+            WHEN 1000 * a.track_duration_s / a.track_distance_m  < 3600
+            THEN 1000 * a.track_duration_s / a.track_distance_m
+            ELSE NULL
         END AS trackview_speed,
         a.track_start_ts,
         a.track_evnt
-    FROM track AS a 
-    JOIN (SELECT 
+    FROM track AS a
+    JOIN (SELECT
             track_tracktok,
             track_evnt,
             MAX(track_distance_m+track_duration_s/100000.0) AS distdur
         FROM track
         WHERE track_distance_m > 0
-        GROUP by track_evnt,track_tracktok) AS b 
-    ON a.track_tracktok = b.track_tracktok 
+        GROUP by track_evnt,track_tracktok) AS b
+    ON a.track_tracktok = b.track_tracktok
         AND a.track_evnt = b.track_evnt
     AND a.track_distance_m + a.track_duration_s / 100000.0 = distdur;
 
@@ -295,7 +326,7 @@ CREATE VIEW sponview AS SELECT spon_part,
     WHERE spon_confirmed_ts > 0
     GROUP by spon_part;
 
-CREATE VIEW partview AS 
+CREATE VIEW partview AS
     SELECT *,
     partview_distance_km * spon_pkm + spon_fix AS partview_spon_chf
     FROM ( SELECT *,
@@ -305,15 +336,21 @@ CREATE VIEW partview AS
             WHEN trackview_distance_km > 0.0
             THEN trackview_distance_km
             ELSE 0.0
-        END AS partview_distance_km  
+        END AS partview_distance_km
         FROM part
         LEFT JOIN grop ON part_grop = grop_id
-        LEFT JOIN trackview 
+        LEFT JOIN trackview
             ON track_tracktok = part_tracktok AND track_evnt = part_evnt
         LEFT JOIN sponview ON spon_part = part_id
     );
 
-UPDATE spon 
+UPDATE spon
 SET spon_name = TRIM(spon_name),
     spon_email = TRIM(spon_email),
     spon_postaladdress = TRIM(spon_postaladdress);
+
+-- 6 up
+
+ALTER TABLE evnt ADD evnt_tag TEXT NOT NULL DEFAULT '-';
+ALTER TABLE evnt ADD evnt_langs TEXT NOT NULL DEFAULT 'de';
+ALTER TABLE spon ADD spon_lang TEXT NOT NULL DEFAULT 'de';

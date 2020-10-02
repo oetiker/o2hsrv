@@ -5,7 +5,7 @@ BACKEND:
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
   sesame_pass: xxxx
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
-  evnt_id: 1
+  evnt_id: 4
   sender_address: anmeldung@o2h.ch
   base_url: http://localhost:3626
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
@@ -23,21 +23,21 @@ FRONTEND:
       width: 400
       height: 330
 
-#  registration_popup:
-#    plugin: RegisterNewAccount
-#    set:
-#      width: 630
-#      height: 640
-#
+  registration_popup:
+    plugin: RegisterNewAccount
+    set:
+      width: 630
+      height: 640
+
 PLUGIN:
   - ResetPassword:
       module: ResetPassword
       unlisted: true
       tab-name: Passwort vergessen
-#  - RegisterNewAccount:
-#      module: Registration
-#      unlisted: true
-#      tab-name: Für den Lauf Anmelden
+  - RegisterNewAccount:
+      module: Registration
+      unlisted: true
+      tab-name: Für den Lauf Anmelden
   - InitialUser:
       module: UserForm
       mode: init

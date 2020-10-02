@@ -24,7 +24,7 @@ has checkAccess => sub ($self) {
     return 1 if $self->user->partId or $self->user->may('admin');
     return 0;
 };
-  
+
 =head1 METHODS
 
 All the methods of L<CallBackery::GuiPlugin::AbstractTable> plus:
@@ -92,6 +92,13 @@ has tableCfg => sub {
             sortable => true,
         },
         {
+            label => trm('Lng'),
+            type => 'string',
+            width => '1*',
+            key => 'spon_lang',
+            sortable => true,
+        },
+        {
             label => trm('CHF fix'),
             type => 'number',
             width => '2*',
@@ -105,7 +112,7 @@ has tableCfg => sub {
             key => 'spon_pkm',
             sortable => true,
         },
-        
+
         {
             label => trm('Postal Address'),
             type => 'string',
@@ -113,7 +120,7 @@ has tableCfg => sub {
             key => 'spon_postaladress',
             sortable => true,
         },
-        
+
         {
             label => trm('Created'),
             type => 'text',
@@ -236,7 +243,7 @@ has actionCfg => sub {
                     @OR = ( spon_part => $partId );
                 }
                 $self->db->delete('spon',{
-                    spon_id => $id, 
+                    spon_id => $id,
                     spon_refused_ts => undef,
                     spon_invo => undef
                     @OR
@@ -261,7 +268,7 @@ sub db {
 
 sub getAllFieldValues ($self,$args,$current,$options) {
     my $partId = $self->config->{mode} eq 'part'
-        ? $args->{part_id} 
+        ? $args->{part_id}
         : $args->{selection}{part_id};
     die mkerror(8813,trm('access denied'))
         unless $partId and $self->user->mayIEditPart($partId);
@@ -279,7 +286,7 @@ sub getAllFieldValues ($self,$args,$current,$options) {
 }
 
 sub getTableRowCount ($self,$args,$options={}) {
-    $self->log->debug(dumper $args);
+    #$self->log->debug(dumper $args);
     my $partId =
         $self->config->{mode} eq 'part'
         ? $args->{parentFormData}{part_id} // $args->{part_id}
@@ -296,7 +303,7 @@ sub getTableData ($self,$args,$options={}) {
     my $SORT = '';
     my $db = $self->db;
     my $dbh = $db->dbh;
-    $self->log->debug('getTableData'.dumper $args);
+    #$self->log->debug('getTableData'.dumper $args);
     my $partId =
         $self->config->{mode} eq 'part'
         ? $args->{parentFormData}{part_id} // $args->{formData}{part_id}
@@ -306,14 +313,14 @@ sub getTableData ($self,$args,$options={}) {
 
     if ( $args->{sortColumn} ){
         $SORT = 'ORDER BY '.$dbh->quote_identifier($args->{sortColumn}).(
-            $args->{sortDesc} 
-            ? ' DESC' 
-            : ' ASC' 
+            $args->{sortDesc}
+            ? ' DESC'
+            : ' ASC'
         );
     }
     my $data = $db->query(<<"SQL_END",$partId,
     SELECT * FROM (
-        SELECT 
+        SELECT
             spon.*,
             invo.invo_create_ts AS spon_invoice_ts
         FROM

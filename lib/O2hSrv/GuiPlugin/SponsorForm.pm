@@ -50,6 +50,45 @@ Returns a Configuration Structure for the Location Entry Form.
 
 =cut
 
+my %langMap = (
+    de => trm('German'),
+    tr => trm('Turkish'),
+    em => trm('English')
+);
+
+has sponLang => sub ($self) {
+    my @evntLangs = split(/\s*,\s*/,$self->db->select('evnt',undef,{
+        evnt_id => $self->app->evntId
+    })->hash->{evnt_langs});
+    if (@evntLangs == 1) {
+        return {
+            key => 'spon_lang',
+            widget => 'hiddenText',
+            getter => sub () {
+                return $evntLangs[0]
+            }
+        }
+    }
+    return {
+            key => 'spon_lang',
+            label => trm('Language'),
+            widget => 'selectBox',
+            cfg => {
+                structure => [
+                    {
+                        key => undef, title => trm('Select Language')
+                    }, (map {
+                        { key => $_, title => $langMap{$_} }
+                    } @evntLangs)
+                ]
+            },
+            validator => sub ($value,$fieldName,$form) {
+                return trm("Please decide on your Sponsors Language")
+                    unless $value;
+                return;
+            }
+        }
+};
 
 
 has formCfg => sub {
@@ -75,6 +114,7 @@ has formCfg => sub {
                 required => true,
             }
         },
+        $self->sponLang,
         {
             key => 'spon_fix',
             label => trm('Betrag fix (CHF)'),
@@ -131,7 +171,7 @@ has actionCfg => sub {
             if not $self->user->mayIEditPart($partId);
         my $fieldMap = { map {
             "spon_".$_ => $args->{"spon_".$_}
-            } qw(part email name postaladdress fix pkm)
+            } qw(part email lang name postaladdress fix pkm)
         };
         die mkerror(3842,trm("The sponsor amount is missing."))
             unless $fieldMap->{spon_fix} or $fieldMap->{spon_pkm};
@@ -208,6 +248,7 @@ sub sendVerificationMail ($self,$spon_id) {
     my $data = $self->db->query(<<SQL_END,$spon_id)->hash;
 SELECT
     spon_name,
+    spon_lang,
     spon_email,
     evnt_name,
     evnt_start_official_ts,
@@ -230,7 +271,7 @@ SQL_END
     # $self->log->debug(dumper $data);
     $self->mailer->sendMail({
         to => $data->{spon_email},
-        template => $c->lngTmpl('sponcheck','email'),
+        template => $self->controller->lngTmpl('sponcheck',ext=>'email',lng=>$data->{spon_lang}),
         args => $data
     });
     $self->db->update('spon',{

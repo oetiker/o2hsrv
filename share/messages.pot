@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-09-30 20:30+0200\n"
+"POT-Creation-Date: 2020-10-02 17:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,12 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:132
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:139
 msgid "Confirmed"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:73 lib/O2hSrv/GuiPlugin/Evnt.pm:41
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:62 lib/O2hSrv/GuiPlugin/EvntForm.pm:69
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:101 lib/O2hSrv/GuiPlugin/EvntForm.pm:69
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:53 lib/O2hSrv/GuiPlugin/Part.pm:70
 #: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/ShirtForm.pm:54
 #: lib/O2hSrv/GuiPlugin/GroupForm.pm:96
@@ -30,7 +30,7 @@ msgid "Id"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:81 lib/O2hSrv/GuiPlugin/Evnt.pm:49
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:72 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:111 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:61 lib/O2hSrv/GuiPlugin/Part.pm:78
 #: lib/O2hSrv/GuiPlugin/Group.pm:65
 msgid "Name"
@@ -41,135 +41,143 @@ msgid "eMail"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:95
-msgid "CHF fix"
+msgid "Lng"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:102
+msgid "CHF fix"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:109
 msgid "CHF/km"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:110
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:117
 msgid "Postal Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:118
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:125
 msgid "Created"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:125
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:132
 msgid "Emailed"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:139
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
 msgid "Refused"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
 msgid "IvId"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160
 msgid "Invoiced"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:174 lib/O2hSrv/GuiPlugin/Shirt.pm:89
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:181 lib/O2hSrv/GuiPlugin/Shirt.pm:89
 #: lib/O2hSrv/GuiPlugin/Group.pm:127
 msgid "Add"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:179
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:186
 msgid "New Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:192 lib/O2hSrv/GuiPlugin/Shirt.pm:107
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199 lib/O2hSrv/GuiPlugin/Shirt.pm:107
 #: lib/O2hSrv/GuiPlugin/Group.pm:145
 msgid "Edit"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:197
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:204
 msgid "Edit Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:213
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:220
 msgid "Remove Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:216
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:223
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:230 lib/O2hSrv/GuiPlugin/Sponsor.pm:266
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:287 lib/O2hSrv/GuiPlugin/Sponsor.pm:304
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:237 lib/O2hSrv/GuiPlugin/Sponsor.pm:273
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:294 lib/O2hSrv/GuiPlugin/Sponsor.pm:311
 msgid "access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:245
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:252
 msgid "Failed delete sponsor"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:56 lib/O2hSrv/GuiPlugin/EvntForm.pm:86
+msgid "Tag"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:63 lib/O2hSrv/GuiPlugin/EvntForm.pm:103
 msgid "URL"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:63 lib/O2hSrv/GuiPlugin/EvntForm.pm:94
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:70 lib/O2hSrv/GuiPlugin/EvntForm.pm:111
 msgid "Duration"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:70 lib/O2hSrv/GuiPlugin/EvntForm.pm:113
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:77 lib/O2hSrv/GuiPlugin/EvntForm.pm:130
 msgid "Official Start"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:77 lib/O2hSrv/GuiPlugin/EvntForm.pm:118
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:84 lib/O2hSrv/GuiPlugin/EvntForm.pm:135
 msgid "First Start"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:84 lib/O2hSrv/GuiPlugin/EvntForm.pm:123
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:91 lib/O2hSrv/GuiPlugin/EvntForm.pm:140
 msgid "Last Start"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:91
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:98
 msgid "Kids Year"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:98
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:105
 msgid "Local Project Percentage"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:105 lib/O2hSrv/GuiPlugin/EvntForm.pm:153
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:112 lib/O2hSrv/GuiPlugin/EvntForm.pm:170
 msgid "Group Percentage"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:112
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:119
 msgid "Lap Length"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:133 lib/O2hSrv/GuiPlugin/EvntForm.pm:212
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:140 lib/O2hSrv/GuiPlugin/EvntForm.pm:229
 msgid "Add Event"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:138
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:145
 msgid "New Event"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:151 lib/O2hSrv/GuiPlugin/Evnt.pm:157
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:158 lib/O2hSrv/GuiPlugin/Evnt.pm:164
 msgid "Edit Event"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:173
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:180
 msgid "Delete Event"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:176
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:183
 msgid ""
 "Do you really want to delete the selected Event. This will only work if "
 "there are no other entries referring to that Event."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:200
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:207
 msgid "Edit Shirt Table"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:205
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:212
 msgid "Shirt Table"
 msgstr ""
 
@@ -194,23 +202,39 @@ msgstr ""
 msgid "%1 is required"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:67
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:54
+msgid "German"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:74
+msgid "Language"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:79
+msgid "Select Language"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:86
+msgid "Please decide on your Sponsors Language"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:106
 msgid "Part"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:80
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:120
 msgid "Betrag fix (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:85
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:125
 msgid "Betrag pro km (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:90
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:130
 msgid "Sponsor Contact EMail"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:92
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:132
 msgid ""
 "When you save this form, we will send email to your sponsor, asking for "
 "confirmation of the sponsorship. There will be a link in the email message "
@@ -219,15 +243,15 @@ msgid ""
 "and enter your own email address here."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:96
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:136
 msgid "Email"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:104
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:144
 msgid "Custom Address for Invoice"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:106
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:146
 msgid ""
 "After the event, we will send an invoice to your Sponsor. We will be sending "
 "the invoice by eMail, normally it will just have the name of your sponsor "
@@ -235,11 +259,11 @@ msgid ""
 "field to specify it."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:110
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:150
 msgid "Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:114
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:154
 msgid ""
 "Dr. Peter Marx\n"
 "Director\n"
@@ -248,32 +272,32 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:130
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:170
 msgid "Access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:136
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:176
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152 lib/O2hSrv/GuiPlugin/EvntForm.pm:198
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:192 lib/O2hSrv/GuiPlugin/EvntForm.pm:215
 #: lib/O2hSrv/GuiPlugin/ResetPassword.pm:204
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:392 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 msgid "Failed to update record"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:166 lib/O2hSrv/GuiPlugin/EvntForm.pm:211
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:206 lib/O2hSrv/GuiPlugin/EvntForm.pm:228
 #: lib/O2hSrv/GuiPlugin/ShirtForm.pm:110 lib/O2hSrv/GuiPlugin/PartForm.pm:465
 #: lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 msgid "Save Changes"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:167
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:169
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -283,40 +307,44 @@ msgstr ""
 msgid "dd.mm.yyyy hh:mm"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:59 lib/O2hSrv/GuiPlugin/EvntForm.pm:105
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:59 lib/O2hSrv/GuiPlugin/EvntForm.pm:122
 msgid "Invalid date"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:98
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:94
+msgid "Languages"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:115
 msgid "hh:mm"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:128
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:145
 msgid "Max Kid Birth Year"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:134
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:151
 msgid "Expected a 4 digit Year"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:140
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:157
 msgid "Percentage for Local Project"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:146 lib/O2hSrv/GuiPlugin/EvntForm.pm:159
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:169
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:163 lib/O2hSrv/GuiPlugin/EvntForm.pm:176
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:186
 msgid "Expected a number"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:147 lib/O2hSrv/GuiPlugin/EvntForm.pm:160
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:164 lib/O2hSrv/GuiPlugin/EvntForm.pm:177
 msgid "Can't have over 100%"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:166
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:183
 msgid "Lap Length (km)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:170
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:187
 msgid "Lap length too short"
 msgstr ""
 
@@ -815,7 +843,7 @@ msgstr ""
 msgid "What are you going to use the money for?"
 msgstr ""
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:95 lib/O2hSrv/Model/InvoiceSponsor.pm:96
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:98 lib/O2hSrv/Model/InvoiceSponsor.pm:101
 msgid "%d.%m.%Y"
 msgstr ""
 

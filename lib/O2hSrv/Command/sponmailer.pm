@@ -108,7 +108,11 @@ sub sendInvoice ($self,$sponId) {
     $self->mailer->sendMail({
         #to => 'tobi+spon@oetiker.ch',
         to => $args->{email},
-        template => $c->lngTmpl('spon','email'),
+        template => $c->lngTmpl('spon',
+            ext=>'email',
+            lng=>$args->{lng},
+            tag=>$args->{tag}
+        ),
         args => $args,
         attachements => \@attachements,
     });

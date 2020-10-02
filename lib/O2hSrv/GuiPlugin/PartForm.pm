@@ -203,14 +203,14 @@ has formCfg => sub ($self) {
                 ]
             }
         } ) : (),
-        {
-            key => 'part_relay',
-            label => trm('Relay'),
-            widget => 'checkBox',
-            set => {
-                label => trm('Runnig as part of Relay with others.')
-            }
-        },
+        # {
+        #     key => 'part_relay',
+        #     label => trm('Relay'),
+        #     widget => 'checkBox',
+        #     set => {
+        #         label => trm('Runnig as part of Relay with others.')
+        #     }
+        # },
         $mode eq 'self' ?
         {
             key => 'part_mailinglist',
@@ -597,7 +597,7 @@ SQL_END
     $self->mailer->sendMail({
         to => $rec->{enroller_email}
             // $rec->{part_email},
-        template => $c->lngTmpl('part','email'),
+        template => $self->controller->lngTmpl('part',ext=>'email'),
         args => $rec,
         attachements => \@attachements,
     });

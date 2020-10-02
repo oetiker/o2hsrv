@@ -21,7 +21,7 @@ sub sponForm ($self) {
 has part => sub ($self) {
     my $pi = $self->param('partId');
     my $ei = $self->app->evntId;
-    my $rec = $self->db->query(<<SQL_END,$pi,$ei)->hash or
+    my $rec = $self->db->query(<<SQL_END,$pi,$ei)->hash
 SELECT
     part_id,
     part_given,
@@ -33,22 +33,28 @@ FROM part
 JOIN evnt ON part_evnt = evnt_id
 WHERE part_id = ? AND evnt_id = ?
 SQL_END
-    return $self->render(status => 401, text => "participant not found");
+    or do {
+        $self->render(status => 401, text => "participant not found");
+        return;
+    };
     $rec->{evnt_date} = localtime(delete $rec->{evnt_start_official_ts})
         ->strftime('%d.%m.%Y');
     $self->stash(%$rec,spon_error=>'',spon_email=>'');
     return $rec;
 };
 
+
 sub goForm ($self) {
     #$self->openapi->valid_input or return;
     my $rec = $self->part or return;
+    $self->log->debug(dumper $rec);
     $self->stash(
-        step2 => $self->app->config->cfgHash->{BACKEND}{base_url}.'/REST/v1/go/'.$rec->{part_id},
+        step2 => $self->app->config->cfgHash->{BACKEND}{base_url}.
+            '/REST/v1/go/'.$rec->{part_id},
     );
     return  $self->render(
         status=>200,
-        template => $c->lngTmpl('sponsorNew','html')
+        template => $self->lngTmpl('sponsorNew')
     );
 }
 
@@ -67,19 +73,20 @@ sub goEmail ($self) {
         );
         return $self->render(
             status=>200,
-            template => $c->lngTmpl('sponsorNew','html')
+            template => $self->lngTmpl('sponsorNew')
         );
     }
     my $spon_id = $self->db->insert('spon',{
         spon_name => '',
         spon_email => $email,
         spon_part => $part->{part_id},
+        spon_lang => $self->userLang,
         spon_created_ts => time
     })->last_insert_id;
     $self->sponForm->sendVerificationMail($spon_id);
     return $self->render(
             status=>200,
-            template => $c->lngTmpl('sponsorNewMailSent','html')
+            template => $self->lngTmpl('sponsorNewMailSent')
         );
 }
 
@@ -160,7 +167,7 @@ SQL_END
     return $self->render(
         status=>200,
         template => $self->req->method eq 'GET'
-         ? $c->lngTmpl('sponsorConfirmationForm','html') : $c->lngTmpl('sponsorConfirmationStatic','html')
+         ? $self->lngTmpl('sponsorConfirmationForm') : $self->lngTmpl('sponsorConfirmationStatic')
     );
 }
 
@@ -203,7 +210,7 @@ sub sendSponsorStatus ($self,$spon_id) {
     }
     $self->sponForm->mailer->sendMail({
         to => $spon_email,
-        template => $c->lngTmpl('sponstatus','html'),
+        template => $self->lngTmpl('sponstatus'),
         args => {
             spon => $data,
             evnt => $self->db->select('evnt',undef,{

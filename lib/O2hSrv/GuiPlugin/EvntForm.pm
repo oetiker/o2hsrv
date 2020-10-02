@@ -89,6 +89,15 @@ has formCfg => sub ($self) {
                 required => true,
             },
         },
+         {
+            key => 'evnt_langs',
+            label => trm('Languages'),
+            widget => 'text',
+            set => {
+                required => true,
+                placeholder => 'de,tr',
+            },
+        },
         {
             key => 'evnt_url',
             label => trm('URL'),

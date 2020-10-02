@@ -233,7 +233,7 @@ has actionCfg => sub {
             actionHandler => sub ($self,$args) {
                 $self->mailer->sendMail({
                     to => lc($args->{email}),
-                    template => $c->lngTmpl('tokenmail','email'),
+                    template => $self->controller->lngTmpl('tokenmail',ext=>'email'),
                     args => {
                         token => $self->getToken(lc($args->{email})),
                         email => lc($args->{email}),

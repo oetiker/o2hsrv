@@ -26,6 +26,7 @@ SELECT DISTINCT b.*,
     part_id,
     grop_name,
     evnt_name,
+    evnt_tag,
     evnt_url
 FROM spon AS a
     JOIN spon AS b
@@ -95,6 +96,8 @@ SQL_END
     $addr =~ s/^[\r\n\s]+//;
     return {
         date => localtime($invo_create_ts)->strftime(trm('%d.%m.%Y')),
+        lng => $iv1->{spon_lang},
+        tag => $iv1->{evnt_tag},
         payGoal => localtime($invo_create_ts+30*24*3600)->strftime(trm('%d.%m.%Y')),
         evnt => $iv1->{evnt_name},
         evnt_url => $iv1->{evnt_url},

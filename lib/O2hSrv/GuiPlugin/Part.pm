@@ -393,7 +393,6 @@ sub getTableData ($self,$args,$options){
         p.part_publish,
         p.part_invo,
         p.part_mailinglist,
-        daso_key,
         p.part_distance_km,
         p.trackview_distance_km,
         p.part_create_ts,
@@ -401,7 +400,6 @@ sub getTableData ($self,$args,$options){
     FROM partview AS p
     JOIN sex ON p.part_sex = sex_id
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
-    LEFT JOIN grop ON p.part_grop = grop_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id
     $where
