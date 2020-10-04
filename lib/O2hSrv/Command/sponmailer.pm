@@ -7,6 +7,7 @@ use Mojo::File;
 use Mojo::Collection;
 use O2hSrv::Model::InvoiceSponsor;
 use O2hSrv::Model::Email;
+use Mojo::Util qw(dumper);
 use Time::Piece;
 has description => "send out mail to newly enrolled participants\n";
 has usage       => <<"EOF";
@@ -105,10 +106,11 @@ sub sendInvoice ($self,$sponId) {
             },
             body => $pdf
         };
+    #$self->log->debug(dumper $args) if $opt{verbose};
     $self->mailer->sendMail({
         #to => 'tobi+spon@oetiker.ch',
         to => $args->{email},
-        template => $c->lngTmpl('spon',
+        template => $self->app->lngTmpl('spon',
             ext=>'email',
             lng=>$args->{lng},
             tag=>$args->{tag}

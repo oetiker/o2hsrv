@@ -126,6 +126,7 @@ SELECT
     spon_name,
     spon_email,
     spon_postaladdress,
+    spon_invo,
     evnt_name,
     evnt_start_official_ts,
     pp.part_given || ' ' || pp.part_family AS part_name,
@@ -139,6 +140,9 @@ JOIN evnt ON pp.part_evnt = evnt_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
 WHERE spon_id = ?
 SQL_END
+    if ($rec->{spon_invo}) {
+        return $self->render(text=>"Invoice $rec->{spon_invo} has already beeen sent");
+    }
     $rec->{evnt_date} = localtime($rec->{evnt_start_official_ts})
         ->strftime('%d.%m.%Y');
     $self->stash(%$rec);
@@ -210,7 +214,9 @@ sub sendSponsorStatus ($self,$spon_id) {
     }
     $self->sponForm->mailer->sendMail({
         to => $spon_email,
-        template => $self->lngTmpl('sponstatus'),
+        template => $self->lngTmpl('sponstatus',
+            ext=>'email',lng=>$data->[0]{spon_lang}
+        ),
         args => {
             spon => $data,
             evnt => $self->db->select('evnt',undef,{

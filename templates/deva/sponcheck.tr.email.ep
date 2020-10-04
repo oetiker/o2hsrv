@@ -1,5 +1,5 @@
 % if ($spon_name) {
-Subject: sponsorluk talebi <%= $part_name %> <%= $evnt_name %>/  
+Subject: sponsorluk talebi <%= $part_name %> <%= $evnt_name %>/
 % } else {
 Subject: Sponsorluk formu <%= $part_name %>
 % }
@@ -8,15 +8,15 @@ Reply-To: <%= $part_email // $enro_email %>
 Merhaba <%= $spon_name // '' %>
 
 % if ($spon_fix or $spon_pkm) {
-    
-<p>$part_name %> sizi <%= $evnt_name %> için Sponsor olarak belirtti. Belirtilen miktar:
+
+<p><%= $part_name // '' %> sizi <%= $evnt_name %> için Sponsor olarak belirtti. Belirtilen miktar:
 
 % if ($spon_fix) {
-    <%= $spon_fix %> CHF (TL) fiks.
+    <%= $spon_fix %> CHF fiks.
 % }
 
 % if ($spon_pkm) {
-    <%= $spon_pkm %> CHF (TL) / kilometre
+    <%= $spon_pkm %> CHF / kilometre
 % }
 
 Lütfen linke basarak onaylayın ya da miktarda değişiklik yapın.
@@ -46,11 +46,11 @@ Deva Derneği <%= $evnt_name %>
 
 <ul>
 % if ($spon_fix) {
-    <li><%= $spon_fix %>&thinsp;CHF (TL) fiks.</li>
+    <li><%= $spon_fix %>&thinsp;CHF fiks.</li>
 % }
 
 % if ($spon_pkm) {
-    <li><%= $spon_pkm %>&thinsp;CHF (TL) / kilometre</li>
+    <li><%= $spon_pkm %>&thinsp;CHF / kilometre</li>
 % }
 </ul>
 
@@ -61,7 +61,7 @@ Deva Derneği <%= $evnt_name %>
 <p>Link'e tıklayarak <%= $part_name %> adlı kişi için sponsorluk miktarını belirleyin:</p>
 
 % }
-<p>Eğer Sponsor olmak istemiyorsanız aşağıdaki linke tıklayarak bize bilgi verin: 
+<p>Eğer Sponsor olmak istemiyorsanız aşağıdaki linke tıklayarak bize bilgi verin:
 <%= "${url}/no" %></p>
 
 <p>Eğer hiç bir linke tıklamazsanız bu etkinlikten haberdar olmadığınızı düşünerek sizi bir daha rahatsız etmiyoruz ve iyi günler diliyoruz.</p>

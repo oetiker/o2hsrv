@@ -51,13 +51,14 @@ trm('Register New Account');
 
 has formCfg => sub ($self) {
     my $form = $self->SUPER::formCfg;
-    local $SIG{__DIE__} = \&Carp::confess;
+    #local $SIG{__DIE__} = \&Carp::confess;
     my $partForm = $self->partForm;
     my $formCfg = $partForm->formCfg;
     $form->[1]{label} = trm('Step 2 - Complete the Enrolment Form');
     $form->[1]{note} = trm('Now you can fill in your enrolment information.');
     my @partForm = map {
         $_->{set}{visibility} = $form->[4]{set}{visibility};
+        delete $_->{set}{required} if $form->[4]{set}{visibility} eq 'excluded' and $_->{key} ne 'token';
         $_;
     } @{$formCfg};
     splice(@$form,6,0,@partForm);
@@ -65,8 +66,8 @@ has formCfg => sub ($self) {
 };
 
 sub createAction ($self,$args) {
-    # now all is required ... 
-    for (qw(email token pass1 pass2)){
+    # now all is required ...
+    for (qw(email token pass1 pass2 part_sex)){
         die mkerror(3893,trm('%1 is required',ucfirst))
             unless $args->{$_};
     }
@@ -77,10 +78,10 @@ sub createAction ($self,$args) {
     $args->{part_evnt} = $self->app->evntId;
     $args->{part_hash} = scrypt_hash($args->{pass1});
     $args->{part_create_ts} = time;
-    my $fieldMap = { map { 
-            "part_".$_ => $args->{"part_".$_} 
-        } qw(email email_validated_ts evnt hash given 
-        family sex yearofbirth grop relay mailinglist publish
+    my $fieldMap = { map {
+            "part_".$_ => $args->{"part_".$_}
+        } qw(email email_validated_ts evnt hash given
+        family sex yearofbirth grop mailinglist publish
         shirt create_ts shirt_address)
     };
     $self->log->debug(dumper $fieldMap);

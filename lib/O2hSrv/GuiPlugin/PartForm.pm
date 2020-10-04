@@ -118,11 +118,6 @@ has formCfg => sub ($self) {
             qw(grop_name)
         ]
     )->hashes;
-    my %req;
-
-    if ($type ne 'new'){
-        $req{required} = true;
-    }
     return [
         $type =~ /^edit/ ? ( {
             key => 'part_id',
@@ -140,7 +135,7 @@ has formCfg => sub ($self) {
             label => trm('Given Name'),
             widget => 'text',
             set => {
-                %req,
+                required => true,
             },
         },
         {
@@ -148,7 +143,7 @@ has formCfg => sub ($self) {
             label => trm('Family Name'),
             widget => 'text',
             set => {
-                %req,
+                required => true,
             },
         },
         {
@@ -156,7 +151,7 @@ has formCfg => sub ($self) {
             label => trm('Sex'),
             widget => 'selectBox',
             set => {
-                %req,
+                required => true,
             },
             cfg => {
                 structure => [
@@ -179,7 +174,7 @@ has formCfg => sub ($self) {
             label => trm('Year of Birth'),
             widget => 'text',
             set => {
-                %req,
+                required => true,
             },
             validator => sub ($value,$fieldName,$form) {
                 return trm('expected year')
@@ -357,9 +352,10 @@ has actionCfg => sub {
         my $gotIv;
         $args->{part_evnt} = $self->app->evntId;
         my $fieldMap = { (map {
-                "part_".$_ => $args->{"part_".$_}
-            } qw(given evnt family sex distance_km tracktok yearofbirth grop publish
-            shirt shirt_address)),
+                exists $args->{"part_".$_} ? ("part_".$_ => $args->{"part_".$_} ):()
+            } qw(given evnt family sex relay distance_km
+                tracktok yearofbirth grop publish
+                shirt shirt_address)),
             # relay removed
             part_enroller => $self->user->partId,
             $mode eq 'self' ? (

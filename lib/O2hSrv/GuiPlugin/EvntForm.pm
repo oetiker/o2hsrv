@@ -200,7 +200,7 @@ has actionCfg => sub ($self) {
         my %metaInfo;
         my $fieldMap = { map {
             "evnt_".$_ => $args->{"evnt_".$_}
-            } qw(name url duration_s start_official_ts start_first_ts tag
+            } qw(name url duration_s start_official_ts start_first_ts tag langs
             start_last_ts kid_year localproject_percentage
             grop_percentage lap_km)
         };

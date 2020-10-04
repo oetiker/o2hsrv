@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: O2hSrv
   description: |
-    O2hSrv the server component of the o2h application 
+    O2hSrv the server component of the o2h application
   version: 0.0.3
   license:
     name: GNU GPL Version 3
@@ -145,7 +145,7 @@ paths:
                           nullable: true
                         parts:
                           type: string
-                  
+
                   meta:
                     type: object
                     additionalProperties: false
@@ -153,7 +153,7 @@ paths:
                       parts:
                         type: string
                       completed:
-                        type: string 
+                        type: string
                       fix:
                         type: string
                         nullable: true
@@ -166,8 +166,17 @@ paths:
                       totalchf:
                         type: string
                         nullable: true
+                      totalgropchf:
+                        type: string
+                        nullable: true
+                      totallocalchf:
+                        type: string
+                        nullable: true
+                      totalintlchf:
+                        type: string
+                        nullable: true
         default:
-          $ref: '#/components/responses/ErrorResponse'                 
+          $ref: '#/components/responses/ErrorResponse'
 
   /partList/{pass}:
     get:
@@ -190,7 +199,7 @@ paths:
               schema:
                 type: string
         default:
-          $ref: '#/components/responses/ErrorResponse'                 
+          $ref: '#/components/responses/ErrorResponse'
 
   /webResults:
     get:
@@ -245,7 +254,7 @@ paths:
                         link:
                           type: string
         default:
-          $ref: '#/components/responses/ErrorResponse'                 
+          $ref: '#/components/responses/ErrorResponse'
 
   /go/{partId}:
     get:

@@ -7,9 +7,7 @@ use CallBackery::Translate qw(trm);
 use Time::Piece;
 use O2hSrv::Model::Email;
 
-has template => sub ($self) {
-    $self->app->evntTag.'/invoice-sponsor';
-};
+has 'template';
 
 has sponId => sub ($self) {
     die "sponId must be configured";
@@ -57,7 +55,7 @@ SQL_END
         $sum += $rec->{distance_km} * $rec->{pkm_chf};
     }
     return unless $sum > 0;
-    #$sum = int($sum*20+0.5)/20.0;
+    $sum = int($sum*20+0.5)/20.0;
     my $invo_create_ts;
     my $invo_id = $ivdata->[0]->{spon_invo};
     if (not $invo_id) {
@@ -94,6 +92,13 @@ SQL_END
     $addr =~ s/(\s*[\r\n]\s*)+/\n/g;
     $addr =~ s/[\r\n\s]+$//;
     $addr =~ s/^[\r\n\s]+//;
+    $self->template(
+        $self->app->lngTmpl('invoice-sponsor',
+            ext=>'tex',
+            lng=>$iv1->{spon_lang},
+            tag=>$iv1->{evnt_tag}
+        )
+    );
     return {
         date => localtime($invo_create_ts)->strftime(trm('%d.%m.%Y')),
         lng => $iv1->{spon_lang},

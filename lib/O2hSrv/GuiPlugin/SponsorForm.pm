@@ -64,8 +64,9 @@ has sponLang => sub ($self) {
         return {
             key => 'spon_lang',
             widget => 'hiddenText',
-            getter => sub () {
-                return $evntLangs[0]
+            label => trm('Language'),
+            getter => sub {
+                return $evntLangs[0];
             }
         }
     }

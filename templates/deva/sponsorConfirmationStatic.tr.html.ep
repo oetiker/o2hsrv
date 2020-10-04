@@ -16,13 +16,13 @@
 % if ($spon_fix) {
             <tr>
                 <td class="uk-text-meta">Fiks miktar</td>
-                <td class="uk-text-normal"><%= $spon_fix; %> CHF (TL)</td>
+                <td class="uk-text-normal"><%= $spon_fix; %> CHF </td>
             </tr>
 % }
 % if ($spon_pkm) {
             <tr>
                 <td class="uk-text-meta">miktar / KM /td>
-                <td class="uk-text-normal"><%= $spon_pkm; %> CHF (TL)/km</td>
+                <td class="uk-text-normal"><%= $spon_pkm; %> CHF / km</td>
             </tr>
 % }
 % if ($spon_postaladdress) {

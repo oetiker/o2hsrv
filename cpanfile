@@ -10,4 +10,4 @@ requires 'Crypt::ScryptKDF';
 requires 'Time::Piece';
 requires 'LaTeX::Driver';
 requires 'LaTeX::Encode';
-requires 'HTTP::AcceptLanguage';
+requires 'I18N::AcceptLanguage';

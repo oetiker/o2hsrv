@@ -54,24 +54,29 @@ has formCfg => sub {
     my $self = shift;
     my $args = $self->args // {};
     my $form = $args->{currentFormData} // {};
-    my $emailCheck = sub ($email,$fieldName=undef,$form={}) {
-        $email = lc($email//'');
-        return trm("Invalid email address")
-            unless $email and $email =~ /^[^@\s]+@[^@\s]+$/;
-        if ($self->accountMustExist) {
-            return trm("Unknown email address")
-                if not $self->db->select('part',undef,{
+    my $emailCheck = sub ($inemail,$fieldName=undef,$form={}) {
+        my $email = lc($inemail//'');
+        $email =~ s/^\s*(\S+)\s*$/$1/;
+        $_[0] = $email;
+        if ($email and $email !~ /^[^@\s]+@[^@\s]+$/) {
+            $self->log->debug("email <$email> is invalid");
+            return trm("Invalid email address")
+        }
+        if ($self->accountMustExist and not $self->db->select('part',undef,{
                     part_email => $email,
                     part_evnt => $self->app->evntId,
-                })->hash;
+                })->hash ) {
+            $self->log->debug("email <$email> is unknown");
+            return trm("Unknown email address")
         }
-        else {
-            return trm("email address in use")
-                if $self->db->select('part',undef,{
-                    part_email => lc($email),
+        elsif ($self->db->select('part',undef,{
+                    part_email => $email,
                     part_evnt => $self->app->evntId,
-                })->hash;
+                })->hash) {
+            $self->log->debug("email <$email> is in use");
+            return trm("email address in use")
         }
+
         return;
     };
 
@@ -99,7 +104,7 @@ has formCfg => sub {
             if $value ne $form->{pass1};
         return;
     };
-    my $tokenSent = $emailCheck->($form->{email}) ? false : true;
+    my $tokenSent = ($form->{email} and $emailCheck->($form->{email})) ? false : true;
     my $tokenOk = $tokenCheck->($form->{token},undef,$form) ? false : true;
     return [
         {
@@ -263,13 +268,18 @@ sub getAllFieldValues {
     return {};
 }
 
-sub getToken ($self,$email,$slot=sprintf("%04x",int(time / (8*3600)))) {
+sub getToken ($self,$inemail,$slot=sprintf("%04x",int(time / (8*3600)))) {
+    my $email = lc($inemail//'');
+    $email =~ s/^\s*(\S+)\s*$/$1/;
     return "no-token" unless $email;
-    return $slot.'g'.substr(md5_sum(lc($email).$self->app->secrets->[0].$slot),0,4);
+    my $token = $slot.'g'.substr(md5_sum($email.$self->app->secrets->[0].$slot),0,4);
+    $self->log->debug("Calculated $email -> $token");
+    return $token;
 }
 
 sub checkToken ($self,$email,$token) {
     return 0 unless $email and $token;
+    $self->log->debug("Checking $email<>$token");
     my ($slot,$sum) = split /g/,$token,2;
     return 0 if time - hex($slot)*3600*8 > 2*3600*8;
     return lc($token) eq lc($self->getToken($email,$slot));

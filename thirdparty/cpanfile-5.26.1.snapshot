@@ -864,6 +864,13 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 6.64
       Scalar::Util 0
       perl 5.008001
+  I18N-AcceptLanguage-1.04
+    pathname: C/CG/CGILMORE/I18N-AcceptLanguage-1.04.tar.gz
+    provides:
+      I18N::AcceptLanguage 1.04
+    requirements:
+      ExtUtils::MakeMaker 0
+      Test::More 0.45
   IO-HTML-1.001
     pathname: C/CJ/CJM/IO-HTML-1.001.tar.gz
     provides:

@@ -5,7 +5,7 @@ use CallBackery::Model::ConfigJsonSchema;
 use Mojo::Util qw(dumper);
 use Digest::SHA;
 use O2hSrv::Model::User;
-use HTTP::AcceptLanguage;
+use I18N::AcceptLanguage;
 
 =head1 NAME
 
@@ -100,11 +100,12 @@ sub startup ($self) {
 
     $self->helper(
         userLang => sub ($c) {
+            my $lang;
             if ($c->can('req')) {
                 return ( $c->req->json('/params/2/qxLocale')
-                || HTTP::AcceptLanguage->new(
-                    $c->req->headers->accept_language
-                )->match(qw{de tr}));
+                || I18N::AcceptLanguage
+                    ->new(defaultLanguage=>'de',strict=>0)
+                    ->accepts($c->req->headers->accept_language,[qw{de tr}]));
             }
             return 'de';
         }
@@ -115,6 +116,10 @@ sub startup ($self) {
             $args{lng} //= ( $c->userLang // 'de');
             $args{tag} //= $self->evntTag;
             my $base = $args{tag}.'/'.$tmpl.'.'.$args{lng};
+            if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
+                return $base;
+            }
+            $args{lng} = 'de';
             if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
                 return $base;
             }

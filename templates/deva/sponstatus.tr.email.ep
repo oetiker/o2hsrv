@@ -11,10 +11,10 @@ Sponsor Durumu <%= $spon->[0]->{spon_email} %>
 lehine <%= $sp->{part_id} %> - <%= $sp->{part_given} . ' ' .$sp->{part_family} %>
 
 % if ( $sp->{spon_fix} ) {
-<%= $sp->{spon_fix} %> CHF (TL) fiks miktar
+<%= $sp->{spon_fix} %> CHF fiks miktar
 % }
 % if ( $sp->{spon_pkm} ) {
-<%= $sp->{spon_pkm} %> CHF (TL) / KM
+<%= $sp->{spon_pkm} %> CHF / KM
 % }
 % if ( $sp->{spon_refused_ts} ) {
 Durum: iptal (<%= $sp->{spon_refused_ts} %>)
@@ -72,10 +72,10 @@ tr:hover {background-color: #ddd;}
 
 <table>
 % if ( $sp->{spon_fix} ) {
-<tr><td>fiks miktar </td><td><%= $sp->{spon_fix} %> CHF/TL</td></tr>
+<tr><td>fiks miktar </td><td><%= $sp->{spon_fix} %> CHF</td></tr>
 % }
 % if ( $sp->{spon_pkm} ) {
-<tr><td>KM mikat</td><td><%= $sp->{spon_pkm} %> CHF (TL) / KM</td></tr>
+<tr><td>KM mikat</td><td><%= $sp->{spon_pkm} %> CHF / KM</td></tr>
 % }
 <tr><td>Durum</td>
 % if ( $sp->{spon_refused_ts} ) {

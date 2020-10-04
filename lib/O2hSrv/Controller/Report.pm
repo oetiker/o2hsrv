@@ -237,8 +237,12 @@ SELECT
     SUM(spon_fix) AS fix,
     SUM(spon_pkm) AS pkm,
     printf('%.0f',SUM(partview_distance_km)) AS totalkm,
-    printf('%.0f',SUM(partview_spon_chf)) AS totalchf
+    printf('%.0f',SUM(partview_spon_chf)) AS totalchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN evnt_grop_percentage/100.0*partview_spon_chf ELSE 0 END)) AS totalgropchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * evnt_localproject_percentage/100.0)) AS totallocalchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * (1.0-evnt_localproject_percentage/100.0))) AS totalintlchf
 FROM partview
+JOIN evnt ON part_evnt = evnt_id
 WHERE part_evnt = ?
 SQL_END
     });
