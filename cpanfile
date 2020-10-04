@@ -11,3 +11,4 @@ requires 'Time::Piece';
 requires 'LaTeX::Driver';
 requires 'LaTeX::Encode';
 requires 'I18N::AcceptLanguage';
+requires 'Net::SFTP::Foreign';

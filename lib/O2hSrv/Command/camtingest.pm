@@ -4,12 +4,15 @@ use Mojo::Base 'Mojolicious::Command', -signatures;
 use Getopt::Long qw(GetOptionsFromArray :config no_auto_abbrev no_ignore_case);
 use Pod::Usage;
 use Mojo::File;
+use Mojo::Util qw(dumper);
 use O2hSrv::Model::Camt54;
 use O2hSrv::Model::Email;
+use File::Basename;
+use Net::SFTP::Foreign;
 
-has description => "ingest camt.054 file and add .ok tag if all is well";
+has description => "ingest camt.054 files";
 has usage       => <<"EOF";
-usage: $0 remails [option]
+usage: $0 camtingest [option]
 
   --verbose
 
@@ -28,21 +31,39 @@ sub mailer ($self) {
     O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
 }
 
-sub run  ($self, @args)  {
-    my $app = $self->app;
+has cfg => sub ($self) {
+    $self->app->config->cfgHash->{BACKEND};
+};
 
+has sftp => sub ($self) {
+    Net::SFTP::Foreign->new($self->cfg->{camthost}, autodie=>1);
+};
+has inbox => sub ($self) {
+    $self->cfg->{camtroot}.'/inbox';
+};
+
+sub run  ($self, @args)  {
     GetOptionsFromArray \@args, \%opt,qw(help verbose) or exit 1;
-    my $camtFile = shift @args or die "camt file required\n";
-    $app->log->level($opt{verbose} ? 'debug' : 'info');
-    if (-f $camtFile.'.ok') {
-        $self->log->error("$camtFile.ok exists. The file has already been processed.");
-        exit 1;
+    $self->log->level($opt{verbose} ? 'debug' : 'info');
+    $self->fetch;
+    for my $camtFile (glob $self->inbox.'/camt.054*.xml'){
+        next if -f $camtFile.'.ok';
+        $self->ingest($camtFile);
     }
+}
+
+sub ingest ($self,$camtFile) {
+    $self->log->debug("Ingesting $camtFile");
     my $recs = O2hSrv::Model::Camt54->new(input=>$camtFile)->transactions;
-    my $db = $app->database->sql->db;
+    my $db = $self->app->database->sql->db;
     my $tx = $db->begin;
     for my $rec (@$recs) {
-        $db->insert('camt54',$rec);
+        if ($db->select('invo',undef,{invo_id => $rec->{camt54_invo}})->hash){
+            $db->insert('camt54',$rec);
+            next;
+        }
+        # dump instead
+        Mojo::File->new($camtFile.'.'.$rec->{camt54_ref})->spurt(dumper $rec);
     }
     for my $rec (@$recs) {
         my $data = $db->query(<<SQL_END,$rec->{camt54_ref})->hash;
@@ -65,13 +86,18 @@ sub run  ($self, @args)  {
     WHERE camt54_ref = ?
     LIMIT 1;
 SQL_END
+        if (not $data) {
+            $self->log->error("SKIPPING No Invoice found for ".dumper($rec));
+            next;
+        }
         $self->mailer->sendMail({
             to => $data->{enroller_email}
-                || $data->{part_email}
-                || $data->{spon_email},
-            template => $self->lngTmpl('payment',
+                 || $data->{part_email}
+                 || $data->{spon_email},
+            #to => 'tobi+invo@oetiker.ch',
+            template => $self->app->lngTmpl('payment',
             ext=>'email',
-            lng=>$data->{spon_language} // 'de',
+            lng=>$data->{spon_lang} // 'de',
             tag=>$data->{evnt_tag}
         ),
             args => $data
@@ -82,6 +108,22 @@ SQL_END
     $tx->commit;
 }
 
+sub fetch ($self) {
+    $self->sftp->find('/',
+        wanted => sub {
+            my $src = $_[1]->{filename};
+            my ($name,$path,$suffix) = fileparse($src,'xml','v11');
+            my $perm = $_[1]->{a}{perm};
+            my $dest = $self->inbox.'/'.$name.$suffix;
+            if ($perm & 0100000 and not -f $dest){
+                $self->sftp->get($src,$dest,umask=>022,atomic=>1,cleanup=>1);
+                $self->log->debug("fetch $src");
+            }
+            return;
+        }
+    );
+}
+
 1;
 
 
@@ -90,11 +132,11 @@ __END__
 
 =head1 NAME
 
-camt-ingest - receive invoces and send out thank you mails
+camtingest -  download and process camt.54 Reports and send out thank you mails
 
 =head1 SYNOPSIS
 
-o2hsrv.pl camt-ingest camtfile.xml
+o2hsrv.pl camtingest
 
 =head1 DESCRIPTION
 

@@ -55,7 +55,12 @@ has config => sub ($self) {
     $s->{properties}{latex} = {
         type => 'string'
     };
-
+    $s->{properties}{camthost} = {
+        type => 'string'
+    };
+    $s->{properties}{camtroot} = {
+        type => 'string'
+    };
     unshift @{$config->pluginPath}, __PACKAGE__.'::GuiPlugin';
     return $config;
 };

@@ -22,12 +22,12 @@ has transactions => sub ($self) {
     $self->dom->find('TxDtls')->each(sub ($tx,$id) {
         my $key = $tx->at('AcctSvcrRef')->text;
         my $amnt = $tx->at('Amt');
-        my ($invoId) = 
-            $tx->at('CdtrRefInf > Ref')->text 
+        my ($invoId) =
+            $tx->at('CdtrRefInf > Ref')->text
             =~ /^0*(\d+)\d$/;
         push @ret, {
             camt54_xml => $tx->to_string,
-            camt54_ref => $tx->at('AcctSvcrRef')->text,
+            camt54_ref => $key,
             camt54_invo => $invoId,
             camt54_amount => $amnt->text,
             camt54_currency => $amnt->attr('Ccy'),

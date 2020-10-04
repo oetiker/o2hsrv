@@ -1332,6 +1332,29 @@ DISTRIBUTIONS
       strict 0
       vars 0
       warnings 0
+  Net-SFTP-Foreign-1.91
+    pathname: S/SA/SALVA/Net-SFTP-Foreign-1.91.tar.gz
+    provides:
+      Net::SFTP::Foreign 1.91
+      Net::SFTP::Foreign::Attributes 1.68_05
+      Net::SFTP::Foreign::Attributes::Compat 0.01
+      Net::SFTP::Foreign::Backend::Unix 1.88_02
+      Net::SFTP::Foreign::Backend::Windows 1.70_08
+      Net::SFTP::Foreign::Buffer 1.68_05
+      Net::SFTP::Foreign::Common 1.76_02
+      Net::SFTP::Foreign::Compat 1.70_05
+      Net::SFTP::Foreign::Constants 1.63_05
+      Net::SFTP::Foreign::DirHandle 1.91
+      Net::SFTP::Foreign::FileHandle 1.91
+      Net::SFTP::Foreign::Handle 1.91
+      Net::SFTP::Foreign::Helpers 1.74_06
+      Net::SFTP::Foreign::Local 1.57
+    requirements:
+      ExtUtils::MakeMaker 0
+      Scalar::Util 0
+      Test::More 0
+      Time::HiRes 0
+      perl 5.006
   Net-SSLeay-1.88
     pathname: C/CH/CHRISN/Net-SSLeay-1.88.tar.gz
     provides:
