@@ -94,7 +94,6 @@ SQL_END
             to => $data->{enroller_email}
                  || $data->{part_email}
                  || $data->{spon_email},
-            #to => 'tobi+invo@oetiker.ch',
             template => $self->app->lngTmpl('payment',
             ext=>'email',
             lng=>$data->{spon_lang} // 'de',

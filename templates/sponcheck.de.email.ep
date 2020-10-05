@@ -1,8 +1,4 @@
-% if ($spon_name) {
 Subject: Sponsor-Anfrage von <%= $part_name %> für <%= $evnt_name %>
-% } else {
-Subject: Sponsoring-Formular <%= $part_name %>
-% }
 Reply-To: <%= $part_email // $enro_email %>
 ----
 Guten Tag <%= $spon_name // '' %>

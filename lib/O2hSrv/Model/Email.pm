@@ -67,6 +67,10 @@ sub sendMail ($self,$cfg) {
     my $in = $self->getText($cfg->{template},$cfg->{args});
     my $bcfg = $self->app->config->cfgHash->{BACKEND};
     my $from = $cfg->{from} // $bcfg->{sender_address};
+    if ($ENV{OVERRIDE_TO}) {
+        $self->log->info("Overriding $cfg->{to} with $ENV{OVERRIDE_TO}");
+        $cfg->{to} = $ENV{OVERRIDE_TO};
+    }
     my $to = $cfg->{to};
     my @bcc = ($bcfg->{bcc} ? ($bcfg->{bcc}) : ());
     eval {
