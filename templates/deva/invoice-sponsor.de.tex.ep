@@ -10,7 +10,6 @@
 ]{qrbill}
 \usepackage{qrcode}
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
-\usepackage[ngerman]{babel}
 \usepackage{booktabs}
 \pagestyle{empty}
 \setlength{\TPHorizModule}{1mm}
@@ -81,22 +80,25 @@ Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
 \end{tabular}
 
 \vspace{2ex}
-Für Zahlungen aus der Türkei verwenden Sie bitte\\\ 
-Yeşim Çetin / IBAN TR 7000 0100 0732 6147 3426 5001 
+Für Zahlungen aus der Türkei verwenden Sie bitte\\\
+Yeşim Çetin / IBAN TR 7000 0100 0732 6147 3426 5001
 
 \vspace{2ex}
-\begin{picture}(0,-10)
-\put(0,0){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
-Für Zahlungen mit TWINT verwenden Sie folgenden QR-Code:\\[1mm]
-\qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}
+Für Zahlungen mit PayPal verwenden Sie bitte diesen Link:\\\
+https://paypal.me/pools/c/8tddguBMg2
+
+\setlength{\unitlength}{1mm}
+\begin{picture}(0,0)
+\put(0,10){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
+Für Zahlungen mit TWINT verwenden Sie folgenden QR-Code:
 \end{flushleft}
-\end{footnotesize}}}
+\end{footnotesize}
+\qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}}}
 \end{picture}
 
 Herzlichen Dank f\"ur die Unterst\"utzung.
 
 Zahlungsziel <%= $payGoal %>
-
 
 \vspace{3ex}
 \begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.

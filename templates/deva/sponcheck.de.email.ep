@@ -54,13 +54,13 @@ OK <%= $evnt_name %>
 
 % } else {
 
-<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um Ihren Sponsorenbeitrag zu erfassen.</p>
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um Ihren Sponsorenbeitrag für <%= $part_name %> zu erfassen.</p>
 
 % }
+
 <p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies  bitte auch wissen, indem Sie <a href='<%= "$url/no" %>'>hier</a> klicken.</p>
 
 <p>Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit Ihnen abgesprochen war und Sie werden nichts mehr von uns hören.</p>
-
 
 <p>Freundliche Grüsse<br/>
 OK <%= $evnt_name %></p>

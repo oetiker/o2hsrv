@@ -636,7 +636,7 @@ msgstr ""
 msgid "Invalid email address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:70
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:72
 msgid "Unknown email address"
 msgstr ""
 
@@ -935,7 +935,7 @@ msgid ""
 "amount if you continue now."
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:131
+#: lib/O2hSrv/Model/Email.pm:135
 msgid "Failed to send mail to %1"
 msgstr ""
 

@@ -122,7 +122,7 @@ sub sendMail ($self,$cfg) {
         );
         my %MT = (
             to => [$to, @bcc],
-            from => $from,
+            from => $bcfg->{envFrom},
         );
         if ($self->mailTransport) {
             $MT{transport} = $self->mailTransport

@@ -62,17 +62,17 @@ has formCfg => sub {
             $self->log->debug("email <$email> is invalid");
             return trm("Invalid email address")
         }
-        if ($self->accountMustExist and not $self->db->select('part',undef,{
-                    part_email => $email,
-                    part_evnt => $self->app->evntId,
-                })->hash ) {
-            $self->log->debug("email <$email> is unknown");
-            return trm("Unknown email address")
+        my $match = $self->db->select('part',undef,{
+            part_email => $email,
+            part_evnt => $self->app->evntId,
+        })->hash;
+        if ($self->accountMustExist){
+            if (not $match ) {
+                $self->log->debug("email <$email> is unknown");
+                return trm("Unknown email address");
+            }
         }
-        elsif ($self->db->select('part',undef,{
-                    part_email => $email,
-                    part_evnt => $self->app->evntId,
-                })->hash) {
+        elsif ($match) {
             $self->log->debug("email <$email> is in use");
             return trm("email address in use")
         }

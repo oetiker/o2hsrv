@@ -9,7 +9,7 @@ BACKEND:
   sender_address: anmeldung@o2h.ch
   base_url: http://localhost:3626
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
-  bcc: oetiker@gmail.com
+  bcc: tobi@oetiker.ch
   camthost: fds
   camtroot: /home/o2h/CAMT
 FRONTEND:

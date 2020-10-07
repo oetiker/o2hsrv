@@ -52,6 +52,9 @@ has config => sub ($self) {
     $s->{properties}{bcc} = {
         type => 'string'
     };
+    $s->{properties}{envFrom} = {
+        type => 'string'
+    };
     $s->{properties}{latex} = {
         type => 'string'
     };

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-04 21:35+0200\n"
+"POT-Creation-Date: 2020-10-06 16:53+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -357,7 +357,7 @@ msgstr ""
 msgid "Invalid email address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:70
+#: lib/O2hSrv/GuiPlugin/ResetPassword.pm:72
 msgid "Unknown email address"
 msgstr ""
 
@@ -845,7 +845,7 @@ msgstr ""
 msgid "%d.%m.%Y"
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:131
+#: lib/O2hSrv/Model/Email.pm:135
 msgid "Failed to send mail to %1"
 msgstr ""
 

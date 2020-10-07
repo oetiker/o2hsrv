@@ -8,8 +8,8 @@
         sep-iban=4,
         sep-reference=-5,
 ]{qrbill}
+\usepackage{qrcode}
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
-\usepackage[turkish]{babel}
 \usepackage{booktabs}
 \pagestyle{empty}
 \setlength{\TPHorizModule}{1mm}
@@ -36,20 +36,17 @@ Gemeinnütziger Verein DEVA\\c/o Yesim Cetin\\8304 Wallisellen\\info@devaverein.
 \end{minipage}
 
 \vspace{2ex}
-Olten, <%= $date %>
+<%= $date %>
 
 \vspace{2ex}
-{\Large Sponsor-Rechnung <%= $ivId %>}
+{\Large Sponsor-Fatura <%= $ivId %>}
 
 \vspace{2ex}
-Sie haben
-% if (@$parts == 1) {
-einen Sponsoringbeitrag
-% } else {
-Sponsoringbeiträge
-% }
-beim <%= $evnt %> zugesagt.\\\
-Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
+
+
+Sponsorluk için
+<%= $evnt %> etkinliğini onayladınız.\\\
+Etkinlik hakkında bilgi almak için <%= $evnt_url %>.
 
 \vspace{2ex}
 \hspace*{1cm}\begin{tabular}{@{}l@{\quad}rcr@{}}
@@ -79,13 +76,29 @@ Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
 &&&<%= sprintf("%.2f",$amount) %>\,CHF\\ \cmidrule[1pt]{4-4}
 \end{tabular}
 
-\vspace{3ex}
-Herzlichen Dank f\"ur die Unterst\"utzung.
+\vspace{2ex}
+Türkiye'den ödemeler için\\\
+Yeşim Çetin - Ziraat / IBAN TR 7000 0100 0732 6147 3426 5001
 
-Zahlungsziel <%= $payGoal %>
+\vspace{2ex}
+Paypal ile ödemek için linke tıklayın\\\
+https://paypal.me/pools/c/8tddguBMg2
+
+\setlength{\unitlength}{1mm}
+\begin{picture}(0,0)
+\put(0,0){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
+Twint'le ödemek için QR-Code:
+\end{flushleft}
+\end{footnotesize}
+\qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}}}
+\end{picture}
+
+Desteklerinizden dolayı teşekkürler!
+
+Son ödeme tarihi <%= $payGoal %>
 
 \vspace{3ex}
-\begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
+\begin{footnotesize}PS: IBAN ile ya da postaneden/bankadan da faturayı ödeyebilirsiniz.
 \end{footnotesize}
 
 \begin{textblock}{210}[0,0](0,192)
