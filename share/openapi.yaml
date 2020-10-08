@@ -145,7 +145,6 @@ paths:
                           nullable: true
                         parts:
                           type: string
-
                   meta:
                     type: object
                     additionalProperties: false
@@ -173,6 +172,18 @@ paths:
                         type: string
                         nullable: true
                       totalintlchf:
+                        type: string
+                        nullable: true
+                      rctotalchf:
+                        type: string
+                        nullable: true
+                      rctotalgropchf:
+                        type: string
+                        nullable: true
+                      rctotallocalchf:
+                        type: string
+                        nullable: true
+                      rctotalintlchf:
                         type: string
                         nullable: true
         default:
@@ -234,6 +245,9 @@ paths:
                           type: string
                           nullable: true
                         chf:
+                          type: string
+                          nullable: true
+                        rcchf:
                           type: string
                           nullable: true
                         dist:

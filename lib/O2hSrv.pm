@@ -367,3 +367,50 @@ SET spon_name = TRIM(spon_name),
 ALTER TABLE evnt ADD evnt_tag TEXT NOT NULL DEFAULT '-';
 ALTER TABLE evnt ADD evnt_langs TEXT NOT NULL DEFAULT 'de';
 ALTER TABLE spon ADD spon_lang TEXT NOT NULL DEFAULT 'de';
+
+-- 7 up
+
+CREATE VIEW invoview AS SELECT
+    invo_id,
+    SUM(camt54_amount) / MAX(invo_amount) AS invoview_ratio
+    FROM invo JOIN camt54 ON invo_id = camt54_invo
+    WHERE invo_amount > 0
+    GROUP BY invo_id;
+
+CREATE VIEW partdistview AS
+    SELECT part_id,
+        CASE
+            WHEN part_distance_km > 0.0
+            THEN part_distance_km
+            WHEN trackview_distance_km > 0.0
+            THEN trackview_distance_km
+            ELSE 0.0
+        END AS partdistview_distance_km,
+        trackview.*
+    FROM part
+    LEFT JOIN trackview
+        ON track_tracktok = part_tracktok AND track_evnt = part_evnt;
+
+DROP VIEW sponview;
+CREATE VIEW sponview AS
+    SELECT
+        spon_part,
+        COALESCE(SUM(spon_fix),0.0) AS spon_fix,
+        COALESCE(SUM(spon_pkm),0.0) AS spon_pkm,
+        SUM(COALESCE(spon_fix,0.0)+COALESCE(spon_pkm,0.0)*partdistview_distance_km) AS sponview_expected_chf,
+        SUM((COALESCE(spon_fix,0.0)+COALESCE(spon_pkm,0.0)*partdistview_distance_km)*invoview_ratio) AS sponview_received_chf
+    FROM spon
+    JOIN partdistview ON spon_part = part_id
+    LEFT JOIN invoview ON spon_invo = invo_id
+    WHERE spon_confirmed_ts > 0
+    GROUP by spon_part;
+
+DROP VIEW partview;
+CREATE VIEW partview AS
+    SELECT part.*,grop.*,sponview.*,
+      partdistview_distance_km AS partview_distance_km,
+      sponview_expected_chf AS partview_spon_chf
+    FROM part
+    JOIN partdistview ON partdistview.part_id = part.part_id
+    LEFT JOIN sponview ON spon_part = part.part_id
+    LEFT JOIN grop ON part_grop = grop_id;

@@ -142,6 +142,7 @@ SELECT part_given || ' ' || part_family AS name,
        grop_name AS grop,
        printf('%.1f',partview_distance_km) AS dist,
        printf('%.2f',partview_spon_chf) AS chf,
+       printf('%.2f',sponview_received_chf) AS rcchf,
        CASE WHEN track_start_ts + track_duration_s + 300 > CAST(? AS integer)
             THEN true ELSE false END AS active,
        CASE WHEN part_distance_km  > 0
@@ -159,6 +160,7 @@ SELECT part_given || ' ' || part_family AS name,
         END AS duration,
         '${bu}' || part_id AS link
 FROM partview
+LEFT JOIN trackview ON part_tracktok = track_tracktok AND part_evnt = track_evnt
 WHERE part_evnt = CAST(? AS INTEGER)
 AND part_publish
 AND CAST(dist AS REAL) > 0.1
@@ -188,15 +190,7 @@ SELECT
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
     '${bu}' || part_id AS link
-FROM part
-LEFT JOIN grop ON part_grop = grop_id
-LEFT JOIN (SELECT
-    spon_part,
-    SUM(spon_pkm) AS spon_pkm,
-    SUM(spon_fix) AS spon_fix
-FROM spon
-WHERE spon_confirmed_ts IS NOT NULL
-GROUP BY spon_part ) AS x ON spon_part = part_id
+FROM partview
 WHERE
     part_publish = 1
     AND part_evnt = ?
@@ -222,7 +216,7 @@ JOIN (SELECT
         SUM(spon_pkm) AS spon_pkm,
         SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
         SUM(partview_distance_km) AS distance_km,
-        0 AS received_chf
+        SUM(sponview_received_chf) * ( evnt.evnt_grop_percentage / 100.0) AS received_chf
     FROM partview JOIN evnt ON part_evnt = evnt_id
     WHERE part_evnt = ?
     GROUP BY part_grop
@@ -238,9 +232,13 @@ SELECT
     SUM(spon_pkm) AS pkm,
     printf('%.0f',SUM(partview_distance_km)) AS totalkm,
     printf('%.0f',SUM(partview_spon_chf)) AS totalchf,
+    printf('%.0f',SUM(sponview_received_chf)) AS rctotalchf,
     printf('%.0f',SUM(CASE WHEN grop_money THEN evnt_grop_percentage/100.0*partview_spon_chf ELSE 0 END)) AS totalgropchf,
     printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * evnt_localproject_percentage/100.0)) AS totallocalchf,
-    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * (1.0-evnt_localproject_percentage/100.0))) AS totalintlchf
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * (1.0-evnt_localproject_percentage/100.0))) AS totalintlchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN evnt_grop_percentage/100.0*sponview_received_chf ELSE 0 END)) AS rctotalgropchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*sponview_received_chf ELSE partview_spon_chf END * evnt_localproject_percentage/100.0)) AS rctotallocalchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*sponview_received_chf ELSE partview_spon_chf END * (1.0-evnt_localproject_percentage/100.0))) AS rctotalintlchf
 FROM partview
 JOIN evnt ON part_evnt = evnt_id
 WHERE part_evnt = ?
