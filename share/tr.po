@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-06 16:53+0200\n"
+"POT-Creation-Date: 2020-10-14 08:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -312,7 +312,7 @@ msgid "Bank Desc"
 msgstr "Hesap tanımı"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:127 lib/O2hSrv/GuiPlugin/Shirt.pm:89
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:181
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194
 msgid "Add"
 msgstr "Ekle"
 
@@ -321,7 +321,7 @@ msgid "New Group"
 msgstr "Yeni grup"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212
 #, fuzzy
 msgid "Edit"
 msgstr "Düzenle"
@@ -818,7 +818,7 @@ msgstr "Başlık"
 msgid "Add T-Shirt"
 msgstr "Tişört ekle"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:139
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:138
 msgid "Confirmed"
 msgstr "Onaylandı"
 
@@ -843,49 +843,53 @@ msgstr ""
 msgid "Postal Address"
 msgstr "teslimat adresi"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:125
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:124
 msgid "Created"
 msgstr "Oluşturuldu"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:132
-msgid "Emailed"
-msgstr "Talep edildi"
-
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:145
 msgid "Refused"
 msgstr "Reddedildi"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:152
 msgid "IvId"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:159
+msgid "Amount"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:166
 msgid "Invoiced"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:186
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:173
+msgid "Paid"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
 #, fuzzy
 msgid "New Sponsor"
 msgstr "Yeni"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:204
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:217
 msgid "Edit Sponsor"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:220
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:233
 msgid "Remove Sponsor"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:223
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:236
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr "Seçilen sponsoru gerçekten silmek istiyor musunuz?"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:237 lib/O2hSrv/GuiPlugin/Sponsor.pm:273
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:294 lib/O2hSrv/GuiPlugin/Sponsor.pm:311
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:250 lib/O2hSrv/GuiPlugin/Sponsor.pm:286
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:307 lib/O2hSrv/GuiPlugin/Sponsor.pm:324
 msgid "access denied"
 msgstr "Erişim reddedildi"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:252
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:265
 msgid "Failed delete sponsor"
 msgstr "Sponsor silinemedi."
 
@@ -993,3 +997,6 @@ msgstr "%1 e-posta gönderilemedi."
 #: lib/O2hSrv/Model/InvoiceSponsor.pm:106
 msgid "%d.%m.%Y"
 msgstr ""
+
+#~ msgid "Emailed"
+#~ msgstr "Talep edildi"

@@ -290,7 +290,7 @@ has actionCfg => sub ($self) {
             },
             set => {
                 height => 650,
-                width => 900
+                width => 1200
             },
             backend => {
                 plugin => 'Sponsor',
@@ -394,11 +394,12 @@ sub getTableData ($self,$args,$options){
         p.part_invo,
         p.part_mailinglist,
         p.part_distance_km,
-        p.trackview_distance_km,
+        trackview_distance_km,
         p.part_create_ts,
         p.part_cancellation_ts
     FROM partview AS p
     JOIN sex ON p.part_sex = sex_id
+    LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id

@@ -87,7 +87,7 @@ has tableCfg => sub {
         {
             label => trm('eMail'),
             type => 'string',
-            width => '5*',
+            width => '3*',
             key => 'spon_email',
             sortable => true,
         },
@@ -120,7 +120,6 @@ has tableCfg => sub {
             key => 'spon_postaladress',
             sortable => true,
         },
-
         {
             label => trm('Created'),
             type => 'text',
@@ -128,13 +127,13 @@ has tableCfg => sub {
             key => 'spon_created_ts',
             sortable => true,
         },
-        {
-            label => trm('Emailed'),
-            type => 'text',
-            width => '4*',
-            key => 'spon_emailed_ts',
-            sortable => true,
-        },
+        # {
+        #     label => trm('Emailed'),
+        #     type => 'text',
+        #     width => '4*',
+        #     key => 'spon_emailed_ts',
+        #     sortable => true,
+        # },
         {
             label => trm('Confirmed'),
             type => 'text',
@@ -157,10 +156,24 @@ has tableCfg => sub {
             sortable => true,
         },
         {
+            label => trm('Amount'),
+            type => 'number',
+            width => '2*',
+            key => 'spon_sum',
+            sortable => true,
+        },
+        {
             label => trm('Invoiced'),
             type => 'text',
             width => '4*',
             key => 'spon_invoice_ts',
+            sortable => true,
+        },
+        {
+            label => trm('Paid'),
+            type => 'text',
+            width => '4*',
+            key => 'spon_payment_ts',
             sortable => true,
         },
      ]
@@ -322,10 +335,15 @@ sub getTableData ($self,$args,$options={}) {
     SELECT * FROM (
         SELECT
             spon.*,
-            invo.invo_create_ts AS spon_invoice_ts
+            COALESCE(spon_fix,0) + COALESCE(1.0 * spon_pkm * partdistview_distance_km,0) AS spon_sum,
+            invo.invo_create_ts AS spon_invoice_ts,
+            camt54.camt54_booking_ts AS spon_payment_ts
         FROM
             spon
+        JOIN partdistview ON spon_part = part_id
         LEFT JOIN invo ON invo_id = spon_invo
+        LEFT JOIN camt54 ON camt54_invo = spon_invo
+
         WHERE
             spon_part = ?
     )
@@ -336,7 +354,7 @@ SQL_END
        $args->{firstRow},
     )->hashes;
     for my $row (@$data) {
-        for my $f (qw(created emailed confirmed refused invoice)){
+        for my $f (qw(created emailed confirmed refused invoice payment)){
             my $field = "spon_${f}_ts";
             $row->{$field}
                 = localtime($row->{$field})->strftime('%d.%m.%Y %H:%M')

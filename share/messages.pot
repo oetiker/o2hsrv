@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.1.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-10-08 23:28+0200\n"
+"POT-Creation-Date: 2020-10-14 08:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:139
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:42 lib/O2hSrv/GuiPlugin/Sponsor.pm:138
 msgid "Confirmed"
 msgstr ""
 
@@ -56,58 +56,62 @@ msgstr ""
 msgid "Postal Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:125
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:124
 msgid "Created"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:132
-msgid "Emailed"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:146
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:145
 msgid "Refused"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:153
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:152
 msgid "IvId"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:160
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:159
+msgid "Amount"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:166
 msgid "Invoiced"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:181 lib/O2hSrv/GuiPlugin/Shirt.pm:89
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:173
+msgid "Paid"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194 lib/O2hSrv/GuiPlugin/Shirt.pm:89
 #: lib/O2hSrv/GuiPlugin/Group.pm:127
 msgid "Add"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:186
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
 msgid "New Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199 lib/O2hSrv/GuiPlugin/Shirt.pm:107
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Shirt.pm:107
 #: lib/O2hSrv/GuiPlugin/Group.pm:145
 msgid "Edit"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:204
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:217
 msgid "Edit Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:220
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:233
 msgid "Remove Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:223
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:236
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:237 lib/O2hSrv/GuiPlugin/Sponsor.pm:273
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:294 lib/O2hSrv/GuiPlugin/Sponsor.pm:311
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:250 lib/O2hSrv/GuiPlugin/Sponsor.pm:286
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:307 lib/O2hSrv/GuiPlugin/Sponsor.pm:324
 msgid "access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:252
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:265
 msgid "Failed delete sponsor"
 msgstr ""
 
