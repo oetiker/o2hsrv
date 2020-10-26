@@ -135,6 +135,7 @@ sub webResults ($c) {
     my $ev = $c->app->evntId;
     my $bu = $c->app->config->cfgHash->{BACKEND}{base_url}.'/';
     my $db = $c->db;
+   
     $webResultsCache{ts} = $now;
     $c->render(openapi => $webResultsCache{data} = {
         results => $db->query(<<SQL_END,$now,$ev,$ev,$ev)->hashes->to_array,
@@ -146,7 +147,7 @@ SELECT part_given || ' ' || part_family AS name,
        CASE WHEN track_start_ts + track_duration_s + 300 > CAST(? AS integer)
             THEN true ELSE false END AS active,
        CASE WHEN part_distance_km  > 0
-            THEN strftime('%M''%S"', 2*3600 / part_distance_km,'unixepoch')
+            THEN strftime('%M''%S"', evnt_duration_s / part_distance_km,'unixepoch')
             ELSE strftime('%M''%S"', trackview_speed,'unixepoch')
        END AS speed,
        CASE WHEN part_distance_km  > 0
@@ -155,11 +156,12 @@ SELECT part_given || ' ' || part_family AS name,
             'unixepoch','localtime')
        END AS start,
        CASE WHEN part_distance_km  > 0
-            THEN '02:00h'
+            THEN strftime('%H:%Mh',evnt_duration_s,'unixepoch')
             ELSE strftime('%H:%Mh',track_duration_s,'unixepoch')
         END AS duration,
         '${bu}' || part_id AS link
 FROM partview
+JOIN evnt ON part_evnt = evnt_id
 LEFT JOIN trackview ON part_tracktok = track_tracktok AND part_evnt = track_evnt
 WHERE part_evnt = CAST(? AS INTEGER)
 AND part_publish
