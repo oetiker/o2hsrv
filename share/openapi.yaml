@@ -204,7 +204,30 @@ paths:
             type: string
       responses:
         200:
-          description: information about the event
+          description: information about the participants
+          content:
+            text/plain:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /sponList/{pass}:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: sponList
+      summary: who got an invoice
+      parameters:
+        - name: pass
+          in: path
+          required: true
+          description: access
+          schema:
+            type: string
+      responses:
+        200:
+          description: information about the sponsor invoices
           content:
             text/plain:
               schema:

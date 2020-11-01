@@ -123,6 +123,37 @@ SQL_END
     $c->render(text => $all);
 }
 
+sub sponList ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
+    my $db = $c->db;
+    my @cols = qw(spon_invo spon_name spon_email invo_create_ts invo_amount);
+    my $cols = join(",",@cols);
+    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
+SELECT distinct $cols 
+   from spon
+   join part on spon_part = part_id
+   join invo on invo_id = spon_invo
+   where part_evnt = ? order by spon_invo;
+SQL_END
+    for my $row (@$data) {
+       for my $key (%$row) {
+           next unless $key =~ /_ts$/;
+           $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
+       }
+    }
+    my $all = '';
+    for my $row (@$data){
+       if (not $all) {
+         $all = join("\t", @cols)."\n";
+       }
+       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
+    }
+    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    $c->render(text => $all);
+}
+
 my %webResultsCache = ( ts => 0);
 sub webResults ($c) {
     my $now = time;

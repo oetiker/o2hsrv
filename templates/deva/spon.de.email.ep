@@ -2,7 +2,7 @@ Subject: Sponsoring Rechnung <%= $ivId %> -- <%= $evnt %>
 ----
 Guten Tag <%= $name %>
 
-Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring beim <%= $evnt %>.
+Anbei die Rechnung mit der Nummer <%= $ivId %> für Ihr Sponsoring beim <%= $evnt %>.
 
 Herzlichen Dank für Ihren Beitrag!
 
@@ -25,7 +25,7 @@ body {
 <body>
 <p>Guten Tag <%= $name %></p>
 
-<p>Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring beim <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+<p>Anbei die Rechnung mit der Nummer <%= $ivId %> für Ihr Sponsoring beim <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
 
 <p>Herzlichen Dank für Ihren Beitrag!</p>
 
