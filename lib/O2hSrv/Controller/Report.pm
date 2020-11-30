@@ -128,13 +128,14 @@ sub sponList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(spon_invo spon_name spon_email invo_create_ts invo_amount);
+    my @cols = qw(spon_invo spon_name spon_email invo_create_ts invo_amount camt54_amount camt54_booking_ts);
     my $cols = join(",",@cols);
     my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
 SELECT distinct $cols 
    from spon
    join part on spon_part = part_id
    join invo on invo_id = spon_invo
+   left join camt54 on camt54_invo = spon_invo
    where part_evnt = ? order by spon_invo;
 SQL_END
     for my $row (@$data) {
