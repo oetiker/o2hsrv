@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-11-30 15:46+0100\n"
+"POT-Creation-Date: 2020-12-03 16:06+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1002,8 +1002,17 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Emailed"
-#~ msgstr "Angefragt"
+#~ msgid "Runnig as part of Relay with others."
+#~ msgstr "Teilnahme an einer Stafette"
+
+#~ msgid "Distance in km"
+#~ msgstr "Distanz in km"
+
+#~ msgid "Distance Source"
+#~ msgstr "Datenquelle Distanzmessung"
+
+#~ msgid "Cancellation"
+#~ msgstr "Abmeldung"
 
 #~ msgid ""
 #~ "Before starting the enrolment process, you must validate your email "
@@ -1014,14 +1023,5 @@ msgstr ""
 #~ "Gib deine E-Mail-Adresse ein und fordere mit [PIN Senden] einen PIN an. "
 #~ "Du findest den PIN in deiner Mailbox."
 
-#~ msgid "Cancellation"
-#~ msgstr "Abmeldung"
-
-#~ msgid "Distance Source"
-#~ msgstr "Datenquelle Distanzmessung"
-
-#~ msgid "Distance in km"
-#~ msgstr "Distanz in km"
-
-#~ msgid "Runnig as part of Relay with others."
-#~ msgstr "Teilnahme an einer Stafette"
+#~ msgid "Emailed"
+#~ msgstr "Angefragt"

@@ -106,6 +106,7 @@ SQL_END
         payGoal => localtime($invo_create_ts+30*24*3600)->strftime(trm('%d.%m.%Y')),
         evnt => $iv1->{evnt_name},
         evnt_url => $iv1->{evnt_url},
+        evnt_tag => $iv1->{evnt_tag},
         ivId => $invo_id,
         email => $iv1->{spon_email},
         name => $iv1->{spon_name} || $iv1->{spon_email},

@@ -33,13 +33,28 @@ has log => sub ($self) {
 
 sub run ($self,@args) {
     my $app = $self->app;
-    GetOptionsFromArray \@args, \%opt,qw(help verbose dry-run) or exit 1;
+    GetOptionsFromArray \@args, \%opt,qw(help verbose dry-run reminder=s) or exit 1;
     my $sponInvo = shift @args;
 
     $app->log->level($opt{verbose} ? 'debug' : 'info');
 
     if ($opt{help})     { die $self->usage }
     my $ivs;
+    if ($opt{reminder}){
+        my $ivs = $self->db->query(<<SQL,$opt{reminder})->hashes
+        SELECT max(spon_id) AS spon_id
+        FROM spon
+        JOIN part ON spon_part = part_id
+        JOIN evnt ON part_evnt = evnt_id
+        WHERE evnt_tag = ?
+        AND spon_invo NOT IN (SELECT camt54_invo FROM camt54)
+        GROUP BY spon_invo
+SQL
+        ->map( sub {
+          $self->sendInvoice($_->{spon_id},'spon-reminder');  
+        });
+        exit 0;
+    }
     if ($sponInvo) {
         my $iv = $self->db->select('spon',undef,{
             spon_invo => $sponInvo
@@ -76,7 +91,7 @@ sub mailer ($self) {
 }
 
 my $chf = 0;
-sub sendInvoice ($self,$sponId) {
+sub sendInvoice ($self,$sponId,$tmpl='spon') {
     my $db = $self->db;
     my $iv = O2hSrv::Model::InvoiceSponsor->new(
         app => $self->app,
@@ -110,7 +125,7 @@ sub sendInvoice ($self,$sponId) {
     $self->mailer->sendMail({
         #to => 'tobi+spon@oetiker.ch',
         to => $args->{email},
-        template => $self->app->lngTmpl('spon',
+        template => $self->app->lngTmpl($tmpl,
             ext=>'email',
             lng=>$args->{lng},
             tag=>$args->{tag}
