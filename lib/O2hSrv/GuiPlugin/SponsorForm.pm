@@ -53,7 +53,8 @@ Returns a Configuration Structure for the Location Entry Form.
 my %langMap = (
     de => trm('German'),
     tr => trm('Turkish'),
-    em => trm('English')
+    fr => trm('French'),
+    en => trm('English'),
 );
 
 has sponLang => sub ($self) {
@@ -253,6 +254,8 @@ SELECT
     spon_email,
     evnt_name,
     evnt_start_official_ts,
+    spon_confirmed_ts,
+    transport_name,
     pp.part_given || ' ' || pp.part_family AS part_name,
     spon_fix, spon_pkm,
     pp.part_email AS part_email,
@@ -261,8 +264,16 @@ FROM spon
 JOIN part AS pp ON spon_part = pp.part_id
 JOIN evnt ON pp.part_evnt = evnt_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
+LEFT JOIN transport ON pp.part_transport = transport_id
 WHERE spon_id = ?
 SQL_END
+    if ($data->{spon_confirmed_ts}) {
+        $self->db->update('spon',{
+           spon_confirmed_ts => undef 
+        }, {
+           spon_id => $spon_id
+        });
+    }
     $data->{evnt_date} =
         localtime($data->{evnt_start_official_ts})->strftime("%d.%m.%Y");
 

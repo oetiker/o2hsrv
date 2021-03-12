@@ -95,9 +95,17 @@ has tableCfg => sub {
             key => 'part_yearofbirth',
             sortable => true,
         },
-        # {
-        #     label => trm('eMail'),
-        #     type => 'string',
+        {
+            label => trm('Transport'),
+            type => 'string',
+            width => '6*',
+            key => 'transport_name',
+            sortable => true,
+        },
+        
+        #{
+        #    label => trm('eMail'),
+        #    type => 'string',
         #     width => '6*',
         #     key => 'part_email',
         #     sortable => true,
@@ -217,7 +225,6 @@ has actionCfg => sub ($self) {
                 plugin => 'PartForm',
                 config => {
                     type => 'add',
-                    mode => 'enroller'
                 }
             }
         },
@@ -239,7 +246,6 @@ has actionCfg => sub ($self) {
                 plugin => 'PartForm',
                 config => {
                     type => 'edit',
-                    mode => 'enroller',
                 }
             }
         },
@@ -389,6 +395,7 @@ sub getTableData ($self,$args,$options){
         grop_name,
         p.part_relay,
         shirt_name,
+        transport_name,
         p.part_shirt_address,
         p.part_publish,
         p.part_invo,
@@ -402,6 +409,7 @@ sub getTableData ($self,$args,$options){
     LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
+    LEFT JOIN transport ON p.part_transport = transport_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id
     $where
     LIMIT ? OFFSET ?

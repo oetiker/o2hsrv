@@ -1,0 +1,6 @@
+% layout 'default';
+% title 'Sponsoring-Link gesendet';
+    <div class="uk-text-lead uk-text-bold">Merci, le courriel est en cours d'acheminement.</div>
+    <div>Dans votre boîte aux lettres électronique, vous trouverez un lien pour entrer votre sponsoring pour <%= $part_given %>.
+    </div>
+

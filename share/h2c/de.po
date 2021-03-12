@@ -1,0 +1,29 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the o2hsrv package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: o2hsrv 0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-12-27 20:57+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:300
+msgid "PartForm T-Shirt Order Note"
+msgstr ""
+"Wenn du das Lauf-T-Shirt bestellen willst, fülle bitte die untenstehenden "
+"Felder aus. Du erhältst von uns eine Rechnung und eine Bestätigungsmail, sobald das "
+"Shirt bestellt hast. Trage dazu bitte auch deine Postadresse ein. Die Kosten betragen 25.- inkl. Versandkosten. "
+"Shirts, die bis zum 06. Mai 2021 bestellt werden, werden wir noch vor dem Lauf "
+"produzieren und versenden. Die Notation <em>xWyL</em> steht für die Breite und Länge des "
+"Shirts in cm."
+

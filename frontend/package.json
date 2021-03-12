@@ -1,5 +1,6 @@
 {
   "dependencies": {
-    "@qooxdoo/compiler": "^1.0.0-beta-20200904-1332"
+    "@qooxdoo/compiler": "^1.0.0",
+    "npm": "^7.4.0"
   }
 }

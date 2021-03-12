@@ -100,7 +100,7 @@ sub update ($self) {
     my $data = {
         map {
             "spon_".$_ => $self->param("spon_".$_)
-        } qw(name pkm fix postaladdress)
+        } qw(name pkm fix mailinglist postaladdress)
     };
 
     for my $f (qw(pkm fix)){
@@ -127,10 +127,12 @@ SELECT
     spon_email,
     spon_postaladdress,
     spon_invo,
+    spon_mailinglist,
+    transport_name,
     evnt_name,
     evnt_start_official_ts,
     pp.part_given || ' ' || pp.part_family AS part_name,
-    spon_fix, spon_pkm,
+    spon_fix, spon_pkm, transport_name,
     pp.part_email AS part_email,
     pe.part_email AS enro_email,
     pp.part_sex
@@ -138,6 +140,7 @@ FROM spon
 JOIN part AS pp ON spon_part = pp.part_id
 JOIN evnt ON pp.part_evnt = evnt_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
+LEFT JOIN transport ON pp.part_transport = transport_id
 WHERE spon_id = ?
 SQL_END
     if ($rec->{spon_invo}) {
@@ -195,7 +198,7 @@ sub sendSponsorStatus ($self,$spon_id) {
     my $spon_email = $self->db->select('spon','spon_email',{
         spon_id => $spon_id
     })->hash->{spon_email};
-    my $data = $self->db->select(\'spon join part on spon_part = part_id','spon.*,part_given,part_family,part_id',{
+    my $data = $self->db->select(\'spon join part on spon_part = part_id left join transport on part_transport = transport_id','spon.*,part_given,part_family,part_id',{
         spon_email => $spon_email,
         part_evnt => $self->app->evntId,
         -or => [

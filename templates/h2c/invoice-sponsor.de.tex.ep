@@ -16,9 +16,9 @@
 \TPVertModule=\TPHorizModule
 \qrbillsetdata{
   Version=0200,
-  creditor={Oltner 2-Stunden-Lauf\\\\4600 Olten\\CH},
+  creditor={Stiftung Horyzon\\\\4600 Olten\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
-  Account=CH1230000001460049484,
+  Account=CH6709000000603246305,
   Message=Sponsoring <%= $evnt %>,
   ReferenceType=QRR,
   Reference=<%= $ref %>,
@@ -27,8 +27,7 @@
 \setlength{\parskip}{2ex}
 \begin{document}
 \qrbillfont
-Horyzon\\\
-Florastrasse 21\\\
+Stiftung Horyzon\\\
 4600 Olten\\\
 info@horyzon.ch
 
@@ -46,19 +45,20 @@ Olten, <%= $date %>
 {\Large Sponsor-Rechnung <%= $ivId %>}
 
 \vspace{2ex}
-Sie haben
+Sie haben 
 % if (@$parts == 1) {
 einen Sponsoringbeitrag
 % } else {
 Sponsoringbeiträge
 % }
-beim <%= $evnt %> zugesagt.\\\
+bei der <%= $evnt %> zugesagt.\\\
+Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
 
 \vspace{2ex}
 \hspace*{1cm}\begin{tabular}{@{}l@{\quad}rcr@{}}
 % for my $p (@$parts) {
 <%= $p->{part_name} %> (<%= $p->{part_id} %>)
-&
+& 
   % if ($p->{pkm_chf} > 0) {
   <%= sprintf("%.2f",$p->{distance_km}) %>\,km
   $\times$ <%= sprintf("%.2f",$p->{pkm_chf}) %>\,CHF/km
@@ -68,7 +68,7 @@ beim <%= $evnt %> zugesagt.\\\
   % }
   &
   % if ($p->{pkm_chf}) {
-  $=$
+  $=$    
   % }
   &
   <%= sprintf("%.2f",$p->{distance_km}*$p->{pkm_chf}+$p->{fix_chf}) %>\,CHF
@@ -88,10 +88,7 @@ Herzlichen Dank f\"ur die Unterst\"utzung.
 Zahlungsziel <%= $payGoal %>
 
 \vspace{3ex}
-\begin{footnotesize}
-PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
-
-PPS: Der Oltner 2-Stunden-Lauf verarbeitet die Zahlungen für den Horyzon 2-Stunden-Lauf, daher die Adresse auf dem Einzahlungsschein.
+\begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
 \end{footnotesize}
 
 % if (@$parts > 5) {

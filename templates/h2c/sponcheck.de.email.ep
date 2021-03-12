@@ -1,0 +1,77 @@
+Subject: Sponsor-Anfrage von <%= $part_name %> für <%= $evnt_name %>
+Reply-To: <%= $part_email // $enro_email %>
+----
+Guten Tag <%= $spon_name // '' %>
+
+% if ($spon_fix or $spon_pkm) {
+    
+Soeben hat <%= $part_name %> Sie als Sponsor für die <%= $evnt_name %> eingetrage. Mit folgendem Betrag:
+
+% if ($spon_fix) {
+    <%= $spon_fix %> CHF fix
+% }
+
+% if ($spon_pkm) {
+    <%= $spon_pkm %> CHF pro Kilometer
+% }
+
+% if ($transport_name) {
+Fortbewegungsmittel: <%= $transport_name %>.
+% }
+
+Bitte öffnen Sie folgenden Link, um ihren Beitrag zu bestätigen und allenfalls zu bearbeiten.
+
+% } else {
+
+Klicken Sie auf den folgenden Link, um ihren Sponsorenbeitrag für <%= $part_name %> zu erfassen:
+% }
+  <%= "${url}/yes" %>
+
+Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies  bitte auch wissen, indem Sie auf folgenden Link klicken:
+
+  <%= "${url}/no" %>
+
+Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit Ihnen abgesprochen war und Sie werden nichts mehr von uns hören.
+
+Freundliche Grüsse
+Team <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<body>
+<p>Hallo <%= $spon_name // '' %></p>
+
+% if ($spon_fix or $spon_pkm) {
+<p>Soeben hat <%= $part_name %> Sie als Sponsor für die <%= $evnt_name %> eingetragen. Mit folgendem Betrag:</p>
+
+<ul>
+% if ($spon_fix) {
+    <li><%= $spon_fix %>&thinsp;CHF unabhängig von der zurückgelegten Distanz.</li>
+% }
+
+% if ($spon_pkm) {
+    <li><%= $spon_pkm %>&thinsp;CHF pro Kilometer</li>
+% }
+</ul>
+
+% if ($transport_name) {
+<p>Fortbewegungsmittel: <%= $transport_name %>.</p>
+% }
+
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie Ihren Eintrag</a>, um Ihr Sponsoring zu bestätigen und allenfalls anzupassen.</p>
+
+% } else {
+
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um Ihren Sponsorenbeitrag zu erfassen.</p>
+
+% }
+<p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies bitte auch wissen, indem Sie <a href='<%= "$url/no" %>'>hier</a> klicken.</p>
+
+<p>Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit Ihnen abgesprochen war und Sie werden nichts mehr von uns hören.</p>
+
+
+<p>Freundliche Grüsse<br/>
+Team <%= $evnt_name %></p>
+
+</body>
+</html>

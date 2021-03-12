@@ -3,7 +3,11 @@
     <div class="uk-text-lead uk-text-bold">Sponsoring-Anfrage <%= $part_name %></div>
     <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
     <div>
-    <b><%= $part_name %></b> macht am <%= $evnt_date %> beim <%= $evnt_name %> mit. Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsoren-Liste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
+    <b><%= $part_name %></b> macht am <%= $evnt_date %> beim <%= $evnt_name %> mit.
+% if ($transport_name) {
+    <%= $part_name %> nimmt in der Kategorie <%= $transport_name %> teil.
+% }
+    Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsoren-Liste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
     </div>
 
         <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">
@@ -33,6 +37,15 @@
 %= text_field 'spon_pkm' => $spon_pkm, class => 'uk-input';
                 </div>
                 <div class="uk-width-auto uk-margin-small-top">CHF/km</div>
+            </div>
+        </div>
+        <div  class="uk-margin uk-width-small">
+            <label class="uk-form-label">Mailingliste</label>
+            <div class="uk-form-controls uk-grid-small" uk-grid>
+                <div class="uk-width-expand"><label>
+%= check_box 'spon_mailinglist' => 1, checked => ( $spon_mailinglist ? 1 : unedf ), class => 'uk-checkbox';
+                Bitte sendet mir weitere Informationen zu den Projekten
+                </label></div>
             </div>
         </div>
         <div  class="uk-margin">

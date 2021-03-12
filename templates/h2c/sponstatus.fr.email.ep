@@ -1,0 +1,117 @@
+% use Time::Piece;
+% my $now = localtime->strftime("%d.%m.%Y %H:%M");
+Subject: Sponsor Status <%= $now %> (<%= $evnt->{evnt_name} %>) - <%= $spon->[0]->{spon_email} %>
+----
+<%= $evnt->{evnt_name} %>
+------------------------------------------------------
+Sponsoring Status for <%= $spon->[0]->{spon_email} %>
+
+% for my $sp (@$spon) {
+
+En faveur de <%= $sp->{part_id} %> - <%= $sp->{part_given} . ' ' .$sp->{part_family} %>
+
+% if ($sp->{transport_name}) {
+CSategorie: <%= $sp->{transport_name} %>
+% }
+
+% if ( $sp->{spon_fix} ) {
+<%= $sp->{spon_fix} %> CHF indépendant de la distance
+% }
+% if ( $sp->{spon_pkm} ) {
+<%= $sp->{spon_pkm} %> CHF par km
+% }
+% if ( $sp->{spon_refused_ts} ) {
+Status: Rejeté (<%= $sp->{spon_refused_ts} %>)
+Edit: <%= $sp->{href} %>/yes
+% } elsif ( $sp->{spon_confirmed_ts} ) {
+Status: Confirmé (<%= $sp->{spon_confirmed_ts} %>)
+Edit: <%= $sp->{href} %>/yes
+% } elsif ( $sp->{spon_emailed_ts} ) {
+Status: Unbestaetigt (<%= $sp->{spon_emailed_ts} %>)
+Edit: <%= $sp->{href} %>/yes
+Refuser: <%= $sp->{href} %>/yes
+% }
+
+Nom du sponsor <%= $sp->{spon_name} %>
+% if ( $sp->{spon_postaladdress}) {
+
+Adresse de facturation dans la facture PDF (y compris le nom)
+<%= $sp->{spon_postaladdress} %>
+% }
+
+
+% }
+
+Vous recevrez une facture après la course. Tous les sponsorings où le nom et l'adresse correspondent seront regroupés dans une seule facture.
+
+Meilleures salutations
+Team <%= $evnt->{evnt_name} %>
+----
+<!doctype html>
+<html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+table {
+  border-collapse: collapse;
+}
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+tr:nth-child(even){background-color: #f2f2f2;}
+tr:hover {background-color: #ddd;}
+</style>
+<body>
+<h3><%== $evnt->{evnt_name} %><h3>
+<h2>Sponsoring Status for <%== $spon->[0]->{spon_email} %></h2>
+
+
+% for my $sp (@$spon) {
+<h3><%= $sp->{part_id} %> - <%== $sp->{part_given} . ' ' .$sp->{part_family} %></h3>
+
+% if ($sp->{transport_name}) {
+Categorie: <%= $sp->{transport_name} %>
+% }
+
+<table>
+% if ( $sp->{spon_fix} ) {
+<tr><td>Montant du sponsor indépendant de la distance</td><td><%= $sp->{spon_fix} %> CHF</td></tr>
+% }
+% if ( $sp->{spon_pkm} ) {
+<tr><td>Montant du sponsor dépendant de la distance</td><td><%= $sp->{spon_pkm} %> CHF/km</td></tr>
+% }
+<tr><td>Status</td>
+% if ( $sp->{spon_refused_ts} ) {
+<td><b>Rejeté</b> (<%= $sp->{spon_refused_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Edit</a></td></tr>
+% } elsif ( $sp->{spon_confirmed_ts} ) {
+<td><b>Confirmé</b> (<%= $sp->{spon_confirmed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Edit</a></td></tr>
+% } elsif ( $sp->{spon_emailed_ts} ) {
+<td><b>Pas encore décidé</b> (<%= $sp->{spon_emailed_ts} %>)
+<a href="<%= $sp->{href} %>/yes">Confirmer</a> / 
+<a href="<%= $sp->{href} %>/no">refuser</a></td></tr>
+% }
+<tr><td>Nom du sponsor</td>
+<td><b><%== $sp->{spon_name} %></b></td></tr>
+% if ( $sp->{spon_postaladdress}) {
+% my $spa = $sp->{spon_postaladdress};
+% $spa =~ s/\n/<br\/>/g;
+<tr><td>Adresse de facturation pour la facture PDF (y compris le nom)</td>
+<td><%= $spa %></td></tr>
+% }
+</td></tr>
+</table>
+% }
+
+<p>Vous recevrez une facture après la course. Tous les parrainages où le nom et l'adresse correspondent seront regroupés dans une seule facture.</p>
+
+<p>Meilleures salutations<br/>
+Team <%= $evnt->{evnt_name} %></p>
+
+</body>
+</html>

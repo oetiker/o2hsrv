@@ -3,6 +3,8 @@ package O2hSrv;
 use Mojo::Base 'CallBackery', -signatures;
 use CallBackery::Model::ConfigJsonSchema;
 use Mojo::Util qw(dumper);
+use Mojo::SQLite;
+use SQL::Abstract::Pg;
 use Digest::SHA;
 use O2hSrv::Model::User;
 use I18N::AcceptLanguage;
@@ -64,6 +66,8 @@ has config => sub ($self) {
     $s->{properties}{camtroot} = {
         type => 'string'
     };
+    # merge event specific translations
+    
     unshift @{$config->pluginPath}, __PACKAGE__.'::GuiPlugin';
     return $config;
 };
@@ -73,12 +77,16 @@ has evntId => sub ($self) {
 };
 
 has evntTag => sub ($self) {
+    $self->log->debug($self->evntId);
     $self->database->sql->db->select('evnt','evnt_tag',{
-        evnt_id => $self->evntId})->hash->{evnt_tag};
+        evnt_id => int($self->evntId)})->hash->{evnt_tag};
 };
 
 has database => sub ($self) {
     my $database = $self->SUPER::database();
+    $database->sql->abstract(
+        SQL::Abstract::Pg->new(name_sep => '.', quote_char => '"')
+    );
     $database->sql->migrations
         ->name('O2hSrvBaseDB')
         ->from_data(__PACKAGE__,'appdb.sql')
@@ -101,6 +109,8 @@ has userObject => sub ($self) {
 sub startup ($self) {
     unshift @{$self->commands->namespaces},  __PACKAGE__.'::Command';
     $self->database; # make sure database migration is done
+
+
     $self->routes->get('/:partId' => [ partId => qr/\d+/ ])->to(
         controller => 'Sponsor',
         action => 'goForm'
@@ -141,7 +151,19 @@ sub startup ($self) {
         render_specification_for_paths => 1,
     });
     $self->SUPER::startup();
+    # only at this point the translations have been read
+    my $tr = $self->config->cfgHash->{FRONTEND}{TRANSLATIONS} ;
+    my $trx = $self->config->getTranslations({
+        path=>$self->home->rel_file('share/'.$self->evntTag)
+    });
+    for my $l (keys %$trx) {
+        for my $k (keys %{$trx->{$l}}) {
+            $tr->{$l}{$k} = $trx->{$l}{$k};  
+        }
+    }
+
 }
+
 1;
 
 =head1 COPYRIGHT
@@ -414,3 +436,19 @@ CREATE VIEW partview AS
     JOIN partdistview ON partdistview.part_id = part.part_id
     LEFT JOIN sponview ON spon_part = part.part_id
     LEFT JOIN grop ON part_grop = grop_id;
+
+-- 8 up
+
+ALTER TABLE spon ADD spon_mailinglist BOOLEAN NOT NULL DEFAULT false;
+
+ALTER TABLE part ADD part_transport INTEGER REFERENCES transport(transport_id);
+
+CREATE TABLE transport (
+    transport_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    transport_evnt INTEGER NOT NULL REFERENCES evnt(event_id),
+    transport_name TEXT NOT NULL
+);
+
+-- 9 up
+
+ALTER TABLE evnt ADD evnt_shirtaddr BOOLEAN NOT NULL DEFAULT true;

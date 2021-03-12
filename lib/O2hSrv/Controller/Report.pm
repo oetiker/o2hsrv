@@ -155,6 +155,51 @@ SQL_END
     $c->render(text => $all);
 }
 
+sub gropList ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
+    my $db = $c->db;
+    my @cols = qw(name contact iban address expected received);
+    my $cols = join(",",@cols);
+    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
+SELECT distinct $cols 
+    grop_name AS name,
+    gb.part_first || ' ' || gb.part_last || ' <' || gb.part_email || '>' AS contact,
+    grop_act_iban AS iban,
+    grop_act_address AS address,
+    CASE WHEN grop_money THEN printf('%.0f',expected_chf) ELSE NULL END AS expected,
+    CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received,
+FROM
+    grop
+JOIN part AS gb ON grop_boss = gb.part_id
+JOIN (SELECT
+        SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
+        SUM(sponview_received_chf) * ( evnt.evnt_grop_percentage / 100.0) AS received_chf
+    FROM partview JOIN evnt ON part_evnt = evnt_id
+    WHERE part_evnt = ?
+    GROUP BY part_grop
+) AS x ON x.part_grop = grop_id
+WHERE parts > 1
+ORDER BY grop_name
+SQL_END
+    for my $row (@$data) {
+       for my $key (%$row) {
+           next unless $key =~ /_ts$/;
+           $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
+       }
+    }
+    my $all = '';
+    for my $row (@$data){
+       if (not $all) {
+         $all = join("\t", @cols)."\n";
+       }
+       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
+    }
+    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    $c->render(text => $all);
+}
+
 my %webResultsCache = ( ts => 0);
 sub webResults ($c) {
     my $now = time;

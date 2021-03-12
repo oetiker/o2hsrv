@@ -1,0 +1,10 @@
+% layout 'default';
+% title 'Shirt List';
+<h1>Commandes de t-shirts</h1>
+<table class="uk-table uk-table-striped">
+% for my $shirt (@$shirts) {
+    <tr><td><%= $shirt->{count} %></td>
+        <td><%= $shirt->{model} %></td>
+    </tr>
+% }
+</table>

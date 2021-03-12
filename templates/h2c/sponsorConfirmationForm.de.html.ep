@@ -1,0 +1,67 @@
+% layout 'default';
+% title 'Sponsoring-Anfrage';
+    <div class="uk-text-lead uk-text-bold">Sponsoring-Anfrage <%= $part_name %></div>
+    <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
+    <div>
+    <b><%= $part_name %></b> macht am <%= $evnt_date %> bei der <%= $evnt_name %> mit. 
+% if ($transport_name) {
+    <%= $part_name %> nimmt in der Kategorie <%= $transport_name %> teil.
+% }
+    Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsoren-Liste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
+    </div>
+
+        <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">
+        <%= csrf_field %>
+        <div  class="uk-margin">
+            <label class="uk-form-label">Name</label>
+            <div class="uk-form-controls">
+%= text_field 'spon_name' => $spon_name, class => 'uk-input'.($spon_name ? '' : ' uk-form-danger');
+            </div>
+% if (not $spon_name) {
+            <div class="uk-text-meta">Dieses Feld muss ausgefüllt sein</div>
+% }
+        </div>
+        <div class="uk-margin uk-width-small">
+            <label class="uk-form-label">Fixbetrag</label>
+            <div class="uk-form-controls uk-grid-small" uk-grid>
+                <div class="uk-width-expand">
+%= text_field 'spon_fix' => $spon_fix, class => 'uk-input';
+                </div>
+                <div class="uk-width-auto uk-margin-small-top">CHF</div>
+            </div>
+        </div>
+        <div  class="uk-margin uk-width-small">
+            <label class="uk-form-label">Betrag pro Kilometer</label>
+            <div class="uk-form-controls uk-grid-small" uk-grid>
+                <div class="uk-width-expand">
+%= text_field 'spon_pkm' => $spon_pkm, class => 'uk-input';
+                </div>
+                <div class="uk-width-auto uk-margin-small-top">CHF/km</div>
+            </div>
+        </div>
+        <div  class="uk-margin uk-width-small">
+            <label class="uk-form-label">Mailingliste</label>
+            <div class="uk-form-controls uk-grid-small" uk-grid>
+                <div class="uk-width-expand"><label>
+%= check_box 'spon_mailinglist' => 1, checked => ( $spon_mailinglist ? 1 : unedf ), class => 'uk-checkbox';
+                Bitte sendet mir weitere Informationen zu den Projekten
+                </label></div>
+            </div>
+        </div>
+        <div  class="uk-margin">
+            <label class="uk-form-label">Adresse für Rechnung (optional)</label>
+            <div class="uk-form-controls">
+%= text_area 'spon_postaladdress' => $spon_postaladdress, class => 'uk-textarea', style=>'height: 20ex;';
+                <div class="uk-text-small">Diese Adresse wird auf der Rechnung aufgedruckt. Die Rechnung wird in jedem Fall per E-Mail zugestellt.</div>
+            </div>
+        </div>
+        <div class="uk-margin">
+            <button class="uk-button uk-button-primary uk-width-1-1"><span uk-icon="icon: check"></span> Einstellungen speichern</button>
+        </div>
+        </form>
+%= form_for 'no' => begin
+        <div class="uk-margin">
+            <button class="uk-button uk-button-danger uk-width-1-1"><span uk-icon="icon: trash"></span> Sponsoring ablehnen</button>
+        </div>
+%= end
+

@@ -116,6 +116,13 @@ has tableCfg => sub ($self) {
             sortable => true,
         },
         {
+            label => trm('ShirtAddr'),
+            type => 'string',
+            width => '2*',
+            key => 'evnt_shirtaddr',
+            sortable => true,
+        },
+        {
             label => trm('Lap Length'),
             type => 'string',
             width => '6*',
@@ -144,7 +151,7 @@ has actionCfg => sub {
             key => 'add',
             popupTitle => trm('New Event'),
             set => {
-                height => 500,
+                height => 600,
                 width => 400
             },
             backend => {
@@ -221,6 +228,24 @@ has actionCfg => sub {
                 plugin => 'Shirt'
             }
         },
+        {
+            label => trm('Edit Transport Table'),
+            action => 'popup',
+            key => 'transport',
+            addToContextMenu => true,
+            name => 'TransportTable',
+            popupTitle => trm('Transport Table'),
+            buttonSet => {
+                enabled => false
+            },
+            set => {
+                height => 600,
+                width => 400
+            },
+            backend => {
+                plugin => 'Transport'
+            }
+        },
     ];
 };
 
@@ -261,6 +286,9 @@ SQL_END
                 enabled => true,
             },
             shirt => {
+                enabled => true,
+            },
+            transport => {
                 enabled => true,
             }
         };

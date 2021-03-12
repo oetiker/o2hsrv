@@ -235,6 +235,29 @@ paths:
         default:
           $ref: '#/components/responses/ErrorResponse'
 
+  /gropList/{pass}:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: gropList
+      summary: group results
+      parameters:
+        - name: pass
+          in: path
+          required: true
+          description: access
+          schema:
+            type: string
+      responses:
+        200:
+          description: information about monnney payed for the groups
+          content:
+            text/plain:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
   /webResults:
     get:
       x-mojo-to:

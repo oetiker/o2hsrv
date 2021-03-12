@@ -1,0 +1,106 @@
+Subject: Anmeldebestätigung für <%= $part_given %> <%= $part_family %>
+----
+<%= $evnt_name %>
+
+Guten Tag <%= $enroller_given // $part_given %>
+
+Wir haben deine Anmeldung für die <%= $evnt_name %> mit folgenden Daten erhalten:
+
+TN Nummer: <%= $part_id %>
+Vorname: <%= $part_given %>
+Name: <%= $part_family %>
+Jahrgang: <%= $part_yearofbirth %>
+Geschlecht: <%= $sex_name %>
+% if ($part_email) {
+E-Mail: <%= $part_email %>
+% }
+% if ($tracktok_tag) {
+TrackTok: <%= $tracktok_tag %>
+% }
+% if ($grop_name) {
+Gruppe: <%= $grop_name %>
+% }
+Datum der Anmeldung: <%= $part_create_ts %>
+
+Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf https://www.horyzon.ch/de/spenden-und-unterstuetzen/sponsorenlauf/horyzon-2h-lauf.html
+
+Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
+
+% if ($shirt_name) { # the slash on the next line is to drop the newline
+Du hast das T-Shirt "<%= $shirt_name %>" bestellt. \
+%   if (not $invo_create_ts) {
+Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.
+%   } else {
+Die Rechnung für das T-Shirt wurde mit E-Mail vom <%= $invo_create_ts %> zugestellt.
+%   }
+% }
+
+Die Anmeldung wurde von den <%= $enroller_email // $part_email %> erfasst.
+
+Freundliche Grüsse
+Team <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+table {
+  border-collapse: collapse;
+}
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+tr:nth-child(even){background-color: #f2f2f2;}
+tr:hover {background-color: #ddd;}
+</style>
+</head>
+<body>
+<h1>Anmeldebestätung</h1>
+<h2><%= $evnt_name %></h2>
+
+<p>Guten Tag <%= $enroller_given // $part_given %></p>
+
+<p>Wir haben deine Anmeldung für die <%= $evnt_name %> mit folgenden Daten erhalten:</p>
+
+<table>
+<tr><td>TN Nummer:</td><td><%= $part_id %></td></tr>
+<tr><td>Name:</td><td><%= $part_given %> <%= $part_family %></td></tr>
+<tr><td>Jahrgang:</td><td> <%= $part_yearofbirth %></td></tr>
+<tr><td>Geschlecht:</td><td><%= $sex_name %></td></tr>
+% if ($part_email) {
+<tr><td>E-Mail:</td><td><%= $part_email %></td></tr>
+% }
+% if ($tracktok_tag) {
+<tr><td>TrackTok:</td><td><%= $tracktok_tag %></td></tr>
+% }
+% if ($grop_name) {
+<tr><td>Gruppe:</td><td><%= $grop_name %></td></tr>
+% }
+<tr><td>Datum:</td><td><%= $part_create_ts %></td></tr>
+</table>
+
+<p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://www.horyzon.ch/de/spenden-und-unterstuetzen/sponsorenlauf/horyzon-2h-lauf.html">Tipps zusammengestellt</a>.</p>
+
+<p>Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
+
+% if ($shirt_name) {
+<p>Du hast das T-Shirt "<%= $shirt_name %>" bestellt.
+%   if (not $invo_create_ts) {
+Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.</p>
+%   } else {
+Die Rechnung für das T-Shirt haben wir dir mir mit der E-Mail vom <%= $invo_create_ts %> zugestellt.</p>
+%   }
+% }
+
+<p>Die Anmeldung wurde von <%= $enroller_email // $part_email %> erfasst.</p>
+
+<p>Freundliche Grüsse<br/>
+Team <%= $evnt_name %></p>
+</body>
+</html>

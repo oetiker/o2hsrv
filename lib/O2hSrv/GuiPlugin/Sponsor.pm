@@ -337,13 +337,13 @@ sub getTableData ($self,$args,$options={}) {
             spon.*,
             COALESCE(spon_fix,0) + COALESCE(1.0 * spon_pkm * partdistview_distance_km,0) AS spon_sum,
             invo.invo_create_ts AS spon_invoice_ts,
-            camt54.camt54_booking_ts AS spon_payment_ts
+            camt54_booking_ts AS spon_payment_ts
         FROM
             spon
         JOIN partdistview ON spon_part = part_id
         LEFT JOIN invo ON invo_id = spon_invo
-        LEFT JOIN camt54 ON camt54_invo = spon_invo
-
+        LEFT JOIN (SELECT camt54_invo, max(camt54_booking_ts) AS camt54_booking_ts from camt54 group by camt54_invo)
+            ON camt54_invo = spon_invo
         WHERE
             spon_part = ?
     )

@@ -1,4 +1,5 @@
-requires 'CallBackery', '>= 0.34.16';
+requires 'Mojolicious';
+requires 'CallBackery', '>= 0.35.7';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';
@@ -12,3 +13,4 @@ requires 'LaTeX::Driver';
 requires 'LaTeX::Encode';
 requires 'I18N::AcceptLanguage';
 requires 'Net::SFTP::Foreign';
+requires 'SQL::Abstract::Pg';

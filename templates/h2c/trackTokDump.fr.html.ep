@@ -1,0 +1,28 @@
+
+% layout 'wide';
+% title 'TrackTok Dump';
+<h1>TrackTok Dump</h1>
+<div class="uk-overflow-auto">
+<table class="uk-table uk-table-justify uk-table-small uk-table-striped">
+  <thead>
+    <tr>
+    <th>Départ</th>
+    <th>Durée</th>
+	<th>Distance totale</th>
+    <th>Incrément</th>
+	<th>Vitesse</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $l (@$tracks) {
+    <tr>
+    <td><%= $l->{start} %></td>
+	<td><%= $l->{duration} %></td>
+	<td><%= $l->{track_distance_m} %> m</td>
+    <td><%= $l->{step} %> m</td>
+	<td><%= $l->{speed} %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+</div>

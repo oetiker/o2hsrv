@@ -1,0 +1,39 @@
+Subject: Facture de sponsoring  <%= $ivId %> -- <%= $evnt %>
+----
+Bonjour <%= $name %>
+
+Vous trouverez ci-joint la facture <%= $ivId %> de votre parrainage au <%= $evnt %>.
+
+Merci beaucoup pour votre contribution !
+
+Meilleures salutations
+Klara Stracuk
+Horyzon <%= $evnt %>
+
+PS: Si vous avez sponsorisé plus d'une personne, mais que vos coordonnées ne correspondent pas exactement, vous recevrez des factures supplémentaires.
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<p>Bonjour <%= $name %></p>
+
+<p>Vous trouverez ci-joint la facture <%= $ivId %> de votre parrainage au <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+
+<p>Merci beaucoup pour votre contribution !</p>
+
+<p>Meilleures salutations<br/>
+Klara Stracuk
+Horyzon <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
+
+<p>Si vous avez sponsorisé plus d'une personne, mais que vos coordonnées ne correspondent pas exactement, vous recevrez des factures supplémentaires.</p>
+</body>
+</html>

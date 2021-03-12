@@ -7,10 +7,6 @@ use CallBackery::Translate qw(trm);
 use Time::Piece;
 use O2hSrv::Model::Email;
 
-has template => sub ($self) {
-    $self->app->evntTag.'/invoice-shirt';
-};
-
 has partId => sub ($self) {
     die "partId must be configured";
 };
@@ -36,7 +32,7 @@ WHERE part_id = ?
 SQL_END
 
     if ($rec->{invo_storno_ts} or $rec->{invo_replaced_by_invo}) {
-        die "invalidated invoice encounterd";
+        die "invalidated invoice encountered";
     }
 
     if (not $rec->{invo_id} and $rec->{shirt_price}) {

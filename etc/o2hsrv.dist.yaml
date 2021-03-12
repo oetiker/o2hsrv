@@ -5,17 +5,18 @@ BACKEND:
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
   sesame_pass: xxxx
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
-  evnt_id: 1
+  evnt_id: 5
   sender_address: anmeldung@o2h.ch
   base_url: http://localhost:3626
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
+#  latex: lualatex
   bcc: tobi@oetiker.ch
   camthost: fds
   camtroot: /home/o2h/CAMT
 FRONTEND:
   logo: o2h33-logo.svg
   logo_small: o2h33-logo-small.svg
-  title: Anmeldesystem Oltner 2-Stunden-Lauf 2020
+  title: Anmeldesystem Horyzon 2-Stunden Challenge 2021
   initial_plugin: PartForm
   company_name: OETIKER+PARTNER AG
   company_url: https://oetiker.ch
@@ -29,17 +30,19 @@ FRONTEND:
     plugin: RegisterNewAccount
     set:
       width: 630
-      height: 640
+      height: 860
 
 PLUGIN:
   - ResetPassword:
-      module: ResetPassword
+      module: PartForm
       unlisted: true
       tab-name: Passwort vergessen
+      type: pwreset
   - RegisterNewAccount:
-      module: Registration
+      module: PartForm
       unlisted: true
       tab-name: Für den Lauf Anmelden
+      type: enroll
   - InitialUser:
       module: UserForm
       mode: init
@@ -51,8 +54,7 @@ PLUGIN:
   - Anmeldung:
       module: PartForm
       tab-name: Anmeldung
-      type: edit
-      mode: self
+      type: selfedit
   - Gruppe:
       module: GroupForm
       tab-name: Meine Gruppe

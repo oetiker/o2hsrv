@@ -3,10 +3,12 @@ use Mojo::Base 'CallBackery::GuiPlugin::AbstractForm', -signatures;
 use CallBackery::Translate qw(trm);
 use CallBackery::Exception qw(mkerror);
 use Mojo::JSON qw(true false);
-use Mojo::Util qw(dumper);
+use Mojo::Util qw(dumper hmac_sha1_sum md5_sum);
 use Time::Piece;
 use O2hSrv::Model::InvoiceShirt;
 use O2hSrv::Model::Email;
+use O2hSrv::GuiPlugin::SponsorForm;
+use Crypt::ScryptKDF qw(scrypt_hash);
 
 =head1 NAME
 
@@ -23,15 +25,32 @@ The Location Edit Form
 =cut
 
 has checkAccess => sub ($self) {
-    return 1 if $self->user->partId or $self->user->may('admin');
+    return 0 if $self->user->may('admin') 
+        and $self->config->{type} eq 'selfedit';
+    return 1 if $self->evntId;
     return 0;
 };
 
-has evntId => sub ($self) {
-    $self->app->config->cfgHash->{BACKEND}{evnt_id};
+has mayAnonymous => sub ($self) {
+    $self->evntId ? 1 : 0;
 };
 
-has iv => sub ($self) {
+has evntId => sub ($self) {
+    $self->app->evntId;
+};
+
+has grammar => sub {
+    my $self = shift;
+    $self->mergeGrammar(
+        $self->SUPER::grammar,
+        {
+            _vars => [ qw(type) ],
+            type => {
+                _doc => 'type of form to show: passwd, add, edit',
+                _re => '(pwreset|enroll|selfedit|add|edit)'
+            },
+        },
+    );
 };
 
 =head1 METHODS
@@ -40,44 +59,18 @@ All the methods of L<CallBackery::GuiPlugin::AbstractForm> plus:
 
 =cut
 
-sub db ($self) {
-    $self->app->database->sql->db;
+sub sponForm ($self) {
+    O2hSrv::GuiPlugin::SponsorForm->new(
+        controller => $self->controller,
+        app => $self->app,
+        log => $self->log
+    );
 }
 
 
-# has screenOpts => sub {
-#     my $self = shift;
-#     my $opts = $self->SUPER::screenOpts;
-#     if ($self->config->{mode} eq 'self') {
-#         return {
-#             %$opts,
-#             # an alternate layout for this screen
-#             layout => {
-#                  class => 'qx.ui.layout.Dock',
-#                  set => {},
-#             },
-#             # # and settings accordingly
-#             container => {
-#                 set => {
-#                     maxWidth => 700,
-#                     width => 700,
-#                     maxHeight => 850,
-#                     height => 850,
-#                     allowShrinkX => true,
-#                     allowShrinkY => true,
-#                     allowGrowX => true,
-#                     allowGrowY => true,
-#                     alignX => 'left',
-#                     alignY => 'top',
-#                 },
-#                 addProps => {
-#                     edge => 'north'
-#                 }
-#             }
-#         }
-#     }
-#     return $opts;
-# };
+sub db ($self) {
+    $self->app->database->sql->db;
+}
 
 =head2 formCfg
 
@@ -85,41 +78,279 @@ Returns a Configuration Structure for the Location Entry Form.
 
 =cut
 
+has partId => sub ($self) {
+    my $type = $self->config->{type};
+    if ($type eq 'selfedit') {
+        my $id = $self->user->partId
+            or die mkerror(39458,trm("No Part Id Found"));
+        return $id;
+    }
+    if ($type eq 'edit') {
+        my $id = $self->args->{selection}{part_id}
+            or die mkerror(39458,trm("No selection Part Id Found"));
+        return $id;
+    }
+    return undef;
+};
 
+has gotIv => sub ($self) {
+    if (my $partId = $self->partId) {
+        return $self->db->select('part','part_invo',{
+            part_id => $partId
+        })->hash->{part_invo};
+    }
+    return undef;
+};
 
-has formCfg => sub ($self) {
+has eventStarted => sub ($self) {
     my $db = $self->db;
-    my $type = $self->config->{type} // 'unknown';
-    my $mode = $self->config->{mode};
-    my $id = $self->args && $self->args->{selection}{part_id}
-     // $self->user->partId;
-    my $gotIv = $type =~ /^edit/ ? ($db->select('part','part_invo',{
-        part_id => $id
-    })->hash // {})->{part_invo} : undef;
-    my $evntStarted = $db->select('evnt',undef,{
-        evnt_id => $self->app->evntId
+    $db->select('evnt',undef,{
+        evnt_id => $self->evntId
     })->hash->{evnt_start_first_ts} < time;
-    $self->log->debug("#### gotIf $type $gotIv") if $gotIv;
-    my $shirts = $db->select(
+};
+
+has shirtList => sub ($self) {
+    $self->db->select(
         'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,
-        },[
-            qw(shirt_id)
-        ]
+        },{
+           order_by => { -asc => 'shirt_id' }
+        }
     )->hashes;
-    my $groups = $db->select(
+};
+
+has shirtAddr => sub ($self) {
+    $self->db->select('evnt','evnt_shirtaddr',{
+        evnt_id => $self->evntId
+    })->hash->{evnt_shirtaddr};
+};
+
+has transportList => sub ($self) {
+    $self->db->select(
+        'transport',[\"transport_id AS key",\"transport_name AS title"],{
+            transport_evnt => $self->evntId,
+        },{
+            order_by => { -asc => 'transport_name'}
+        }
+    )->hashes;
+};
+
+has groupList => sub ($self) {
+    $self->db->select(
         'grop',[\"grop_id AS key",\"grop_name AS title"],{
             grop_evnt => $self->evntId,
             -or => {
                 grop_private => false,
                 grop_boss => $self->user->partId,
             }
-        },[
-            qw(grop_name)
-        ]
+        },{
+           order_by => { -asc => 'grop_name' }
+        }
     )->hashes;
-    return [
-        $type =~ /^edit/ ? ( {
+};
+
+trm('Reset Password');
+
+has tokenFormCfg => sub ($self) {
+    my $type = $self->config->{type};
+    if ($type =~ /edit$/ ) {
+        return {
+            form => [],
+            showEntryForm => true
+        }
+    };
+    my $args = $self->args // {};
+    my $form = $args->{currentFormData} //
+        $args->{formData} // {};
+    my $emailCheck = sub ($inemail,$fieldName=undef,$form={}) {
+        my $email = lc($inemail//'');
+        $email =~ s/^\s*(\S+)\s*$/$1/;
+        $_[0] = $email;
+        if ($email and $email !~ /^[^@\s]+@[^@\s]+$/) {
+            $self->log->debug("email <$email> is invalid");
+            return trm("Invalid email address")
+        }
+        my $match = $self->db->select('part',undef,{
+            part_email => $email,
+            part_evnt => $self->evntId,
+        })->hash;
+        if ($type eq 'pwreset'){
+            if (not $match ) {
+                $self->log->debug("email <$email> is unknown");
+                return trm("Unknown email address");
+            }
+        }
+        elsif ($match) {
+            $self->log->debug("email <$email> is in use");
+            return trm("email address in use")
+        }
+        return;
+    };
+
+    my $tokenCheck = sub ($token,$fieldName=undef,$form={}) {
+        return trm("Invalid token")
+            unless $self->checkToken($form->{email},$token);
+        return;
+    };
+
+    my $passwordCheck1 = sub ($value='',$fieldName=undef,$form={}) {
+        chomp($value);
+        my $len = length($value);
+        return trm('Passwords must be 8 chars or longer')
+            if $len < 8;
+        return trm('Passwords < 20 chars must contain upper- and lowercase letters')
+            if $len < 20 && not ($value =~ /[a-z]/ and $value =~ /[A-Z]/);
+        return trm('Passwords < 16 chars must contain upper- and lowercase letters and numbers')
+            if $len < 16 && not ($value =~ /[1-9]/);
+        return trm('Passwords < 12 chars must contain upper- and lowercase letters and numbers and special characters')
+            if $len < 12 && not ($value =~ /[^ A-Z1-9a-z]/);
+        return;
+    };
+    my $passwordCheck2 = sub ($value,$fieldName=undef,$form={}) {
+        return trm('Passwords must match')
+            if $value ne $form->{pass1};
+        return;
+    };
+    my $tokenSent = ($form->{email} and $emailCheck->($form->{email})) 
+        ? false : true;
+
+    my $tokenOk = $tokenCheck->($form->{token},undef,$form) ? false : true;
+
+    return {   
+        showEntryForm => $tokenOk,
+        form => [
+            
+                {
+                    widget => 'header',
+                    label => trm('Step 1 - eMail Address Validation'),
+                    key => 'step1',
+                    note => trm('Before setting your new password, you must validate your email address, enter the address and then press the [Request Token] button. Now check in your mailbox for an email with your token and enter this value into the Token field.'),
+                    set => {
+                        visibility => $tokenOk ? 'excluded' : 'visible'
+                    }
+                },
+                $type eq 'resetpw' ? (
+                {
+                    widget => 'header',
+                    label => trm('Step 2 - Set new Password'),
+                    key => 'step2',
+                    note => trm('Enter your new password below.'),
+                    set => {
+                        visibility => $tokenOk ? 'visible' : 'excluded'
+                    }
+                },
+            ) : ({
+                    widget => 'header',
+                    label => trm('Step 2 - Complete the Enrolment Form'),
+                    key => 'step2',
+                    note => trm('Now you can fill in your enrolment information.'),
+                    set => {
+                        visibility => $tokenOk ? 'visible' : 'excluded'
+                    }
+                },
+            ),
+            {
+                key => 'email',
+                label => trm('Email Address'),
+                widget => 'text',
+                triggerFormReset => true,
+                validator => $emailCheck,
+                autocomplete => 'username',
+                actionSet => {
+                    sendToken => {
+                        enabled => $tokenOk ? false : true,
+                    }
+                },
+                set => {
+                    nativeContextMenu => true,
+                    required => true,
+                    readOnly => $tokenOk,
+                    placeholder => trm('your@email.address'),
+                },
+            },
+            {
+                key => 'token',
+                label => trm('Validation Token'),
+                widget => 'text',
+                triggerFormReset => true,
+                autocomplete => 'off',
+                set => {
+                    visibility => $tokenOk ? 'excluded' : 'visible',
+                    placeholder => trm('the token is in your mailbox'),
+                    nativeContextMenu => true,
+                    liveUpdateOnRxMatch => '^\S{9}$'
+                },
+                validator => $tokenCheck,
+                actionSet => {
+                    $type eq 'pwreset' ? (
+                    setPassword => {
+                        enabled => $tokenOk,
+                    }
+                    ):(
+                    save => {
+                        enabled => $tokenOk,
+                    }    
+                    )
+                },
+            },
+            {
+                key => 'pass1',
+                label => trm('New Password'),
+                widget => 'password',
+                autocomplete => 'new-password',
+                # note => trm('<a target="_new" href="https://uit.stanford.edu/service/accounts/passwords/quickguide">Standford Password Policy</a>'),
+                set => {
+                    placeholder => trm('type your new password'),
+                    nativeContextMenu => true,
+                    visibility => $tokenOk ? 'visible' : 'excluded',
+                    $tokenOk ? (
+                        required => true
+                    ):()
+                },
+
+                validator => $passwordCheck1,
+            },
+            {
+                key => 'pass2',
+                label => trm('Repeat Password'),
+                widget => 'password',
+                autocomplete => 'new-password',
+                set => {
+                    placeholder => trm('repeat the password'),
+                    nativeContextMenu => true,
+                    visibility => $tokenOk ? 'visible' : 'excluded',
+                    $tokenOk ? (
+                        required => true
+                    ):()
+
+                },
+                validator => $passwordCheck2,
+            },
+        ]
+    };
+};
+
+
+has formCfg => sub ($self) {
+    my $db = $self->db;
+    my $type = $self->config->{type};
+    my $id = $self->partId;
+    my $gotIv = $self->gotIv;
+    my $evntStarted = $self->eventStarted;
+    my $shirts = $self->shirtList;
+    my $transports = $self->transportList;
+    my $groups = $self->groupList;
+    my $tokenForm = $self->tokenFormCfg;
+    my %visibility = (
+        visibility => $tokenForm->{showEntryForm} ? 'visible' : 'excluded',
+    );
+    my %required = (
+        $tokenForm->{showEntryForm} ? (
+            required => true
+        ) : ()
+    );
+    my $ret = [
+        $type =~ /edit$/ ? ( {
             key => 'part_id',
             label => trm('PartId'),
             widget => 'text',
@@ -129,21 +360,26 @@ has formCfg => sub ($self) {
                 nativeContextMenu => true,
             },
         }) : (),
-
+        @{$tokenForm->{form}},
+        $type eq 'pwreset' ? () : (
         {
             key => 'part_given',
             label => trm('Given Name'),
             widget => 'text',
+            autocomplete => 'off',
             set => {
-                required => true,
+                %required,
+                %visibility 
             },
         },
         {
             key => 'part_family',
             label => trm('Family Name'),
             widget => 'text',
+            autocomplete => 'off',
             set => {
-                required => true,
+                %required,
+                %visibility 
             },
         },
         {
@@ -151,7 +387,8 @@ has formCfg => sub ($self) {
             label => trm('Sex'),
             widget => 'selectBox',
             set => {
-                required => true,
+                %required,
+                %visibility 
             },
             cfg => {
                 structure => [
@@ -173,8 +410,10 @@ has formCfg => sub ($self) {
             key => 'part_yearofbirth',
             label => trm('Year of Birth'),
             widget => 'text',
+            autocomplete => 'off',
             set => {
-                required => true,
+                %required,
+                %visibility 
             },
             validator => sub ($value,$fieldName,$form) {
                 return trm('expected year')
@@ -196,6 +435,9 @@ has formCfg => sub ($self) {
                         key => undef, title => trm('Not part of a group')
                     }, @{$groups->to_array}
                 ]
+            },
+            set => {
+                %visibility 
             }
         } ) : (),
         # {
@@ -206,31 +448,35 @@ has formCfg => sub ($self) {
         #         label => trm('Runnig as part of Relay with others.')
         #     }
         # },
-        $mode eq 'self' ?
+        ($type eq 'enroll' or $type eq  'selfedit') ? (
         {
             key => 'part_mailinglist',
             label => trm('Mailinglist'),
             widget => 'checkBox',
             set => {
-                label => trm('Keep me informed about future events.')
+                label => trm('Keep me informed about future events.'),
+                %visibility 
             }
-        } : (),
+        }) : (),
         {
             key => 'part_publish',
             label => trm('Public'),
             widget => 'checkBox',
             set => {
-                label => trm('Please publish my results.')
+                label => trm('Please publish my results.'),
+                %visibility 
             },
         },
         {
             key => 'part_tracktok',
             label => trm('TrackTok Tag'),
             widget => 'text',
+            autocomplete => 'off',
             triggerFormReset => true,
             set => {
                 liveUpdateOnRxMatch => '^\S{4}-\S{4}$',
-                placeholder => trm('Start the TrackTok App on your Mobile to find your Tag.')
+                placeholder => trm('Start the TrackTok App on your Mobile to find your Tag.'),
+                %visibility 
             },
             validator => sub ($value,$fieldName,$form) {
                 $value =~ s/^\s*(\S+)\s*$/$1/;
@@ -246,22 +492,29 @@ has formCfg => sub ($self) {
                 widget => 'header',
                 label => trm('Distanzmessung'),
                 note => trm('You have two options for reporting your running distance. Either use the TrackTok App to automatically report your distance or enter the distance by hand.'),
-                key => 'distance_header'
+                key => 'distance_header',
+                set => {
+                    %visibility 
+                }
         },
         {
             key => 'token_distance',
             label => trm('TrackTok Distance'),
+            autocomplete => 'off',
             widget => 'text',
             set => {
                 readOnly => true,
+                %visibility 
             },
         },
         {
             key => 'part_distance_km',
             label => trm('Selfreported Distance (km)'),
             widget => 'text',
+            autocomplete => 'off',
             set => {
-                placeholder => trm('x.y    (in Kilometer)')
+                placeholder => trm('x.y    (in Kilometer)'),
+                %visibility 
             },
             validator => sub ($value,$fieldName,$form) {
                 if (not $value =~ s/^\s*(\d+(?:\.\d+)?)\s*$/$1/){
@@ -274,11 +527,14 @@ has formCfg => sub ($self) {
                 return "";
             },
         }):()),
-        $type =~ /^edit/ ? ( {
+        $type =~ /edit$/ ? ( {
                 widget => 'header',
                 label => trm('Sponsor-Link'),
                 note => trm('Ask your firends to go to the following link, to commit to sponsoring you. Click to copy!'),
-                key => 'sponsor_link'
+                key => 'sponsor_link',
+                set => {
+                    %visibility 
+                }
             },
             {
             key => 'spon_link',
@@ -287,35 +543,73 @@ has formCfg => sub ($self) {
             copyOnTap => true,
 
             set => {
-                required => false,
                 readOnly => true,
                 nativeContextMenu => true,
+                 %visibility 
             },
         },
         ) : (),
+        $transports->size ? (
+            $type ne 'new' ? (
+            {
+                widget => 'header',
+                label => trm('Your Transport'),
+                note => trm('If you already lined up people sponsoring you by distance, modifying your means of transport will invalidate all the relevant confirmations.'),
+                key => 'transportnote',
+                set => {
+                    %visibility 
+                }
+            }):(),
+            {
+                key => 'part_transport',
+                label => trm('Transport'),
+                widget => 'selectBox',
+                set => {
+                    %required,
+                    %visibility, 
+                },
+                cfg => {
+                    structure => [
+                        {
+                            key => undef, title => trm('Select your Transport')
+                        },
+                        @{$transports->to_array}
+                    ]
+                },
+                validator => sub ($value,$fieldName,$form) {
+                    return trm("Please decide on your transport")
+                        unless $value;
+                    return;
+                }
+            },
+        ):(),
         $shirts->size ? (
             {
                 widget => 'header',
                 label => trm('Lauf T-Shirt Order'),
-                note => trm('If you would like to order a tshirt to commemorate your participation in this event. Please fill in the information below. Upon request we will also mail the shirt to your for 10 Franks extra. If you would like this please fill in your address. Otherwise we will inform you when the tshirt is ready for pickup at Cafe Grogg in Olten.'),
-                key => 'shirttitle'
+                note => trm('PartForm T-Shirt Order Note'),
+                key => 'shirttitle',
+                set => {
+                    %visibility 
+                }
             },
 
-            $type ne 'new' ? ({
+            ($type =~ /edit$/ and $gotIv ) ? ({
                 key => 'shirt_name',
                 label => trm('Shirt Size'),
                 widget => 'text',
                 set => {
                     readOnly => true,
-                    visibility => $gotIv ? 'visible' : 'excluded',
+                    %visibility
                 },
-            }):(),
+            }):(
             {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),
                 widget => 'selectBox',
                 set => {
-                    visibility => $gotIv ? 'excluded' : 'visible',
+                    $gotIv ? ( enabled => false ):(),
+                    %visibility
                 },
                 cfg => {
                     structure => [
@@ -326,74 +620,96 @@ has formCfg => sub ($self) {
                         @{$shirts->to_array}
                     ]
                 },
-            },
+            }),
             {
                 key => 'part_shirt_address',
                 label => trm('Shirt Shipping Address'),
                 widget => 'textArea',
                 set => {
                     readOnly => $gotIv ? true : false,
-                    placeholder => "Maria Muster\nBeispielstrass 42\n3432 Example"
+                    placeholder => "Maria Muster\nBeispielstrass 42\n3432 Example",
+                    %visibility
+                },
+                validator => sub ($value,$fieldName,$form) {
+                    return if not $self->shirtAddr;
+                    return trm("Please proved a shipping address.")
+                        if $form->{part_shirt} and not $value;
+                    return;
                 }
-            } ) : (),
+            }
+       ) : (),
+        ) # not pwreset
     ];
+    # $self->log->debug(dumper $ret);
+    return $ret;
 };
 
 has actionCfg => sub {
     my $self = shift;
-    my $type = $self->config->{type} // 'add';
-    my $mode = $self->config->{mode};
+    my $type = $self->config->{type};
 
-    my $handler = sub {
-        my $self = shift;
-        my $args = shift;
+    my $handler = sub ($self,$args) {
         my %metaInfo;
         my $db = $self->db;
         my $gotIv;
-        $args->{part_evnt} = $self->app->evntId;
-        my $fieldMap = { (map {
-                exists $args->{"part_".$_} ? ("part_".$_ => $args->{"part_".$_} ):()
-            } qw(given evnt family sex relay distance_km
-                tracktok yearofbirth grop publish
-                shirt shirt_address)),
-            # relay removed
-            part_enroller => $self->user->partId,
-            $mode eq 'self' ? (
-                part_mailinglist => $args->{part_mailinglist}
-            ): ()
-        };
-
-        if ($type eq 'add')  {
-            $fieldMap->{part_create_ts} = time;
-            $args->{part_id} = $metaInfo{recId} =
-                $db->insert('part',$fieldMap)->last_insert_id;
+        my %data;
+        $data{part_evnt} = $self->evntId;
+        my $formCfg = $self->formCfg;
+        $self->log->debug(dumper $formCfg);
+        for my $entry (@{$formCfg}) {
+            next if $entry->{key} !~ /^part_/;
+            next if $entry->{set}{readOnly};
+            next if ($entry->{set}{visibility} // '') eq 'excluded';
+            $data{$entry->{key}} = $args->{$entry->{key}};
+        }
+        $data{part_id} = $args->{part_id} if $args->{part_id};
+        $self->log->debug('action data: '.dumper(\%data));
+        if ($type eq 'enroll' or $type eq 'add') {
+            $data{part_create_ts} = time;
+            $data{part_evnt} = $self->evntId;
+            if ($type eq 'add') {
+                $data{part_enroller} = $self->user->partId;
+            }
+            if ($type eq 'enroll') {
+                $data{part_email} = lc(delete $args->{email});
+                $data{part_email_validated_ts} = time;
+                $data{part_hash} = scrypt_hash($args->{pass1});  
+            }
+            $data{part_id} = $metaInfo{recId} =
+                $db->insert('part',\%data)->last_insert_id;
         }
         else {
             die mkerror(5739,trm("No, you may not edit this user!"))
                 unless $self->user->mayIEditPart($args->{part_id});
-            delete $fieldMap->{part_enroller};
+            my $part = $db->select('part','*',{
+                part_id => $data{part_id}
+            })->hash;
 
-            if ($gotIv = $db->select('part','part_invo',{
-                part_id => $args->{part_id}
-            })->hash->{part_invo}){
-                delete $fieldMap->{part_shirt};
-                delete $fieldMap->{part_shirt_address};
+            if ($gotIv = $part->{part_invo}){
+                delete $data{part_shirt};
+                delete $data{part_shirt_address};
             }
             # sqlite is particular in this way
-            $fieldMap->{part_distance_km} = undef
-                unless $fieldMap->{part_distance_km};
-            $db->update('part', $fieldMap,{
-                part_id => $args->{part_id},
-                part_evnt => $self->app->evntId,
+            $data{part_distance_km} = undef
+                unless $data{part_distance_km};
+            my $tx = $db->begin;
+            $self->log->debug(dumper \%data);
+            $db->update('part', \%data,{
+                part_id => $data{part_id},
+                part_evnt => $self->evntId,
             });
             die mkerror(3834,trm("Failed to update record"))
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
+            $self->resetSposorConfirmation($data{part_id})
+                if $part->{part_transport} 
+                    and $part->{part_transport} != $data{part_transport};
+            $tx->commit;
         }
 
-        $self->confirmMail($args->{part_id});
+        $self->confirmMail($data{part_id});
 
-        return $mode eq 'self' ?
+        return $type eq 'selfedit' ?
         {
             action => 'dataSaved',
             title => trm('Saved'),
@@ -407,7 +723,7 @@ has actionCfg => sub {
     };
 
     return [
-        $mode eq 'self' ? (
+        $type eq 'selfedit' ? (
         {
             label => trm('Edit Sponsor List'),
             action => 'popup',
@@ -425,69 +741,74 @@ has actionCfg => sub {
                     mode => 'part'
                 }
             }
-        },
-        # {
-        #     label => trm('Invoice'),
-        #     action => 'download',
-        #     key => 'invoice',
-        #     actionHandler => sub ($self,$args) {
-        #         my $partId = $args->{part_id};
-        #         die mkerror(5739,trm("No, you may not access this user!"))
-        #             unless $self->user->mayIEditPart($partId);
-        #         my $iv = O2hSrv::Model::InvoiceShirt->new(
-        #             app => $self->app,
-        #             log => $self->log,
-        #             partId => $partId,
-        #         );
-        #         my $asset = Mojo::Asset::Memory->new;
-        #         $asset->add_chunk($iv->getPdf);
-        #         return {
-        #             asset => $asset,
-        #             type => 'application/pdf',
-        #             filename => localtime->strftime(    ('tshirt-invoice-%Y-%m-%d-%H-%M-%S.pdf')
-        #             )
-        #         }
-        #     },
-
-        #     backend => {
-        #         plugin => 'Sponsor',
-        #         config => {
-        #             mode => 'part'
-        #         }
-        #     }
-        # }
-        ) : (),
-        {
-            label => $type =~ /^edit/
+        }):(),
+        ($type eq 'pwreset' or $type eq 'enroll') ? (
+                 {
+            label => trm('Request Token'),
+            action => 'submit',
+            key => 'sendToken',
+            actionHandler => sub ($self,$args) {
+                $self->mailer->sendMail({
+                    to => lc($args->{email}),
+                    template => $self->controller->lngTmpl('tokenmail',ext=>'email'),
+                    args => {
+                        token => $self->getToken(lc($args->{email})),
+                        email => lc($args->{email}),
+                    }
+                });
+                return {
+                    action => 'showMessage',
+                    title => trm('Token sent'),
+                    message => trm('The token has been sent to your Mailbox.'),
+                };
+            }
+        }) : (),
+        $type eq 'pwreset' ? ({
+            label => trm('Set Password'),
+            action => 'submit',
+            key => 'setPassword',
+            actionHandler => sub ($self,$args) { 
+                for (qw(email token pass1 pass2)){
+                    die mkerror(3893,trm('%1 is required',$_))
+                        unless $args->{$_};
+                }
+                eval {
+                    my $db = $self->db;
+                    $db->update('part',{
+                        part_hash => scrypt_hash($args->{pass1})
+                    },{
+                        part_email => lc($args->{email}),
+                        part_evnt => $self->app->evntId,
+                    });
+                    die mkerror(3834,trm("Failed to update record"))
+                            unless $db->query('SELECT changes() AS c')
+                                ->hash->{c} == 1;
+                };
+                if ($@) {
+                    $self->log->error($@);
+                    die mkerror(3884,
+                        trm("Failed to update password for %1",lc($args->{email})));
+                }
+                return {
+                    action => 'dataSaved'
+                };
+            }
+        }
+        ):(
+            {
+            label => $type =~ /edit$/
                ? trm('Save Changes')
                : trm('Enroll Participant'),
             action => 'submit',
             key => 'save',
             actionHandler => $handler
         },
+        )
     ];
 };
 
-has grammar => sub {
-    my $self = shift;
-    $self->mergeGrammar(
-        $self->SUPER::grammar,
-        {
-            _vars => [ qw(type mode) ],
-            type => {
-                _doc => 'type of form to show: edit, add, new',
-                _re => '(edit|add|new)'
-            },
-            mode => {
-                _doc => 'self or enroller mode',
-                _re => '(self|enroller)'
-            },
-        },
-    );
-};
-
 sub getAllFieldValues ($self,$args,$currentForm,$options) {
-    return {} if $self->config->{type} !~ /^edit/;
+    return {} if $self->config->{type} !~ /edit$/;
     my $id = $args->{selection}{part_id} // $self->user->partId;
     return {} unless $id;
     return {} unless $self->user->may('admin') or $self->user->mayIEditPart($id);
@@ -502,6 +823,7 @@ SELECT
     part_relay,
     part_publish,
     part_mailinglist,
+    part_transport,
     shirt_name,
     tracktok_tag as part_tracktok,
     token_distance,
@@ -549,6 +871,7 @@ SELECT
     sex_name,
     pp.part_email,
     evnt_name,
+    transport_name,
     pp.part_relay,
     pp.part_mailinglist,
     pp.part_publish,
@@ -561,6 +884,7 @@ JOIN sex ON pp.part_sex = sex_id
 LEFT JOIN invo ON pp.part_invo = invo_id
 LEFT JOIN grop ON pp.part_grop = grop_id
 LEFT JOIN shirt ON pp.part_shirt = shirt_id
+LEFT JOIN transport ON pp.part_transport = transport_id
 LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
 LEFT JOIN tracktok ON pp.part_tracktok = tracktok_id
 WHERE pp.part_id = ?
@@ -576,6 +900,10 @@ SQL_END
           app => $self->app,
           log => $self->log,
           partId => $partId,
+          template => $self->controller->lngTmpl(
+              'invoice-shirt',
+              ext => 'tex',
+            )
         );
         push @attachements, {
             attributes => {
@@ -590,7 +918,6 @@ SQL_END
     $rec->{spon_link} =
         $self->app->config->cfgHash->{BACKEND}{base_url}
         . '/'.$rec->{part_id};
-    $self->log->debug(dumper $rec);
     $self->mailer->sendMail({
         to => $rec->{enroller_email}
             // $rec->{part_email},
@@ -600,6 +927,32 @@ SQL_END
     });
 }
 
+sub resetSposorConfirmation ($self,$partId) {
+    my $spons = $self->db->select('spon','*',{
+        spon_part => $partId,
+        spon_pkm => { '>' => 0},
+        spon_confirmed_ts =>  { '>' => 0}
+    })->hashes->each(sub ($rec)  {
+        $self->sponForm->sendVerificationMail($rec->{spon_id})
+    });
+}
+
+sub getToken ($self,$inemail,$slot=sprintf("%04x",int(time / (8*3600)))) {
+    my $email = lc($inemail//'');
+    $email =~ s/^\s*(\S+)\s*$/$1/;
+    return "no-token" unless $email;
+    my $token = $slot.'g'.substr(md5_sum($email.$self->app->secrets->[0].$slot),0,4);
+    $self->log->debug("Calculated $email -> $token");
+    return $token;
+}
+
+sub checkToken ($self,$email,$token) {
+    return 0 unless $email and $token;
+    $self->log->debug("Checking $email<>$token");
+    my ($slot,$sum) = split /g/,$token,2;
+    return 0 if time - hex($slot)*3600*8 > 2*3600*8;
+    return lc($token) eq lc($self->getToken($email,$slot));
+}
 1;
 __END__
 

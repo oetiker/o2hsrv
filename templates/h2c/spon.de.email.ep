@@ -1,0 +1,39 @@
+Subject: Sponsoring Rechnung <%= $ivId %> -- <%= $evnt %>
+----
+Guten Tag <%= $name %>
+
+Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring bei der <%= $evnt %>.
+
+Herzlichen Dank für Ihren Beitrag!
+
+Freundliche Grüsse
+Klara Stracuk
+Horyzon <%= $evnt %>
+
+PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<p>Guten Tag <%= $name %></p>
+
+<p>Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring bei der <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+
+<p>Herzlichen Dank für Ihren Beitrag!</p>
+
+<p>Freundliche Grüsse<br/>
+Klara Stracuk
+Horyzon <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
+
+<p>PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.</p>
+</body>
+</html>
