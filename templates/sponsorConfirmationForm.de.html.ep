@@ -43,7 +43,7 @@
             <label class="uk-form-label">Mailingliste</label>
             <div class="uk-form-controls uk-grid-small" uk-grid>
                 <div class="uk-width-expand"><label>
-%= check_box 'spon_mailinglist' => 1, checked => ( $spon_mailinglist ? 1 : unedf ), class => 'uk-checkbox';
+%= check_box 'spon_mailinglist' => 1, checked => ( $spon_mailinglist ? 1 : undef ), class => 'uk-checkbox';
                 Bitte sendet mir weitere Informationen zu den Projekten
                 </label></div>
             </div>

@@ -44,23 +44,16 @@ sub db ($self) {
 }
 
 
-=head2 formCfg
-
-Returns a Configuration Structure for the Location Entry Form.
-
-=cut
 
 my %langMap = (
-    de => trm('German'),
-    tr => trm('Turkish'),
-    fr => trm('French'),
-    en => trm('English'),
+    'fr' => trm('French'),
+    'tr' => trm('Turkish'),
+    'de' => trm('German'),
+    'en' => trm('English'),
 );
 
 has sponLang => sub ($self) {
-    my @evntLangs = split(/\s*,\s*/,$self->db->select('evnt',undef,{
-        evnt_id => $self->app->evntId
-    })->hash->{evnt_langs});
+    my @evntLangs = @{$self->app->evntLangs};
     if (@evntLangs == 1) {
         return {
             key => 'spon_lang',
@@ -91,6 +84,12 @@ has sponLang => sub ($self) {
             }
         }
 };
+
+=head2 formCfg
+
+Returns a Configuration Structure for the Location Entry Form.
+
+=cut
 
 
 has formCfg => sub {

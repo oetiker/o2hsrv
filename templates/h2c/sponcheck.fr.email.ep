@@ -5,7 +5,7 @@ Bonjour <%= $spon_name // '' %>
 
 % if ($spon_fix or $spon_pkm) {
     
-Juste <%= $part_name %> vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :
+<%= $part_name %> viens de vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :
 
 % if ($spon_fix) {
     <%= $spon_fix %> CHF fix
@@ -16,7 +16,7 @@ Juste <%= $part_name %> vous a ajouté comme sponsor pour le <%= $evnt_name %>. 
 % }
 
 % if ($transport_name) {
-Moien der transport: <%= $transport_name %>
+Moyen de transport: <%= $transport_name %>
 % }
 
 Veuillez ouvrir le lien suivant pour confirmer votre contribution et la modifier si nécessaire.
@@ -31,7 +31,7 @@ Si le sponsoring ne vous convient pas, veuillez également nous le faire savoir 
 
   <%= "${url}/no" %>
 
-Si vous ne faites rien, nous supposerons que le sponsoring n'a pas été convenu avec vous et vous n'entendrez plus parler de nous.
+Si vous ne faites rien, nous supposerons que le sponsoring n'a pas été convenu avec vous et vous n'entendrez plus de nous.
 
 Meilleures salutations
 Team <%= $evnt_name %>
@@ -42,11 +42,11 @@ Team <%= $evnt_name %>
 <p>Bonjour <%= $spon_name // '' %></p>
 
 % if ($spon_fix or $spon_pkm) {
-<p>Juste <%= $part_name %> vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :</p>
+<p><%= $part_name %> viens de vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :</p>
 
 <ul>
 % if ($spon_fix) {
-    <li><%= $spon_fix %>&thinsp;CHF qui sont indépendantes de la distance traversée.</li>
+    <li><%= $spon_fix %>&thinsp;CHF qui sont indépendants de la distance traversée.</li>
 % }
 
 % if ($spon_pkm) {
@@ -55,7 +55,7 @@ Team <%= $evnt_name %>
 </ul>
 
 % if ($transport_name) {
-<p>Moien der transport: <%= $transport_name %></p>
+<p>Moyen de transport: <%= $transport_name %></p>
 % }
 
 <p>Veuillez <a href='<%= "$url/yes" %>'>ouvrir votre entrée</a> pour confirmer et ajuster votre sponsoring si nécessaire.</p>
@@ -67,7 +67,7 @@ Team <%= $evnt_name %>
 % }
 <p>Si le sponsoring n'est pas dans votre intérêt, veuillez également nous le faire savoir en <a href='<%= "$url/no" %>'>cliquant ici</a>.</p>
 
-<p>Si vous ne faites rien, nous supposerons que le parrainage n'a pas été convenu avec vous et vous n'entendrez plus parler de nous.</p>
+<p>Si vous ne faites rien, nous supposerons que le parrainage n'a pas été convenu avec vous et vous n'entendrez plus de nous.</p>
 
 
 <p>Meilleures salutations<br/>

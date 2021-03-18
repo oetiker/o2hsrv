@@ -1,4 +1,5 @@
 package O2hSrv;
+use CallBackery::Translate qw(trm);
 
 use Mojo::Base 'CallBackery', -signatures;
 use CallBackery::Model::ConfigJsonSchema;
@@ -8,6 +9,27 @@ use SQL::Abstract::Pg;
 use Digest::SHA;
 use O2hSrv::Model::User;
 use I18N::AcceptLanguage;
+
+trm('Reset Password');
+trm('Register New Account');
+trm('Anmeldung');
+trm('Meine Gruppe');
+trm('Meine Teilnehmenden');
+trm("Running");
+trm("Bike");
+trm("Inline-Skates");
+trm("Trottinette");
+trm("Adult L 56W76L");
+trm("Adult M 51W73L");
+trm("Adult S 45W71L");
+trm("Adult XL 61W78L");
+trm("Adult XXL 66W81L");
+trm("Kid 110/116 W3144L");
+trm("Kid 122/128 34W49L");
+trm("Kid 134/140 38W56L");
+trm("Kid 98/104 29W40L");
+trm("Teen 146/152 42W62L");
+trm("Teen 158/164 46W67L");
 
 =head1 NAME
 
@@ -82,6 +104,13 @@ has evntTag => sub ($self) {
         evnt_id => int($self->evntId)})->hash->{evnt_tag};
 };
 
+has evntLangs => sub ($self) {
+    my @lngs = split(/\s*,\s*/,$self->database->sql->db->select('evnt',undef,{
+        evnt_id => $self->evntId
+    })->hash->{evnt_langs});
+    return \@lngs;
+};
+
 has database => sub ($self) {
     my $database = $self->SUPER::database();
     $database->sql->abstract(
@@ -123,7 +152,7 @@ sub startup ($self) {
                 return ( $c->req->json('/params/2/qxLocale')
                 || I18N::AcceptLanguage
                     ->new(defaultLanguage=>'de',strict=>0)
-                    ->accepts($c->req->headers->accept_language,[qw{de tr}]));
+                    ->accepts($c->req->headers->accept_language,$self->evntLangs));
             }
             return 'de';
         }
@@ -163,6 +192,8 @@ sub startup ($self) {
     }
 
 }
+
+
 
 1;
 
@@ -452,3 +483,7 @@ CREATE TABLE transport (
 -- 9 up
 
 ALTER TABLE evnt ADD evnt_shirtaddr BOOLEAN NOT NULL DEFAULT true;
+
+-- 10 up
+
+INSERT INTO sex (sex_name) VALUES ('other');

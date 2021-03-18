@@ -110,6 +110,7 @@ sub update ($self) {
         $data->{"spon_$f"} =~ s/,/./;
         $data->{"spon_$f"} =~ s/\.-*$/.0/;
         $data->{"spon_$f"} =~ s/^-+\./0./;
+        $data->{"spon_$f"} = 0.0 + $data->{"spon_$f"};
     }
 
     $self->db->update('spon',$data, {

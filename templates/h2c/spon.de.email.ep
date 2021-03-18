@@ -8,7 +8,7 @@ Herzlichen Dank für Ihren Beitrag!
 
 Freundliche Grüsse
 Klara Stracuk
-Horyzon <%= $evnt %>
+<%= $evnt %>
 
 PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.
 ----
@@ -26,13 +26,14 @@ body {
 <body>
 <p>Guten Tag <%= $name %></p>
 
-<p>Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring bei der <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+<p>Anbei die Rechnung <%= $ivId %> für Ihr Sponsoring bei der 
+<a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
 
 <p>Herzlichen Dank für Ihren Beitrag!</p>
 
 <p>Freundliche Grüsse<br/>
 Klara Stracuk
-Horyzon <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
+<a href="<%= $evnt_url %>"><%= $evnt %></a></p>
 
 <p>PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.</p>
 </body>

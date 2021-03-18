@@ -26,13 +26,14 @@ body {
 <body>
 <p>Bonjour <%= $name %></p>
 
-<p>Vous trouverez ci-joint la facture <%= $ivId %> de votre parrainage au <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+<p>Vous trouverez ci-joint la facture <%= $ivId %> de votre parrainage au
+<a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
 
 <p>Merci beaucoup pour votre contribution !</p>
 
 <p>Meilleures salutations<br/>
 Klara Stracuk
-Horyzon <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
+<a href="<%= $evnt_url %>"><%= $evnt %></a></p>
 
 <p>Si vous avez sponsorisé plus d'une personne, mais que vos coordonnées ne correspondent pas exactement, vous recevrez des factures supplémentaires.</p>
 </body>

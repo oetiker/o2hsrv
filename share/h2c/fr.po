@@ -2,8 +2,7 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the o2hsrv package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
-#
-#, fuzzy
+
 msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
@@ -21,8 +20,82 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:300
 msgid "PartForm T-Short Order Note"
 msgstr ""
-"Si vous souhaitez commander le t-shirt de course, veuillez remplir les champs ci-dessous."
-"Vous recevrez une facture et un courriel de confirmation dès que vous aurez commandé la chemise."
-"Veuillez également indiquer votre adresse postale. Les coûts sont de 25,- y compris les frais d'expédition. "
-"Les t-shirts commandés avant le 6 mai 2021 seront produits et expédiés avant la course. La notation <em>xWyL</em> représente la largeur et la longueur de la chemise en cm."
+"<div style='float: right; width: 40%;height: 130px;'><img src='h2c/ts-1.png' "
+"style='width: 50%;'><img src='h2c/ts-2.png' style='width: 50%;'></div>"
+"<div>Si vous souhaitez commander le T-Shirt Horyzon 2h-Challenge, veuillez remplir les champs ci-dessous. Vous recevrez une facture et un courriel de confirmation dès que vous aurez commandé la chemise. Si vous commandez le maillot jusqu'au 6 mai 2021 inclus, vous pourrez le porter lors du Horyzon 2h-Challenge. Les commandes reçues après cette date ne pourront être livrées avant le 4 juin 2021. La notation xWyL représente la largeur et la longueur de la chemise en cm.</div>"
 
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:457
+msgid "Keep me informed about future events."
+msgstr "Veuillez me tenir informé de Horyzon à l'avenir."
+
+#: lib/O2hSrv.pm:15
+msgid "Anmeldung"
+msgstr "Enroulement"
+
+#: lib/O2hSrv.pm:16
+msgid "Meine Gruppe"
+msgstr "Mon groupe"
+
+#: lib/O2hSrv.pm:17
+msgid "Meine Teilnehmenden"
+msgstr "Mes participants"
+
+#: lib/O2hSrv.pm:18
+msgid "Running"
+msgstr ""
+
+#: lib/O2hSrv.pm:19
+msgid "Bike"
+msgstr "Vélo"
+
+#: lib/O2hSrv.pm:20
+msgid "Inline-Skates"
+msgstr "Patins en ligne"
+
+#: lib/O2hSrv.pm:21
+msgid "Trottinette"
+msgstr "Scooter"
+
+#: lib/O2hSrv.pm:22
+msgid "Adult L 56W76L"
+msgstr "Adulte L 56W76L (25 CHF)"
+
+#: lib/O2hSrv.pm:23
+msgid "Adult M 51W73L"
+msgstr "Adulte M 51W73L (25 CHF)"
+
+#: lib/O2hSrv.pm:24
+msgid "Adult S 45W71L"
+msgstr "Adulte S 45W71L (25 CHF)"
+
+#: lib/O2hSrv.pm:25
+msgid "Adult XL 61W78L"
+msgstr "Adulte XL 61W78L (25 CHF)"
+
+#: lib/O2hSrv.pm:26
+msgid "Adult XXL 66W81L"
+msgstr "Adulte XXL 66W81L (25 CHF)"
+
+#: lib/O2hSrv.pm:27
+msgid "Kid 110/116 W3144L"
+msgstr "Enfants 110/116 31W44L (20 CHF)"
+
+#: lib/O2hSrv.pm:28
+msgid "Kid 122/128 34W49L"
+msgstr "Enfants 122/128 34W49L (20 CHF)"
+
+#: lib/O2hSrv.pm:29
+msgid "Kid 134/140 38W56L"
+msgstr "Enfants 134/140 38W56L (20 CHF)"
+
+#: lib/O2hSrv.pm:30
+msgid "Kid 98/104 29W40L"
+msgstr "Enfants 98/104 29W40L (20 CHF)"
+
+#: lib/O2hSrv.pm:31
+msgid "Teen 146/152 42W62L"
+msgstr "Teenager 146/152 42W62L (20 CHF)"
+
+#: lib/O2hSrv.pm:32
+msgid "Teen 158/164 46W67L"
+msgstr "Teenager 146/152 42W62L (20 CHF)"

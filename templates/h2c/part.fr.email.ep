@@ -11,6 +11,9 @@ Prénom: <%= $part_given %>
 Nom: <%= $part_family %>
 l'année de naissance: <%= $part_yearofbirth %>
 Genre: <%= $sex_name %>
+% if ($transport_name) {
+Moyen de transport: <%= $transport_name %>
+% }
 % if ($part_email) {
 Courriel : <%= $part_email %>
 % }
@@ -75,6 +78,9 @@ tr:hover {background-color: #ddd;}
 <tr><td>Genre:</td><td><%= $sex_name %></td></tr>
 % if ($part_email) {
 <tr><td>Courriel:</td><td><%= $part_email %></td></tr>
+% }
+% if ($transport_name) {
+<tr><td>Moyen de transport:</td><td><%= $transport_name %></td></tr>
 % }
 % if ($tracktok_tag) {
 <tr><td>TrackTok:</td><td><%= $tracktok_tag %></td></tr>

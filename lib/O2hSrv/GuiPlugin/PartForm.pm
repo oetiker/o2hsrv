@@ -12,7 +12,7 @@ use Crypt::ScryptKDF qw(scrypt_hash);
 
 =head1 NAME
 
-OktDB::GuiPlugin::PartForm - Room Edit Form
+OktDB::GuiPlugin::PartForm - Part Edit Form
 
 =head1 SYNOPSIS
 
@@ -111,7 +111,7 @@ has eventStarted => sub ($self) {
 
 has shirtList => sub ($self) {
     $self->db->select(
-        'shirt',[\"shirt_id AS key",\"shirt_name || ' - ' || shirt_price || ' CHF' AS title"],{
+        'shirt',[\"shirt_id AS key",\"shirt_name AS title"],{
             shirt_evnt => $self->evntId,
         },{
            order_by => { -asc => 'shirt_id' }
@@ -120,9 +120,11 @@ has shirtList => sub ($self) {
 };
 
 has shirtAddr => sub ($self) {
-    $self->db->select('evnt','evnt_shirtaddr',{
+    my $form = $self->formData;
+    return false unless $form->{part_shirt};
+    return $self->db->select('evnt','evnt_shirtaddr',{
         evnt_id => $self->evntId
-    })->hash->{evnt_shirtaddr};
+    })->hash->{evnt_shirtaddr} ? true : false;
 };
 
 has transportList => sub ($self) {
@@ -151,17 +153,21 @@ has groupList => sub ($self) {
 
 trm('Reset Password');
 
+has formData => sub ($self) {
+    my $args = $self->args // {};
+    $args->{currentFormData} //
+        $args->{formData} // {};
+};
+
 has tokenFormCfg => sub ($self) {
     my $type = $self->config->{type};
-    if ($type =~ /edit$/ ) {
+    if ($type =~ /add|edit$/ ) {
         return {
             form => [],
             showEntryForm => true
         }
     };
-    my $args = $self->args // {};
-    my $form = $args->{currentFormData} //
-        $args->{formData} // {};
+    my $form = $self->formData;
     my $emailCheck = sub ($inemail,$fieldName=undef,$form={}) {
         my $email = lc($inemail//'');
         $email =~ s/^\s*(\S+)\s*$/$1/;
@@ -211,8 +217,8 @@ has tokenFormCfg => sub ($self) {
             if $value ne $form->{pass1};
         return;
     };
-    my $tokenSent = ($form->{email} and $emailCheck->($form->{email})) 
-        ? false : true;
+    my $emailOk = ($form->{email} and not $emailCheck->($form->{email})) 
+        ? true : false;
 
     my $tokenOk = $tokenCheck->($form->{token},undef,$form) ? false : true;
 
@@ -258,7 +264,7 @@ has tokenFormCfg => sub ($self) {
                 autocomplete => 'username',
                 actionSet => {
                     sendToken => {
-                        enabled => $tokenOk ? false : true,
+                        enabled => $emailOk,
                     }
                 },
                 set => {
@@ -266,6 +272,7 @@ has tokenFormCfg => sub ($self) {
                     required => true,
                     readOnly => $tokenOk,
                     placeholder => trm('your@email.address'),
+                    liveUpdateOnRxMatch => '^\S+@\S+$'
                 },
             },
             {
@@ -330,6 +337,9 @@ has tokenFormCfg => sub ($self) {
     };
 };
 
+trm('male');
+trm('female');
+trm('other');
 
 has formCfg => sub ($self) {
     my $db = $self->db;
@@ -386,6 +396,7 @@ has formCfg => sub ($self) {
             key => 'part_sex',
             label => trm('Sex'),
             widget => 'selectBox',
+            reloadOnFormReset => false,
             set => {
                 %required,
                 %visibility 
@@ -404,7 +415,7 @@ has formCfg => sub ($self) {
                 return trm("Please decide on your gender")
                     unless $value;
                 return;
-            }
+           }
         },
         {
             key => 'part_yearofbirth',
@@ -429,6 +440,7 @@ has formCfg => sub ($self) {
             key => 'part_grop',
             label => trm('Group'),
             widget => 'selectBox',
+            reloadOnFormReset => false,
             cfg => {
                 structure => [
                     {
@@ -440,14 +452,14 @@ has formCfg => sub ($self) {
                 %visibility 
             }
         } ) : (),
-        # {
-        #     key => 'part_relay',
-        #     label => trm('Relay'),
-        #     widget => 'checkBox',
-        #     set => {
+        #{
+        #    key => 'part_relay',
+        #    label => trm('Relay'),
+        #    widget => 'checkBox',
+        #    set => {
         #         label => trm('Runnig as part of Relay with others.')
         #     }
-        # },
+        #},
         ($type eq 'enroll' or $type eq  'selfedit') ? (
         {
             key => 'part_mailinglist',
@@ -564,6 +576,7 @@ has formCfg => sub ($self) {
                 key => 'part_transport',
                 label => trm('Transport'),
                 widget => 'selectBox',
+                reloadOnFormReset => false,
                 set => {
                     %required,
                     %visibility, 
@@ -607,6 +620,8 @@ has formCfg => sub ($self) {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),
                 widget => 'selectBox',
+                reloadOnFormReset => false,
+                triggerFormReset => true,
                 set => {
                     $gotIv ? ( enabled => false ):(),
                     %visibility
@@ -628,10 +643,10 @@ has formCfg => sub ($self) {
                 set => {
                     readOnly => $gotIv ? true : false,
                     placeholder => "Maria Muster\nBeispielstrass 42\n3432 Example",
-                    %visibility
+                    %visibility,
+                    $self->shirtAddr ? ( %required ):()
                 },
                 validator => sub ($value,$fieldName,$form) {
-                    return if not $self->shirtAddr;
                     return trm("Please proved a shipping address.")
                         if $form->{part_shirt} and not $value;
                     return;

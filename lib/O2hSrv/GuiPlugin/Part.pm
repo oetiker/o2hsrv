@@ -218,7 +218,7 @@ has actionCfg => sub ($self) {
             key => 'add',
             popupTitle => trm('New Participant'),
             set => {
-                height => 650,
+                height => 850,
                 width => 550
             },
             backend => {
@@ -239,7 +239,7 @@ has actionCfg => sub ($self) {
                 enabled => false
             },
             set => {
-                height => 800,
+                height => 850,
                 width => 550
             },
             backend => {
