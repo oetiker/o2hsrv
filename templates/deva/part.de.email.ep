@@ -10,7 +10,10 @@ TN Nummer: <%= $part_id %>
 Vorname: <%= $part_given %>
 Name: <%= $part_family %>
 Jahrgang: <%= $part_yearofbirth %>
-Sex: <%= $sex_name %>
+Geschlecht: <%= $sex_name %>
+% if ($transport_name) {
+Fortbewegungsmittel: <%= $transport_name %>
+% }
 % if ($part_email) {
 E-Mail: <%= $part_email %>
 % }
@@ -22,7 +25,7 @@ Gruppe: <%= $grop_name %>
 % }
 Datum der Anmeldung: <%= $part_create_ts %>
 
-Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf https://devaverein.ch/de/walkfordeva-de/
+Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf https://www.o2h.ch/spon.de.html
 
 Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
 
@@ -38,8 +41,7 @@ Die Rechnung für das T-Shirt wurde mit E-Mail vom <%= $invo_create_ts %> zugest
 Die Anmeldung wurde von den <%= $enroller_email // $part_email %> erfasst.
 
 Freundliche Grüsse
-Deva Verein
-<%= $evnt_name %>
+OK <%= $evnt_name %>
 ----
 <!doctype html>
 <html>
@@ -73,9 +75,12 @@ tr:hover {background-color: #ddd;}
 <tr><td>TN Nummer:</td><td><%= $part_id %></td></tr>
 <tr><td>Name:</td><td><%= $part_given %> <%= $part_family %></td></tr>
 <tr><td>Jahrgang:</td><td> <%= $part_yearofbirth %></td></tr>
-<tr><td>Sex:</td><td><%= $sex_name %></td></tr>
+<tr><td>Geschlecht:</td><td><%= $sex_name %></td></tr>
 % if ($part_email) {
 <tr><td>E-Mail:</td><td><%= $part_email %></td></tr>
+% }
+% if ($transport_name) {
+<tr><td>Fortbewegungsmittel:</td><td><%= $transport_name %></td></tr>
 % }
 % if ($tracktok_tag) {
 <tr><td>TrackTok:</td><td><%= $tracktok_tag %></td></tr>
@@ -86,7 +91,7 @@ tr:hover {background-color: #ddd;}
 <tr><td>Datum:</td><td><%= $part_create_ts %></td></tr>
 </table>
 
-<p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://devaverein.ch/de/walkfordeva-de/">Tipps zusammengestellt</a>.</p>
+<p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://www.o2h.ch/spon.de.html">Tipps zusammengestellt</a>.</p>
 
 <p>Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
 
@@ -101,8 +106,7 @@ Die Rechnung für das T-Shirt haben wir dir mir mit der E-Mail vom <%= $invo_cre
 
 <p>Die Anmeldung wurde von <%= $enroller_email // $part_email %> erfasst.</p>
 
-<p>Freundliche Grüssse<br/>
-Deva Verein<br/>
-<%= $evnt_name %></p>
+<p>Freundliche Grüsse<br/>
+OK <%= $evnt_name %></p>
 </body>
 </html>

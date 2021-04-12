@@ -116,6 +116,7 @@ has database => sub ($self) {
     $database->sql->abstract(
         SQL::Abstract::Pg->new(name_sep => '.', quote_char => '"')
     );
+    $database->sql->db->query("PRAGMA foreign_keys = ON;");
     $database->sql->migrations
         ->name('O2hSrvBaseDB')
         ->from_data(__PACKAGE__,'appdb.sql')
@@ -162,15 +163,18 @@ sub startup ($self) {
             $args{ext} //='html';
             $args{lng} //= ( $c->userLang // 'de');
             $args{tag} //= $self->evntTag;
-            my $base = $args{tag}.'/'.$tmpl.'.'.$args{lng};
-            if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
-                return $base;
+            for my $lng ($args{lng},'de'){
+                my $base_tag = $args{tag}.'/'.$tmpl.'.'.$lng;
+                my $base = $tmpl.'.'.$lng;
+                if (-r $self->home->child('templates',$base_tag.'.'.$args{ext}.'.ep')) {
+                    return $base_tag;
+                }
+                if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.   ep')) {
+                    return $base;
+                }
             }
-            $args{lng} = 'de';
-            if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
-                return $base;
-            }
-            return $tmpl.'.'.$args{lng};
+            $self->log->error("Falling back to $tmpl.de");
+            return $tmpl.'.de';
         }
     );
     $self->plugin("OpenAPI" => {

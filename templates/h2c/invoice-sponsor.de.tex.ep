@@ -18,7 +18,7 @@
   Version=0200,
   creditor={Stiftung Horyzon\\\\4600 Olten\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
-  Account=CH6709000000603246305,
+  Account=CH1830000001603246305,
   Message=Sponsoring <%= $evnt %>,
   ReferenceType=QRR,
   Reference=<%= $ref %>,

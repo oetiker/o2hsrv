@@ -10,7 +10,7 @@ TN Nummer: <%= $part_id %>
 Vorname: <%= $part_given %>
 Name: <%= $part_family %>
 Jahrgang: <%= $part_yearofbirth %>
-Sex: <%= $sex_name %>
+Geschlecht: <%= $sex_name %>
 % if ($transport_name) {
 Fortbewegungsmittel: <%= $transport_name %>
 % }
@@ -75,7 +75,7 @@ tr:hover {background-color: #ddd;}
 <tr><td>TN Nummer:</td><td><%= $part_id %></td></tr>
 <tr><td>Name:</td><td><%= $part_given %> <%= $part_family %></td></tr>
 <tr><td>Jahrgang:</td><td> <%= $part_yearofbirth %></td></tr>
-<tr><td>Sex:</td><td><%= $sex_name %></td></tr>
+<tr><td>Geschlecht:</td><td><%= $sex_name %></td></tr>
 % if ($part_email) {
 <tr><td>E-Mail:</td><td><%= $part_email %></td></tr>
 % }

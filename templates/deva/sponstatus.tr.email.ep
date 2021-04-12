@@ -10,6 +10,10 @@ Sponsor Durumu <%= $spon->[0]->{spon_email} %>
 
 lehine <%= $sp->{part_id} %> - <%= $sp->{part_given} . ' ' .$sp->{part_family} %>
 
+% if ($sp->{transport_name}) {
+Kategorie: <%= $sp->{transport_name} %><
+% }
+
 % if ( $sp->{spon_fix} ) {
 <%= $sp->{spon_fix} %> CHF fiks miktar
 % }
@@ -69,6 +73,10 @@ tr:hover {background-color: #ddd;}
 
 % for my $sp (@$spon) {
 <h3><%= $sp->{part_id} %> - <%== $sp->{part_given} . ' ' .$sp->{part_family} %></h3>
+
+% if ($sp->{transport_name}) {
+<div>Kategorie: <%= $sp->{transport_name} %></div>
+% }
 
 <table>
 % if ( $sp->{spon_fix} ) {

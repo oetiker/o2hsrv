@@ -103,6 +103,8 @@ sub update ($self) {
         } qw(name pkm fix mailinglist postaladdress)
     };
 
+    $data->{spon_mailinglist} = $data->{spon_mailinglist} ? 1 : 0;
+    
     for my $f (qw(pkm fix)){
         $data->{"spon_$f"} =~ s/\s+//g;
         $data->{"spon_$f"} =~ s/[oO]/0/g;
@@ -160,7 +162,7 @@ SQL_END
         $self->sendSponsorStatus($spon_id);
         return $self->render(
             status=>200,
-            template => 'sponsorRefusal',
+            template => $self->lngTmpl('sponsorRefusal'),
         );
     }
     $self->db->update('spon',{

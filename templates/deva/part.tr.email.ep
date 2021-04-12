@@ -11,6 +11,9 @@ Isim: <%= $part_given %>
 Soyisim: <%= $part_family %>
 Doğum: <%= $part_yearofbirth %>
 Cinsiyet: <%= $sex_name %>
+% if ($transport_name) {
+Fortbewegungsmittel: <%= $transport_name %>
+% }
 % if ($part_email) {
 E-Posta: <%= $part_email %>
 % }
@@ -66,6 +69,9 @@ tr:hover {background-color: #ddd;}
 <tr><td>Soyisim:</td><td><%= $part_family %></td></tr>
 <tr><td>Doğum yılı:</td><td> <%= $part_yearofbirth %></td></tr>
 <tr><td>Cinsiyet:</td><td><%= $sex_name %></td></tr>
+% if ($transport_name) {
+<tr><td>Fortbewegungsmittel:</td><td><%= $transport_name %></td></tr>
+% }
 % if ($part_email) {
 <tr><td>E-Posta:</td><td><%= $part_email %></td></tr>
 % }

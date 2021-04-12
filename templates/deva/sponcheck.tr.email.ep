@@ -15,6 +15,11 @@ Hallo Merhaba <%= $spon_name // '' %>
    <%= $spon_pkm %> CHF / kilometre
 % }
 
+% if ($transport_name) {
+Fortbewegungsmittel: $transport_name
+% }
+
+
 Lütfen linke basarak onaylayın ya da miktarda değişiklik yapın:
 
 % } else {
@@ -50,6 +55,11 @@ Deva Derneği
    <li><%= $spon_pkm %>&thinsp;CHF / kilometre</li>
 % }
 </ul>
+
+% if ($transport_name) {
+<p>Fortbewegungsmittel: $transport_name</p>
+% }
+
 
 <p>Lütfen <a href='<%= "$url/yes" %>'>girişinizi açın</a> ve onaylayın ya da miktarda değişiklik yapın:</p>
 

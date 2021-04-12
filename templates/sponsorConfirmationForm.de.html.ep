@@ -7,7 +7,7 @@
 % if ($transport_name) {
     <%= $part_name %> nimmt in der Kategorie <%= $transport_name %> teil.
 % }
-    Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsoren-Liste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
+    Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsor*innenliste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
     </div>
 
         <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">
@@ -43,7 +43,7 @@
             <label class="uk-form-label">Mailingliste</label>
             <div class="uk-form-controls uk-grid-small" uk-grid>
                 <div class="uk-width-expand"><label>
-%= check_box 'spon_mailinglist' => 1, checked => ( $spon_mailinglist ? 1 : undef ), class => 'uk-checkbox';
+%= check_box 'spon_mailinglist' => 1, ( $spon_mailinglist ? (checked => 1 ): ()), class => 'uk-checkbox';
                 Bitte sendet mir weitere Informationen zu den Projekten
                 </label></div>
             </div>

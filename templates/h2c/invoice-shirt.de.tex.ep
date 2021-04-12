@@ -17,9 +17,9 @@
 \qrbillsetdata{
   Version=0200,
   creditor={Stiftung Horyzon\\\\4600 Olten\\CH},
-% my $porto = $part_shirt_address ? 5 : 0;
+% my $porto = 0;
   Amount=<%= sprintf("%0.2f",$shirt_price + $porto) %>,
-  Account=CH6709000000603246305,
+  Account=CH1830000001603246305,            
   Message=<%= $shirt_name %>,
   ReferenceType=QRR,
   Reference=<%= $ref %>,

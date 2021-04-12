@@ -3,7 +3,12 @@
     <div class="uk-text-lead uk-text-bold">Sponsor talebi <%= $part_name %></div>
     <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
     <div>
-    <b><%= $part_name %></b> adlı kişi <%= $evnt_date %> <%= $evnt_name %> etkinliğine katıldı. Siz de sponsor listesine eklendiniz. Aşağıdaki formdan detaylarınızı ayarlayabilirsiniz.
+    <b><%= $part_name %></b> adlı kişi <%= $evnt_date %> <%= $evnt_name %> etkinliğine katıldı.
+% if ($transport_name) {
+    <%= $part_name %> nimmt in der Kategorie <%= $transport_name %> teil.
+% }
+
+ Siz de sponsor listesine eklendiniz. Aşağıdaki formdan detaylarınızı ayarlayabilirsiniz.
     </div>
 
         <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">

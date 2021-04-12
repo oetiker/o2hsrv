@@ -15,6 +15,10 @@ Soeben hat <%= $part_name %> Sie als Sponsor für den <%= $evnt_name %> eingetra
     <%= $spon_pkm %> CHF pro Kilometer
 % }
 
+% if ($transport_name) {
+Fortbewegungsmittel: $transport_name
+% }
+
 Bitte öffnen Sie folgenden Link, um ihren Beitrag zu bestätigen und allenfalls zu bearbeiten.
 
 % } else {
@@ -50,17 +54,21 @@ OK <%= $evnt_name %>
 % }
 </ul>
 
+% if ($transport_name) {
+<p>Fortbewegungsmittel: $transport_name</p>
+% }
+
 <p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie Ihren Eintrag</a>, um Ihr Sponsoring zu bestätigen und allenfalls anzupassen.</p>
 
 % } else {
 
-<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um Ihren Sponsorenbeitrag für <%= $part_name %> zu erfassen.</p>
+<p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie ihren Eintrag</a>, um Ihren Sponsorenbeitrag zu erfassen.</p>
 
 % }
-
 <p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies  bitte auch wissen, indem Sie <a href='<%= "$url/no" %>'>hier</a> klicken.</p>
 
 <p>Wenn Sie nichts tun, gehen wir davon aus, dass das Sponsoring nicht mit Ihnen abgesprochen war und Sie werden nichts mehr von uns hören.</p>
+
 
 <p>Freundliche Grüsse<br/>
 OK <%= $evnt_name %></p>
