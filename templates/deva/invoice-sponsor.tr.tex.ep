@@ -8,7 +8,7 @@
         sep-iban=4,
         sep-reference=-5,
 ]{qrbill}
-\usepackage{qrcode}
+%# \usepackage{qrcode}
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
 \usepackage{booktabs}
 \pagestyle{empty}
@@ -80,18 +80,18 @@ Etkinlik hakkında bilgi almak için <%= $evnt_url %>.
 Türkiye'den ödemeler için\\\
 Yeşim Çetin - Ziraat / IBAN TR 7000 0100 0732 6147 3426 5001
 
-\vspace{2ex}
-Paypal ile ödemek için linke tıklayın\\\
-https://paypal.me/pools/c/8tddguBMg2
+%# \vspace{2ex}
+%# Paypal ile ödemek için linke tıklayın\\\
+%# https://paypal.me/pools/c/8tddguBMg2
 
-\setlength{\unitlength}{1mm}
-\begin{picture}(0,0)
-\put(0,0){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
-Twint'le ödemek için QR-Code:
-\end{flushleft}
-\end{footnotesize}
-\qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}}}
-\end{picture}
+%# \setlength{\unitlength}{1mm}
+%# \begin{picture}(0,0)
+%# \put(0,0){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
+
+%# \end{flushleft}
+%# \end{footnotesize}
+%# \qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}}}
+%# \end{picture}
 
 Desteklerinizden dolayı teşekkürler!
 

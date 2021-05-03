@@ -8,28 +8,25 @@
         sep-iban=4,
         sep-reference=-5,
 ]{qrbill}
+%# \usepackage{qrcode}
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
-\usepackage[ngerman]{babel}
 \usepackage{booktabs}
 \pagestyle{empty}
 \setlength{\TPHorizModule}{1mm}
 \TPVertModule=\TPHorizModule
 \qrbillsetdata{
   Version=0200,
-  creditor={Oltner 2-Stunden-Lauf\\\\4600 Olten\\CH},
+  creditor={Gemeinnütziger Verein DEVA\\c/o Yesim Cetin\\8304 Wallisellen\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
-  Account=CH1230000001460049484,
-  Message=Sponsoring <%= $evnt %>,
-  ReferenceType=QRR,
-  Reference=<%= $ref %>,
+  Account=CH2309000000605468785,
+  Message=WalkForDeva IV <%= $ivId %>,
+  ReferenceType=NON,
 }
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2ex}
 \begin{document}
 \qrbillfont
-Oltner 2-Stunden-Lauf\\\
-4600 Olten\\\
-anmeldung@o2h.ch
+Gemeinnütziger Verein DEVA\\c/o Yesim Cetin\\8304 Wallisellen\\info@devaverein.ch
 
 \vspace{2ex}
 \hspace*{0.6\textwidth}\begin{minipage}{0.4\textwidth}
@@ -39,13 +36,13 @@ anmeldung@o2h.ch
 \end{minipage}
 
 \vspace{2ex}
-Olten, <%= $date %>
+<%= $date %>
 
 \vspace{2ex}
 {\Large Sponsor-Rechnung <%= $ivId %>}
 
 \vspace{2ex}
-Sie haben 
+Sie haben
 % if (@$parts == 1) {
 einen Sponsoringbeitrag
 % } else {
@@ -58,7 +55,7 @@ Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
 \hspace*{1cm}\begin{tabular}{@{}l@{\quad}rcr@{}}
 % for my $p (@$parts) {
 <%= $p->{part_name} %> (<%= $p->{part_id} %>)
-& 
+&
   % if ($p->{pkm_chf} > 0) {
   <%= sprintf("%.2f",$p->{distance_km}) %>\,km
   $\times$ <%= sprintf("%.2f",$p->{pkm_chf}) %>\,CHF/km
@@ -68,7 +65,7 @@ Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
   % }
   &
   % if ($p->{pkm_chf}) {
-  $=$    
+  $=$
   % }
   &
   <%= sprintf("%.2f",$p->{distance_km}*$p->{pkm_chf}+$p->{fix_chf}) %>\,CHF
@@ -82,7 +79,23 @@ Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
 &&&<%= sprintf("%.2f",$amount) %>\,CHF\\ \cmidrule[1pt]{4-4}
 \end{tabular}
 
-\vspace{3ex}
+\vspace{2ex}
+Für Zahlungen aus der Türkei verwenden Sie bitte\\\
+Yeşim Çetin / IBAN TR 7000 0100 0732 6147 3426 5001
+
+%# \vspace{2ex}
+%# Für Zahlungen mit PayPal verwenden Sie bitte diesen Link:\\\
+%# https://paypal.me/pools/c/8tddguBMg2
+
+%# \setlength{\unitlength}{1mm}
+%# \begin{picture}(0,0)
+%# \put(0,10){\hspace*{13cm}\parbox{3cm}{\begin{footnotesize}\begin{flushleft}
+%# Für Zahlungen mit TWINT verwenden Sie folgenden QR-Code:
+%# \end{flushleft}
+%# \end{footnotesize}
+%# \qrcode[height=3cm]{02:7fc22ba07e114970b081910507c78046\#9b04bdcc82d36e8565297969791cb183a8cdcd13\#}}}
+%# \end{picture}
+
 Herzlichen Dank f\"ur die Unterst\"utzung.
 
 Zahlungsziel <%= $payGoal %>
@@ -90,12 +103,6 @@ Zahlungsziel <%= $payGoal %>
 \vspace{3ex}
 \begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
 \end{footnotesize}
-
-% if (@$parts > 5) {
-\vspace{3ex}
-Den Einahlungsschein finden Sie auf der nächsten Seite.
-\newpage
-% }
 
 \begin{textblock}{210}[0,0](0,192)
 \QRbill
