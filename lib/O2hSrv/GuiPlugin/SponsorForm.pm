@@ -29,8 +29,8 @@ has checkAccess => sub {
 };
 
 
-sub mailer ($self) {
-    O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
+sub mailer ($self,$evnt) {
+    O2hSrv::Model::Email->new( evnt=>$evnt,app=> $self->app, log=>$self->log );
 }
 
 =head1 METHODS
@@ -246,12 +246,12 @@ sub getAllFieldValues {
 
 sub sendVerificationMail ($self,$spon_id) {
     $self->log->debug("Sending mail for $spon_id");
-    my $data = $self->db->query(<<SQL_END,$spon_id)->hash;
+    my $data = $self->db->query(<<'SQL_END',$spon_id)->hash;
 SELECT
     spon_name,
     spon_lang,
     spon_email,
-    evnt_name,
+    evnt.*
     evnt_start_official_ts,
     spon_confirmed_ts,
     transport_name,
@@ -280,7 +280,7 @@ SQL_END
         . "/REST/v1/sc/${spon_id}/"
         . $self->sponToken($spon_id);
     # $self->log->debug(dumper $data);
-    $self->mailer->sendMail({
+    $self->mailer($data)->sendMail({
         to => $data->{spon_email},
         template => $self->controller->lngTmpl('sponcheck',ext=>'email',lng=>$data->{spon_lang}),
         args => $data

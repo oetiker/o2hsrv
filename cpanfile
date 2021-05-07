@@ -3,6 +3,7 @@ requires 'CallBackery', '>= 0.37.0';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';
+requires 'Email::Address';
 requires 'Mojolicious::Plugin::OpenAPI';
 requires 'YAML::XS';
 requires 'Crypt::Ed25519';

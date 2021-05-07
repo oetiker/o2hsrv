@@ -5,14 +5,13 @@ use Mojo::Util qw(dumper);
 use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
 use Time::Piece;
-use O2hSrv::Model::Email;
 
 has partId => sub ($self) {
     die "partId must be configured";
 };
 
 has args => sub ($self) {
-    my $rec = $self->db->query(<<SQL_END,$self->partId)->hash;
+    my $rec = $self->db->query(<<'SQL_END',$self->partId)->hash;
 SELECT
     part_id,
     part_given,

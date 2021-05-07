@@ -189,6 +189,43 @@ has formCfg => sub ($self) {
             },
         },
         {
+            key => 'evnt_lap_km',
+            label => trm('Lap Length (km)'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                $value =~ /^\d+(?:\.\d+)?$/ or return trm("Expected a number");
+                $value == 0 or return trm("Lap length too short");
+                return "";
+            },
+        },
+        {
+            key => 'evnt_smtp',
+            label => trm('SMTP Url'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                $value =~ m{^smtp://\S+$} or return trm("Expected an url");
+                return "";
+            },
+        },
+        {
+            key => 'evnt_bcc',
+            label => trm('BCC for Outgoing Mail'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                $value =~ m{^\S+\@\S+$} or return trm("Expected eMail Address");
+                return "";
+            },
+        },
+        {
+            key => 'evnt_from',
+            label => trm('From address for Outgoing Mail'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                $value =~ m{\S+\@\S+$} or return trm("Expected eMail Address");
+                return "";
+            },
+        },
+        {
             key => 'evnt_shirtaddr',
             label => trm('Require Address with Shirt Order'),
             widget => 'checkBox',
@@ -206,7 +243,7 @@ has actionCfg => sub ($self) {
         my $fieldMap = { map {
             "evnt_".$_ => $args->{"evnt_".$_}
             } qw(name url duration_s start_official_ts start_first_ts tag langs
-            start_last_ts kid_year localproject_percentage
+            start_last_ts kid_year localproject_percentage from bcc smtp
             grop_percentage shirtaddr lap_km)
         };
         if ($type eq 'add')  {

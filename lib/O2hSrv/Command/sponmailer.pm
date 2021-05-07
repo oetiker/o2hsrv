@@ -42,7 +42,7 @@ sub run ($self,@args) {
     my $ivs;
     if ($opt{reminder}){
         my $ivs = $self->db->query(<<SQL,$opt{reminder})->hashes
-        SELECT max(spon_id) AS spon_id
+        SELECT spon_id,evnt.*
         FROM spon
         JOIN part ON spon_part = part_id
         JOIN evnt ON part_evnt = evnt_id
@@ -51,21 +51,29 @@ sub run ($self,@args) {
         GROUP BY spon_invo
 SQL
         ->map( sub {
-          $self->sendInvoice($_->{spon_id},'spon-reminder');  
+          $self->sendInvoice($_->{spon_id},$_,'spon-reminder');  
         });
         exit 0;
     }
     if ($sponInvo) {
-        my $iv = $self->db->select('spon',undef,{
-            spon_invo => $sponInvo
-        },'spon_id')->hash or
-            die "Invoice $sponInvo does not exist!\n";
-        $self->app->log->debug(
-               "Mailing #$sponInvo => $iv->{spon_name} $iv->{spon_email}");
-            $self->sendInvoice($iv->{spon_id});
+        my $ivs = $self->db->query(<<SQL,$sponInvo)->hashes
+        SELECT spon_id,evnt.*
+        FROM spon
+        JOIN part ON spon_part = part_id
+        JOIN evnt ON part_evnt = evnt_id
+        WHERE spon_invo = ?
+        AND spon_invo NOT IN (SELECT camt54_invo FROM camt54)
+        GROUP BY spon_invo
+SQL
+        ->map( sub {
+          $self->app->log->debug(
+               "Mailing #$sponInvo => $_->{spon_name} $_->{spon_email}");
+          $self->sendInvoice($_->{spon_id},$_);  
+        });
+        exit 0;
     } else {
-       $self->db->query(<<SQL_END,time)->hashes
-SELECT spon.*
+       $self->db->query(<<'SQL_END',time)->hashes
+SELECT spon.*,evnt.*
 FROM spon
 JOIN part ON spon_part = part_id
 JOIN evnt ON part_evnt = evnt_id
@@ -81,17 +89,17 @@ SQL_END
                 spon_invo => { '!=' => undef},
                 spon_id => $_->{spon_id}}
             )->hash;
-            $self->sendInvoice($_->{spon_id});
+            $self->sendInvoice($_->{spon_id},$_);
         });
     }
 }
 
-sub mailer ($self) {
-    O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
+sub mailer ($self,$evnt) {
+    O2hSrv::Model::Email->new( evnt=>$evnt,app=> $self->app, log=>$self->log );
 }
 
 my $chf = 0;
-sub sendInvoice ($self,$sponId,$tmpl='spon') {
+sub sendInvoice ($self,$sponId,$evnt,$tmpl='spon') {
     my $db = $self->db;
     my $iv = O2hSrv::Model::InvoiceSponsor->new(
         app => $self->app,
@@ -122,7 +130,7 @@ sub sendInvoice ($self,$sponId,$tmpl='spon') {
             body => $pdf
         };
     #$self->log->debug(dumper $args) if $opt{verbose};
-    $self->mailer->sendMail({
+    $self->mailer($evnt)->sendMail({
         #to => 'tobi+spon@oetiker.ch',
         to => $args->{email},
         template => $self->app->lngTmpl($tmpl,

@@ -29,7 +29,7 @@ Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusam
 
 Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
 
-% if ($shirt_name) { # the slash on the next line is to drop the newline
+% if ($shirt_price) { # the slash on the next line is to drop the newline
 Du hast das T-Shirt "<%= $shirt_name %>" bestellt. \
 %   if (not $invo_create_ts) {
 Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.

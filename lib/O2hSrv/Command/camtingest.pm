@@ -27,8 +27,8 @@ has log => sub ($self) {
     $self->app->log;
 };
 
-sub mailer ($self) {
-    O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
+sub mailer ($self,$evnt) {
+    O2hSrv::Model::Email->new( evnt=>$evnt,app=> $self->app, log=>$self->log );
 }
 
 has cfg => sub ($self) {
@@ -90,7 +90,7 @@ SQL_END
             $self->log->error("SKIPPING No Invoice found for ".dumper($rec));
             next;
         }
-        $self->mailer->sendMail({
+        $self->mailer($data)->sendMail({
             to => $data->{enroller_email}
                  || $data->{part_email}
                  || $data->{spon_email},

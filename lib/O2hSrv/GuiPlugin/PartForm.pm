@@ -794,7 +794,7 @@ has actionCfg => sub {
                         part_hash => scrypt_hash($args->{pass1})
                     },{
                         part_email => lc($args->{email}),
-                        part_evnt => $self->app->evntId,
+                        part_evnt => $self->evntId,
                     });
                     die mkerror(3834,trm("Failed to update record"))
                             unless $db->query('SELECT changes() AS c')
@@ -829,7 +829,7 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} unless $id;
     return {} unless $self->user->may('admin') or $self->user->mayIEditPart($id);
     my $db = $self->db;
-    my $data = $db->query(<<'SQL_END',$id,$self->app->evntId)->hash;
+    my $data = $db->query(<<'SQL_END',$id,$self->evntId)->hash;
 SELECT
     part_id,
     part_given,
@@ -867,7 +867,8 @@ SQL_END
 }
 
 sub mailer ($self) {
-    O2hSrv::Model::Email->new( app=> $self->app, log=>$self->log );
+    my $evnt = $self->db->select('evnt',undef,{evnt_id => $self->evntId})->hash;
+    O2hSrv::Model::Email->new( evnt=>$evnt,app=> $self->app, log=>$self->log );
 }
 
 sub confirmMail ($self,$partId) {
@@ -879,6 +880,7 @@ SELECT
     pe.part_email AS enroller_email,
     invo_create_ts,
     shirt_name,
+    shirt_price,
     pp.part_id,
     pp.part_shirt_address,
     pp.part_given,
@@ -911,7 +913,7 @@ SQL_END
             ->strftime("%d.%m.%Y %H:%M") if $rec->{$key};
     }
     my @attachements;
-    if ($rec->{shirt_name} and not $rec->{invo_create_ts}){
+    if ($rec->{shirt_price} and not $rec->{invo_create_ts}){
         my $iv = O2hSrv::Model::InvoiceShirt->new(
           app => $self->app,
           log => $self->log,

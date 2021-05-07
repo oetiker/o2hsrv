@@ -5,7 +5,6 @@ use Mojo::Util qw(dumper);
 use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
 use Time::Piece;
-use O2hSrv::Model::Email;
 
 has 'template';
 

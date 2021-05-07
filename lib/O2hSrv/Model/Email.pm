@@ -5,8 +5,11 @@ use Email::MIME;
 use Email::Sender::Simple;
 use Mojo::Template;
 use Mojo::Util qw(dumper);
+use Mojo::URL;
 use CallBackery::Exception qw(mkerror);
 use CallBackery::Translate qw(trm);
+use Email::Sender::Transport::SMTP;
+use Email::Address;
 
 has app => sub {
     die "app property must be set";
@@ -26,8 +29,46 @@ has template => sub ($self) {
     );
 };
 
+has bcfg => sub ($self) {
+    $self->app->config->cfgHash->{BACKEND};
+};
+
+has evnt => sub ($self) {
+    {};
+};
+
+has smtp => sub ($self) {
+    $self->evnt->{evnt_smtp};
+};
+
+has bcc => sub ($self) {
+    $self->evnt->{evnt_bcc} || $self->bcfg->{bcc};
+};
+
+has envelope_from => sub ($self) {
+    $self->evnt->{evnt_from} || $self->bcfg->{envelope_from};
+};
+
+has sender_address => sub ($self) {
+    $self->evnt->{evnt_from} || $self->bcfg->{sender_address};
+};
+
 has mailTransport => sub ($self) {
-    $self->app->mailTransport;
+    my $mt = $self->app->mailTransport;
+    if (not $mt and $self->smtp) {
+        my $smtp = Mojo::URL->new($self->smtp);
+        $mt = Email::Sender::Transport::SMTP->new({
+            host => $smtp->host,
+            port => $smtp->port || 587,
+            ssl => 'starttls',
+            $smtp->username ? (
+                sasl_username => $smtp->username,
+                sasl_password => $smtp->password
+            ):()
+        });
+        $self->log->debug("Sending mail via ".$smtp->host);
+    }
+    return $mt;
 };
 
 sub getText ($self,$template,$args) {
@@ -63,16 +104,17 @@ sub getText ($self,$template,$args) {
 =cut
 
 sub sendMail ($self,$cfg) {
-
     my $in = $self->getText($cfg->{template},$cfg->{args});
-    my $bcfg = $self->app->config->cfgHash->{BACKEND};
-    my $from = $cfg->{from} // $bcfg->{sender_address};
+    my $from = $cfg->{from} || $self->sender_address;
     if ($ENV{OVERRIDE_TO}) {
         $self->log->info("Overriding $cfg->{to} with $ENV{OVERRIDE_TO}");
         $cfg->{to} = $ENV{OVERRIDE_TO};
     }
     my $to = $cfg->{to};
-    my @bcc = ($bcfg->{bcc} ? ($bcfg->{bcc}) : ());
+    my @bcc = map { $_->address } ($self->bcc ? (Email::Address->parse($self->bcc)) : ());
+    if ($cfg->{bcc}){
+        push @bcc, $cfg->{bcc};
+    }
     eval {
         my $msg = Email::MIME->create(
             header_str => [
@@ -120,15 +162,16 @@ sub sendMail ($self,$cfg) {
                 } @{$cfg->{attachements}//[]}
             ],
         );
+        my @froms = Email::Address->parse($self->envelope_from || $cfg->{from});
         my %MT = (
             to => [$to, @bcc],
-            from => $bcfg->{envFrom},
+            from => $froms[0]->address,
         );
         if ($self->mailTransport) {
             $MT{transport} = $self->mailTransport
         }
         Email::Sender::Simple->send($msg,\%MT);
-        $self->log->debug("Mail sent to $cfg->{to} ($in->{head}{Subject})");
+        $self->log->debug("Mail sent ".$froms[0]->address." to $cfg->{to} ($in->{head}{Subject})");
     };
     if ($@) {
         $self->log->warn($@);

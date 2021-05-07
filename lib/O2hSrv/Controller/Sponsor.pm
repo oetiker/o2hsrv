@@ -21,7 +21,7 @@ sub sponForm ($self) {
 has part => sub ($self) {
     my $pi = $self->param('partId');
     my $ei = $self->app->evntId;
-    my $rec = $self->db->query(<<SQL_END,$pi,$ei)->hash
+    my $rec = $self->db->query(<<'SQL_END',$pi,$ei)->hash
 SELECT
     part_id,
     part_given,
@@ -124,7 +124,7 @@ sub update ($self) {
 sub form ($self) {
     $self->openapi->valid_input or return;
     my $spon_id = $self->validate or return;
-    my $rec = $self->db->query(<<SQL_END,$spon_id)->hash;
+    my $rec = $self->db->query(<<'SQL_END',$spon_id)->hash;
 SELECT
     spon_name,
     spon_email,
@@ -201,7 +201,7 @@ sub sendSponsorStatus ($self,$spon_id) {
     my $spon_email = $self->db->select('spon','spon_email',{
         spon_id => $spon_id
     })->hash->{spon_email};
-    my $data = $self->db->select(\'spon join part on spon_part = part_id left join transport on part_transport = transport_id','spon.*,part_given,part_family,part_id',{
+    my $data = $self->db->select(\'spon join part on spon_part = part_id join evnt on part_evnt = event_id left join transport on part_transport = transport_id','spon.*,evnt.*,part_given,part_family,part_id',{
         spon_email => $spon_email,
         part_evnt => $self->app->evntId,
         -or => [
@@ -218,7 +218,7 @@ sub sendSponsorStatus ($self,$spon_id) {
         . "/REST/v1/sc/$row->{spon_id}/"
         . $self->sponForm->sponToken($row->{spon_id});
     }
-    $self->sponForm->mailer->sendMail({
+    $self->sponForm->mailer($data->[0])->sendMail({
         to => $spon_email,
         template => $self->lngTmpl('sponstatus',
             ext=>'email',lng=>$data->[0]{spon_lang}

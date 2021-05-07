@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-06 18:11+0200\n"
+"POT-Creation-Date: 2021-05-07 15:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -110,7 +110,7 @@ msgid "Create Admin Account"
 msgstr "Créer un compte admin"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:233 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:270 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:816 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:102
@@ -297,7 +297,7 @@ msgstr ""
 msgid "Lap Length"
 msgstr "Longueur de tour"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:147 lib/O2hSrv/GuiPlugin/EvntForm.pm:234
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:147 lib/O2hSrv/GuiPlugin/EvntForm.pm:271
 msgid "Add Event"
 msgstr "Ajouter un événement"
 
@@ -364,7 +364,7 @@ msgid "Percentage for Local Project"
 msgstr "Part pour les projets Horyzon"
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:163 lib/O2hSrv/GuiPlugin/EvntForm.pm:176
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:186
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:186 lib/O2hSrv/GuiPlugin/EvntForm.pm:196
 msgid "Expected a number"
 msgstr "Nombre prévu"
 
@@ -372,19 +372,39 @@ msgstr "Nombre prévu"
 msgid "Can't have over 100%"
 msgstr "Ne peut être supérieure à 100%."
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:183
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:183 lib/O2hSrv/GuiPlugin/EvntForm.pm:193
 msgid "Lap Length (km)"
 msgstr "longueur de tour (km)"
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:187
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:187 lib/O2hSrv/GuiPlugin/EvntForm.pm:197
 msgid "Lap length too short"
 msgstr "Longueur de tour trop courte"
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:193
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:203
+msgid "SMTP Url"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:206
+msgid "Expected an url"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:212
+msgid "BCC for Outgoing Mail"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:215 lib/O2hSrv/GuiPlugin/EvntForm.pm:224
+msgid "Expected eMail Address"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:221
+msgid "From address for Outgoing Mail"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:230
 msgid "Require Address with Shirt Order"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:220 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:257 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:716 lib/O2hSrv/GuiPlugin/PartForm.pm:799
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
@@ -1139,12 +1159,12 @@ msgstr ""
 msgid "Add Transport"
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:135
+#: lib/O2hSrv/Model/Email.pm:178
 msgid "Failed to send mail to %1"
 msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:103
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:106
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:102
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:105
 msgid "%d.%m.%Y"
 msgstr ""
 

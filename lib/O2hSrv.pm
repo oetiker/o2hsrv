@@ -76,7 +76,7 @@ has config => sub ($self) {
     $s->{properties}{bcc} = {
         type => 'string'
     };
-    $s->{properties}{envFrom} = {
+    $s->{properties}{envelope_from} = {
         type => 'string'
     };
     $s->{properties}{latex} = {
@@ -493,3 +493,10 @@ ALTER TABLE evnt ADD evnt_shirtaddr BOOLEAN NOT NULL DEFAULT true;
 -- 10 up
 
 INSERT INTO sex (sex_name) VALUES ('other');
+
+-- 11 up
+
+ALTER TABLE evnt ADD evnt_smtp TEXT;
+ALTER TABLE evnt ADD evnt_bcc TEXT;
+ALTER TABLE evnt ADD evnt_from TEXT;
+
