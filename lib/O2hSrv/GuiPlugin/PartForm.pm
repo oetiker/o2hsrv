@@ -154,9 +154,9 @@ has groupList => sub ($self) {
 trm('Reset Password');
 
 has formData => sub ($self) {
-    my $args = $self->args // {};
-    $args->{currentFormData} //
-        $args->{formData} // {};
+    my $args = $self->args || {};
+    $args->{currentFormData} ||
+        $args->{formData} || {};
 };
 
 has tokenFormCfg => sub ($self) {
@@ -757,8 +757,7 @@ has actionCfg => sub {
                 }
             }
         }):(),
-        ($type eq 'pwreset' or $type eq 'enroll') ? (
-                 {
+        ($type eq 'pwreset' or $type eq 'enroll') ? ({
             label => trm('Request Token'),
             action => 'submit',
             key => 'sendToken',
@@ -769,6 +768,8 @@ has actionCfg => sub {
                     args => {
                         token => $self->getToken(lc($args->{email})),
                         email => lc($args->{email}),
+                        app => $type eq 'pwreset' ? 'passwortreset' : 'registration',
+                        url => $self->app->config->cfgHash->{BACKEND}{base_url}
                     }
                 });
                 return {
@@ -828,7 +829,7 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} unless $id;
     return {} unless $self->user->may('admin') or $self->user->mayIEditPart($id);
     my $db = $self->db;
-    my $data = $db->query(<<SQL_END,$id,$self->app->evntId)->hash;
+    my $data = $db->query(<<'SQL_END',$id,$self->app->evntId)->hash;
 SELECT
     part_id,
     part_given,
@@ -871,7 +872,7 @@ sub mailer ($self) {
 
 sub confirmMail ($self,$partId) {
     my $db = $self->db;
-    my $rec = $db->query(<<SQL_END,$partId)->hash;
+    my $rec = $db->query(<<'SQL_END',$partId)->hash;
 SELECT
     pe.part_given AS enroller_given,
     pe.part_family AS enroller_family,

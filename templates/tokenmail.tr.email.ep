@@ -4,6 +4,10 @@ Merhaba <%= $email %>
 
 E-posta adresinizi onaylamak için kullanacağınız PIN: <%= $token %>
 
+Doğrudan bu bağlantı üzerinden de devam edebilirsiniz:
+
+  %= $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=tr;cleanup=1'
+
 Sevgiler
 Deva Derneği
 ----
@@ -11,7 +15,9 @@ Deva Derneği
 <html>
 <body>
 <p>Merhaba <%= $email %></p>
-<p>E-posta adresinizi onaylamak için kullanacağınız PIN: <b><code><%= $token %></code></b></p>
+<p>E-posta adresinizi onaylamak için kullanacağınız PIN: <b><a href="<%= 
+    $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=tr;cleanup=1' 
+%>"><code><%= $token %></code></a></b></p>
 
 <p>Sevgiler<br/>
 Deva Derneği</p>

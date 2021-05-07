@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-03-18 11:33+0100\n"
+"POT-Creation-Date: 2021-05-06 18:11+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:445
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:478
 msgid "Wrong password!"
 msgstr "Falsches Passwort!"
 
@@ -39,11 +39,11 @@ msgstr "Upload fehlt"
 msgid "Data Decoding Problem %1"
 msgstr "Dekodierungsproblem %1"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:81
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:82
 msgid "cardCfg must be defined in child plugin class"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:130
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:137
 msgid "sorry, don't know the field you are talking about"
 msgstr "Das gewählte Feld ist unbekannt."
 
@@ -109,7 +109,7 @@ msgstr "Admin-Konto erzeugen"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:233 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:815 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:816 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:102
 msgid "Save Changes"
@@ -383,7 +383,7 @@ msgid "Require Address with Shirt Order"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:220 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:716 lib/O2hSrv/GuiPlugin/PartForm.pm:798
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:716 lib/O2hSrv/GuiPlugin/PartForm.pm:799
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
@@ -561,7 +561,6 @@ msgid "Shirt"
 msgstr "T-Shirt"
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:178
-#, fuzzy
 msgid "Shirt Address"
 msgstr "Zustelladresse T-Shirt"
 
@@ -882,31 +881,31 @@ msgstr "Sponsorenliste"
 msgid "Close"
 msgstr "Schliessen"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
 msgid "Request Token"
 msgstr "PIN senden"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:776
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
 msgid "Token sent"
 msgstr "PIN gesendet"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
 msgid "The token has been sent to your Mailbox."
 msgstr "Der PIN wurde an deine E-Mail-Adresse gesendet."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:782
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:783
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:787
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:788
 msgid "%1 is required"
 msgstr "%1 ist erforderlich"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:805
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:806
 msgid "Failed to update password for %1"
 msgstr "Passwort für %1 konnte nicht gesetzt werden."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:816
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:817
 msgid "Enroll Participant"
 msgstr "Anmeldung speichern"
 

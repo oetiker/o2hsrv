@@ -1,0 +1,39 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the o2hsrv package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: o2hsrv 0.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2020-12-27 20:57+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:300
+msgid "PartForm T-Shirt Order Note"
+msgstr ""
+"Wenn du einen Deva-Turnsack möchtest, fülle bitte die untenstehenden Felder aus. Nur in der Schweiz erhältlich."
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:178
+msgid "Shirt Address"
+msgstr "Zustelladresse"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:602
+msgid "Lauf T-Shirt Order"
+msgstr "Bestellung Deva-Turnsack"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:612 lib/O2hSrv/GuiPlugin/PartForm.pm:621
+msgid "Shirt Size"
+msgstr "Deva-Turnsack"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:633
+msgid "I need no Shirt"
+msgstr "Ich bestelle keinen Deva-Turnsack"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-04-07 22:13+0200\n"
+"POT-Creation-Date: 2021-05-06 18:11+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:445
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:478
 msgid "Wrong password!"
 msgstr "Mauvais mot de passe !"
 
@@ -40,11 +40,11 @@ msgstr "Téléchargement manquant"
 msgid "Data Decoding Problem %1"
 msgstr "Problème de décodage 1%"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:81
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:82
 msgid "cardCfg must be defined in child plugin class"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:130
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:137
 msgid "sorry, don't know the field you are talking about"
 msgstr "Le champ sélectionné est inconnu."
 
@@ -111,7 +111,7 @@ msgstr "Créer un compte admin"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:233 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:815 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:816 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:102
 msgid "Save Changes"
@@ -385,7 +385,7 @@ msgid "Require Address with Shirt Order"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:220 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:716 lib/O2hSrv/GuiPlugin/PartForm.pm:798
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:716 lib/O2hSrv/GuiPlugin/PartForm.pm:799
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
 msgstr "L'entrée n'a pas pu être mise à jour."
@@ -875,31 +875,31 @@ msgstr "Liste des sponsors"
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
 msgid "Request Token"
 msgstr "Envoyer le code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:776
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
 msgid "Token sent"
 msgstr "Envoi du code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
 msgid "The token has been sent to your Mailbox."
 msgstr "Le code PIN a été envoyé à votre adresse électronique."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:782
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:783
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:787
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:788
 msgid "%1 is required"
 msgstr "%1 est nécessaire"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:805
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:806
 msgid "Failed to update password for %1"
 msgstr "Le mot de passe pour %1 n'a pas pu être défini."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:816
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:817
 msgid "Enroll Participant"
 msgstr "Sauvegarder l'enregistrement"
 
@@ -1148,13 +1148,13 @@ msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Set New Password"
-#~ msgstr "Définir le mot de passe"
-
-#~ msgid "Create New Account"
-#~ msgstr "Sauvegarder l'enregistrement"
-
 #~ msgid "Neues Konto erstellen"
 #~ msgstr ""
 #~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
 #~ "b>"
+
+#~ msgid "Create New Account"
+#~ msgstr "Sauvegarder l'enregistrement"
+
+#~ msgid "Set New Password"
+#~ msgstr "Définir le mot de passe"

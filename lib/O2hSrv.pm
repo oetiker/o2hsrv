@@ -100,8 +100,10 @@ has evntId => sub ($self) {
 
 has evntTag => sub ($self) {
     $self->log->debug($self->evntId);
-    $self->database->sql->db->select('evnt','evnt_tag',{
-        evnt_id => int($self->evntId)})->hash->{evnt_tag};
+    eval {
+        $self->database->sql->db->select('evnt','evnt_tag',{
+            evnt_id => int($self->evntId)})->hash->{evnt_tag}
+    } or "non-existatant-event-".$self->evntId;
 };
 
 has evntLangs => sub ($self) {

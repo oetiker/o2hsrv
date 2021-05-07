@@ -50,10 +50,10 @@ DISTRIBUTIONS
       Term::ReadKey 0
       strict 0
       warnings 0
-  CallBackery-0.35.7
-    pathname: O/OE/OETIKER/CallBackery-0.35.7.tar.gz
+  CallBackery-0.37.0
+    pathname: O/OE/OETIKER/CallBackery-0.37.0.tar.gz
     provides:
-      CallBackery 0.035007
+      CallBackery 0.037000
       CallBackery::Config undef
       CallBackery::Controller::RpcService undef
       CallBackery::Database undef
@@ -76,8 +76,8 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       JSON::Validator 0
       Locale::PO 0.27
-      Mojolicious 8.26
-      Mojolicious::Plugin::Qooxdoo v1.0.9
+      Mojolicious 9.12
+      Mojolicious::Plugin::Qooxdoo v1.0.11
       Text::CSV 0
       YAML::XS 0
       perl 5.022000
@@ -865,10 +865,10 @@ DISTRIBUTIONS
       Mozilla::CA 0
       Net::SSLeay 1.46
       Scalar::Util 0
-  JSON-Validator-4.14
-    pathname: J/JH/JHTHORSEN/JSON-Validator-4.14.tar.gz
+  JSON-Validator-4.17
+    pathname: J/JH/JHTHORSEN/JSON-Validator-4.17.tar.gz
     provides:
-      JSON::Validator 4.14
+      JSON::Validator 4.17
       JSON::Validator::Error undef
       JSON::Validator::Formats undef
       JSON::Validator::Joi undef
@@ -1145,8 +1145,8 @@ DISTRIBUTIONS
       URI::db 0.15
       URI::file 4.21
       perl 5.010001
-  Mojolicious-9.02
-    pathname: S/SR/SRI/Mojolicious-9.02.tar.gz
+  Mojolicious-9.17
+    pathname: S/SR/SRI/Mojolicious-9.17.tar.gz
     provides:
       Mojo undef
       Mojo::Asset undef
@@ -1214,7 +1214,7 @@ DISTRIBUTIONS
       Mojo::UserAgent::Transactor undef
       Mojo::Util undef
       Mojo::WebSocket undef
-      Mojolicious 9.02
+      Mojolicious 9.17
       Mojolicious::Command undef
       Mojolicious::Command::Author::cpanify undef
       Mojolicious::Command::Author::generate undef
@@ -1263,23 +1263,23 @@ DISTRIBUTIONS
       IO::Socket::IP 0.37
       Sub::Util 1.41
       perl 5.016
-  Mojolicious-Plugin-OpenAPI-4.00
-    pathname: J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-4.00.tar.gz
+  Mojolicious-Plugin-OpenAPI-4.03
+    pathname: J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-4.03.tar.gz
     provides:
-      Mojolicious::Plugin::OpenAPI 4.00
+      Mojolicious::Plugin::OpenAPI 4.03
       Mojolicious::Plugin::OpenAPI::Cors undef
       Mojolicious::Plugin::OpenAPI::Parameters undef
       Mojolicious::Plugin::OpenAPI::Security undef
       Mojolicious::Plugin::OpenAPI::SpecRenderer undef
     requirements:
       ExtUtils::MakeMaker 0
-      JSON::Validator 4.13
+      JSON::Validator 4.17
       Mojolicious 9.00
-  Mojolicious-Plugin-Qooxdoo-1.0.10
-    pathname: O/OE/OETIKER/Mojolicious-Plugin-Qooxdoo-1.0.10.tar.gz
+  Mojolicious-Plugin-Qooxdoo-1.0.11
+    pathname: O/OE/OETIKER/Mojolicious-Plugin-Qooxdoo-1.0.11.tar.gz
     provides:
-      Mojolicious::Plugin::Qooxdoo 1.000010
-      Mojolicious::Plugin::Qooxdoo::JsonRpcController 1.000009
+      Mojolicious::Plugin::Qooxdoo 1.000011
+      Mojolicious::Plugin::Qooxdoo::JsonRpcController 1.000011
     requirements:
       CPAN::Uploader 0
       ExtUtils::MakeMaker 0

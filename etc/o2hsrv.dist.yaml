@@ -5,7 +5,7 @@ BACKEND:
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
   sesame_pass: xxxx
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
-  evnt_id: 5
+  evnt_id: 1
   sender_address: anmeldung@o2h.ch
   base_url: http://localhost:3626
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
