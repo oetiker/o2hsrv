@@ -1,0 +1,32 @@
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
+msgid "Invalid token"
+msgstr "Geçersiz Code"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:233
+msgid ""
+"Before setting your new password, you must validate your email address, "
+"enter the address and then press the [Request Token] button. Now check in "
+"your mailbox for an email with your token and enter this value into the "
+"Token field."
+msgstr ""
+"E-posta adresinizi girin ve [Code Gönder] ile bir Code isteyin. Code'i e-posta "
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:280
+msgid "Validation Token"
+msgstr "Code"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:286
+msgid "the token is in your mailbox"
+msgstr "Code e-posta kutunuzda"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
+msgid "Request Token"
+msgstr "Code Gönder"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+msgid "Token sent"
+msgstr "Code gönderildi"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
+msgid "The token has been sent to your Mailbox."
+msgstr "Code, e-posta adresinize gönderildi."

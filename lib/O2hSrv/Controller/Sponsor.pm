@@ -198,12 +198,12 @@ sub validate ($self) {
 }
 
 sub sendSponsorStatus ($self,$spon_id) {
-    my $spon_email = $self->db->select('spon','spon_email',{
+    my $spon = $self->db->select(\'spon join part on spon_part = part_id','spon_email,part_evnt',{
         spon_id => $spon_id
-    })->hash->{spon_email};
-    my $data = $self->db->select(\'spon join part on spon_part = part_id join evnt on part_evnt = event_id left join transport on part_transport = transport_id','spon.*,evnt.*,part_given,part_family,part_id',{
-        spon_email => $spon_email,
-        part_evnt => $self->app->evntId,
+    })->hash;
+    my $data = $self->db->select(\'spon join part on spon_part = part_id join evnt on part_evnt = evnt_id left join transport on part_transport = transport_id','spon.*,evnt.*,part_given,part_family,part_id',{
+        spon_email => $spon->{spon_email},
+        part_evnt => $spon->{part_evnt},
         -or => [
             spon_fix => { '!=' => undef},
             spon_pkm => { '!=' => undef},
@@ -218,8 +218,9 @@ sub sendSponsorStatus ($self,$spon_id) {
         . "/REST/v1/sc/$row->{spon_id}/"
         . $self->sponForm->sponToken($row->{spon_id});
     }
-    $self->sponForm->mailer($data->[0])->sendMail({
-        to => $spon_email,
+    if ($data->[0]){
+      $self->sponForm->mailer($data->[0])->sendMail({
+        to => $spon->{spon_email},
         template => $self->lngTmpl('sponstatus',
             ext=>'email',lng=>$data->[0]{spon_lang}
         ),
@@ -229,6 +230,7 @@ sub sendSponsorStatus ($self,$spon_id) {
                 evnt_id => $self->app->evntId
             })->hash,
         }
-    });
+      });
+    }
 }
 1;

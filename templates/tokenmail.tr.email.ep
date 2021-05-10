@@ -15,7 +15,7 @@ Deva Derneği
 <html>
 <body>
 <p>Merhaba <%= $email %></p>
-<p>E-posta adresinizi onaylamak için kullanacağınız PIN: <b><a href="<%= 
+<p>Mail adresinizi onaylamak için Link’e basınız: <b><a href="<%= 
     $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=tr;cleanup=1' 
 %>"><code><%= $token %></code></a></b></p>
 

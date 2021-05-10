@@ -251,7 +251,7 @@ SELECT
     spon_name,
     spon_lang,
     spon_email,
-    evnt.*
+    evnt.*,
     evnt_start_official_ts,
     spon_confirmed_ts,
     transport_name,

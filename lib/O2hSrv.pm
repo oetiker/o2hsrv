@@ -482,7 +482,7 @@ ALTER TABLE part ADD part_transport INTEGER REFERENCES transport(transport_id);
 
 CREATE TABLE transport (
     transport_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    transport_evnt INTEGER NOT NULL REFERENCES evnt(event_id),
+    transport_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
     transport_name TEXT NOT NULL
 );
 
@@ -500,3 +500,6 @@ ALTER TABLE evnt ADD evnt_smtp TEXT;
 ALTER TABLE evnt ADD evnt_bcc TEXT;
 ALTER TABLE evnt ADD evnt_from TEXT;
 
+-- 12 up
+
+ALTER TABLE evnt ADD evnt_hide_token BOOLEAN NOT NULL DEFAULT false;

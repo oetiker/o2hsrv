@@ -11,7 +11,7 @@ sub db ($c) {
 
 sub shirtList ($c) {
     my $ev = $c->app->evntId;
-    my $shirts = $c->db->query(<<SQL_END,$ev)->hashes->to_array;
+    my $shirts = $c->db->query(<<'SQL_END',$ev)->hashes->to_array;
 SELECT COUNT(*) AS count,
     shirt_name AS model
 FROM part
@@ -32,7 +32,7 @@ SQL_END
 
 sub shirtListPlus ($c) {
     my $ev = $c->app->evntId;
-    my $shirts = $c->db->query(<<SQL_END,$ev)->hashes->to_array;
+    my $shirts = $c->db->query(<<'SQL_END',$ev)->hashes->to_array;
 SELECT pp.part_id,
        pp.part_given,
        pp.part_family,
@@ -71,7 +71,7 @@ sub trackTokDump ($self) {
     $self->openapi->valid_input or return;
     my $tag = $self->param('tag');
     my $ev = $self->app->evntId;
-    my $tracks = $self->db->query(<<SQL_END,$tag,$ev)->hashes->to_array;
+    my $tracks = $self->db->query(<<'SQL_END',$tag,$ev)->hashes->to_array;
 SELECT track.*
 FROM track JOIN tracktok ON track_tracktok = tracktok_id
 WHERE tracktok_tag = ? AND track_evnt = CAST(? AS INTEGER)
@@ -107,10 +107,10 @@ sub partList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(part_id part_given part_family part_email part_publish part_mailinglist part_enroller partview_distance_km partview_spon_chf);
+    my @cols = qw(part_id part_given part_family part_email part_publish part_create_ts part_mailinglist part_enroller partview_distance_km partview_spon_chf);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
-SELECT $cols from partview where part_evnt = ? order by part_id;
+    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
+SELECT part_id, part_given, part_family, part_email, part_publish, strftime('%Y-%m-%d %H:%M:%S',part_create_ts,'unixepoch') AS part_create_ts, part_mailinglist, part_enroller, partview_distance_km, partview_spon_chf from partview where part_evnt = ? order by part_id;
 SQL_END
     my $all = '';
     for my $row (@$data){
@@ -130,7 +130,7 @@ sub sponList ($c) {
     my $db = $c->db;
     my @cols = qw(spon_invo spon_name spon_email invo_create_ts invo_amount camt54_amount camt54_booking_ts);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
+    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
 SELECT distinct $cols 
    from spon
    join part on spon_part = part_id
@@ -162,7 +162,7 @@ sub gropList ($c) {
     my $db = $c->db;
     my @cols = qw(name contact iban address expected received);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<SQL_END,$ev)->hashes->to_array;
+    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
 SELECT distinct $cols 
     grop_name AS name,
     gb.part_first || ' ' || gb.part_last || ' <' || gb.part_email || '>' AS contact,
@@ -215,7 +215,7 @@ sub webResults ($c) {
    
     $webResultsCache{ts} = $now;
     $c->render(openapi => $webResultsCache{data} = {
-        results => $db->query(<<SQL_END,$now,$ev,$ev,$ev)->hashes->to_array,
+        results => $db->query(<<'SQL_END',$now,$ev,$ev,$ev)->hashes->to_array,
 SELECT part_given || ' ' || part_family AS name,
        grop_name AS grop,
        printf('%.1f',partview_distance_km) AS dist,
@@ -261,7 +261,7 @@ sub webData ($c) {
     my $db = $c->db;
     $webDataCache{ts} = $now;
     $c->render(openapi=>$webDataCache{data}={
-        part => $db->query(<<SQL_END,$ev)->hashes->to_array,
+        part => $db->query(<<'SQL_END',$ev)->hashes->to_array,
 SELECT
     part_given AS given,
     part_family AS family,

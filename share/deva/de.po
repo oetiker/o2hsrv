@@ -20,7 +20,7 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:300
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
-"Wenn du einen Deva-Turnsack möchtest, fülle bitte die untenstehenden Felder aus. Nur in der Schweiz erhältlich."
+"Wenn du einen kostenlosen Deva-Turnsack möchtest, fülle bitte die untenstehenden Felder aus. Nur in der Schweiz erhältlich."
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:178
 msgid "Shirt Address"
@@ -37,3 +37,44 @@ msgstr "Deva-Turnsack"
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:633
 msgid "I need no Shirt"
 msgstr "Ich bestelle keinen Deva-Turnsack"
+
+#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:475
+msgid "Public"
+msgstr "Resultate"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:478
+msgid "Please publish my results."
+msgstr "Bitte publiziert meine Resultate auf Deva Webseite."
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
+msgid "Invalid token"
+msgstr "Code ungültig"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:233
+msgid ""
+"Before setting your new password, you must validate your email address, "
+"enter the address and then press the [Request Token] button. Now check in "
+"your mailbox for an email with your token and enter this value into the "
+"Token field."
+msgstr ""
+"Gib deine E-Mail-Adresse ein und fordere mit [Code senden] einen Code an. Du  "
+"findest den Code in deiner Mailbox."
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:280
+msgid "Validation Token"
+msgstr "Code"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:286
+msgid "the token is in your mailbox"
+msgstr "Der Code ist in deiner Mailbox"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
+msgid "Request Token"
+msgstr "Code senden"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+msgid "Token sent"
+msgstr "Code gesendet"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
+msgid "The token has been sent to your Mailbox."
+msgstr "Der Code wurde an deine E-Mail-Adresse gesendet."

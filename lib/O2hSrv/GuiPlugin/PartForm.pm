@@ -137,6 +137,12 @@ has transportList => sub ($self) {
     )->hashes;
 };
 
+has hideToken => sub ($self) {
+    $self->db->select('evnt','evnt_hide_token',{
+        evnt_id => $self->evntId
+    })->hash->{evnt_hide_token}
+};
+
 has groupList => sub ($self) {
     $self->db->select(
         'grop',[\"grop_id AS key",\"grop_name AS title"],{
@@ -282,7 +288,7 @@ has tokenFormCfg => sub ($self) {
                 triggerFormReset => true,
                 autocomplete => 'off',
                 set => {
-                    visibility => $tokenOk ? 'excluded' : 'visible',
+                    visibility => ($tokenOk or $self->hideToken) ? 'excluded' : 'visible',
                     placeholder => trm('the token is in your mailbox'),
                     nativeContextMenu => true,
                     liveUpdateOnRxMatch => '^\S{9}$'

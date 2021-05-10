@@ -226,6 +226,11 @@ has formCfg => sub ($self) {
             },
         },
         {
+            key => 'evnt_hide_token',
+            label => trm('Hide Token Entry Field'),
+            widget => 'checkBox',
+        },
+        {
             key => 'evnt_shirtaddr',
             label => trm('Require Address with Shirt Order'),
             widget => 'checkBox',
@@ -244,7 +249,7 @@ has actionCfg => sub ($self) {
             "evnt_".$_ => $args->{"evnt_".$_}
             } qw(name url duration_s start_official_ts start_first_ts tag langs
             start_last_ts kid_year localproject_percentage from bcc smtp
-            grop_percentage shirtaddr lap_km)
+            grop_percentage shirtaddr lap_km hide_token)
         };
         if ($type eq 'add')  {
             $metaInfo{recId} = $self->db->insert('evnt',$fieldMap)->last_insert_id;

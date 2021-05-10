@@ -19,7 +19,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:300
 msgid "PartForm T-Shirt Order Note"
-msgstr "Deva çantası istiyorsanız, lütfen alttaki formu doldurunuz. Sadece İsviçre'de mevcuttur."
+msgstr "Ücretsiz Deva çantası istiyorsanız, lütfen alttaki formu doldurunuz. Sadece İsviçre'de mevcuttur."
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:178
 msgid "Shirt Address"
@@ -27,12 +27,56 @@ msgstr "Teslimat adresi "
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:602
 msgid "Lauf T-Shirt Order"
-msgstr "Deva spor salonu çuvalı sipariş edin"
+msgstr "Deva spor çantası sipariş edin"
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:612 lib/O2hSrv/GuiPlugin/PartForm.pm:621
 msgid "Shirt Size"
-msgstr "Deva spor salonu çuval "
+msgstr "Deva çantası"
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:633
 msgid "I need no Shirt"
-msgstr "Deva spor çantası sipariş etmiyorum "
+msgstr "Deva çantası istemiyorum"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:633
+msgid "Deva-Turnsack (nur in der Schweiz erhältlich)"
+msgstr "Deva çantası istiyorum"
+
+#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:475
+msgid "Public"
+msgstr "Sonuçlarım"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:478
+msgid "Please publish my results."
+msgstr "Lütfen sonuçlarım Deva Web sayfasinda açıklansın"
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
+msgid "Invalid token"
+msgstr "Geçersiz Code"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:233
+msgid ""
+"Before setting your new password, you must validate your email address, "
+"enter the address and then press the [Request Token] button. Now check in "
+"your mailbox for an email with your token and enter this value into the "
+"Token field."
+msgstr ""
+"E-posta adresinizi girin ve [Code Gönder] ile bir Code isteyin. Code'i e-posta "
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:280
+msgid "Validation Token"
+msgstr "Code"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:286
+msgid "the token is in your mailbox"
+msgstr "Code e-posta kutunuzda"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
+msgid "Request Token"
+msgstr "Code Gönder"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+msgid "Token sent"
+msgstr "Code gönderildi"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
+msgid "The token has been sent to your Mailbox."
+msgstr "Code, e-posta adresinize gönderildi."
