@@ -91,12 +91,7 @@ tr:hover {background-color: #ddd;}
 <p>Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
 
 % if ($shirt_name) {
-<p>Du hast das T-Shirt "<%= $shirt_name %>" bestellt.
-%   if (not $invo_create_ts) {
-Die Rechung für das T-Shirt befindet sich im Anhang. Bitte bezahle sie umgehend, damit wir den Druck in Auftrag geben können.</p>
-%   } else {
-Die Rechnung für das T-Shirt haben wir dir mir mit der E-Mail vom <%= $invo_create_ts %> zugestellt.</p>
-%   }
+<p>Du hast ein "<%= $shirt_name %>" bestellt.</p>
 % }
 
 <p>Die Anmeldung wurde von <%= $enroller_email // $part_email %> erfasst.</p>

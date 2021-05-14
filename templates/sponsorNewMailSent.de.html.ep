@@ -2,6 +2,7 @@
 % title 'Sponsoring-Link gesendet';
     <div class="uk-text-lead uk-text-bold">Danke, die E-Mail ist unterwegs.</div>
     <div>In Ihrer Mailbox finden Sie einen Link, mit dem Sie Ihr
-    Sponsoring für <%= $part_given %> erfassen können.
+    Sponsoring für <%= $part_given %> erfassen können. <b>Bitte kontrollieren Sie auch ihre
+    Junk-Mails</b>.
     </div>
 

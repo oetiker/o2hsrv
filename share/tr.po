@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-09 21:45+0200\n"
-"PO-Revision-Date: 2021-04-21 08:25+0200\n"
+"POT-Creation-Date: 2021-05-14 07:23+0200\n"
+"PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -155,83 +155,87 @@ msgstr "Oturum açtığınız kullanıcıyı silemezsiniz"
 msgid "Faild to remove user %1"
 msgstr "%1 kullanıcısı kaldırılamadı"
 
-#: lib/O2hSrv.pm:13 lib/O2hSrv/GuiPlugin/PartForm.pm:160
+#: lib/O2hSrv.pm:13
+msgid "User"
+msgstr "E-Mail"
+
+#: lib/O2hSrv.pm:14 lib/O2hSrv/GuiPlugin/PartForm.pm:160
 msgid "Reset Password"
 msgstr "Şifreyi yenile"
 
-#: lib/O2hSrv.pm:14
+#: lib/O2hSrv.pm:15
 msgid "Register New Account"
 msgstr "<b style='font-size: 120%'>Henüz hesabınız yok mu? Hesap açın!</b>"
 
-#: lib/O2hSrv.pm:15
+#: lib/O2hSrv.pm:16
 msgid "Anmeldung"
 msgstr "Kayıt"
 
-#: lib/O2hSrv.pm:16
+#: lib/O2hSrv.pm:17
 msgid "Meine Gruppe"
 msgstr "Benim grubum"
 
-#: lib/O2hSrv.pm:17
+#: lib/O2hSrv.pm:18
 msgid "Meine Teilnehmenden"
 msgstr "Benim kayıtlarım"
 
-#: lib/O2hSrv.pm:18
+#: lib/O2hSrv.pm:19
 msgid "Running"
 msgstr "Koşu"
 
-#: lib/O2hSrv.pm:19
+#: lib/O2hSrv.pm:20
 msgid "Bike"
 msgstr "Bisiklet"
 
-#: lib/O2hSrv.pm:20
+#: lib/O2hSrv.pm:21
 msgid "Inline-Skates"
 msgstr ""
 
-#: lib/O2hSrv.pm:21
+#: lib/O2hSrv.pm:22
 msgid "Trottinette"
 msgstr ""
 
-#: lib/O2hSrv.pm:22
+#: lib/O2hSrv.pm:23
 msgid "Adult L 56W76L"
 msgstr ""
 
-#: lib/O2hSrv.pm:23
+#: lib/O2hSrv.pm:24
 msgid "Adult M 51W73L"
 msgstr ""
 
-#: lib/O2hSrv.pm:24
+#: lib/O2hSrv.pm:25
 msgid "Adult S 45W71L"
 msgstr ""
 
-#: lib/O2hSrv.pm:25
+#: lib/O2hSrv.pm:26
 msgid "Adult XL 61W78L"
 msgstr ""
 
-#: lib/O2hSrv.pm:26
+#: lib/O2hSrv.pm:27
 msgid "Adult XXL 66W81L"
 msgstr ""
 
-#: lib/O2hSrv.pm:27
+#: lib/O2hSrv.pm:28
 msgid "Kid 110/116 W3144L"
 msgstr ""
 
-#: lib/O2hSrv.pm:28
+#: lib/O2hSrv.pm:29
 msgid "Kid 122/128 34W49L"
 msgstr ""
 
-#: lib/O2hSrv.pm:29
+#: lib/O2hSrv.pm:30
 msgid "Kid 134/140 38W56L"
 msgstr ""
 
-#: lib/O2hSrv.pm:30
+#: lib/O2hSrv.pm:31
 msgid "Kid 98/104 29W40L"
 msgstr ""
 
-#: lib/O2hSrv.pm:31
+#: lib/O2hSrv.pm:32
 msgid "Teen 146/152 42W62L"
 msgstr ""
 
-#: lib/O2hSrv.pm:32
+#: lib/O2hSrv.pm:33
 msgid "Teen 158/164 46W67L"
 msgstr ""
 
@@ -971,11 +975,11 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:102
 msgid "CHF fix"
-msgstr ""
+msgstr "Sabit miktar (CHF)"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:109
 msgid "CHF/km"
-msgstr ""
+msgstr "Km başı miktar (CHF)"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:117
 msgid "Postal Address"
@@ -995,20 +999,19 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:159
 msgid "Amount"
-msgstr ""
+msgstr "Miktar"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:166
 msgid "Invoiced"
-msgstr ""
+msgstr "faturalandirma"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:173
 msgid "Paid"
-msgstr ""
+msgstr "ödendi"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
-#, fuzzy
 msgid "New Sponsor"
-msgstr "Yeni"
+msgstr "Yeni Sponsor"
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:217
 msgid "Edit Sponsor"
@@ -1037,11 +1040,11 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:50
 msgid "Turkish"
-msgstr ""
+msgstr "Türkçe"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:51
 msgid "German"
-msgstr ""
+msgstr "Almanca"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:52
 msgid "English"
@@ -1050,15 +1053,15 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:61
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:69
 msgid "Language"
-msgstr ""
+msgstr "İngilizce"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:74
 msgid "Select Language"
-msgstr ""
+msgstr "Dil seç"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:81
 msgid "Please decide on your Sponsors Language"
-msgstr ""
+msgstr "Sponsor dili seç"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:107
 msgid "Part"
@@ -1066,15 +1069,15 @@ msgstr "Katılımcı"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:121
 msgid "Betrag fix (CHF)"
-msgstr ""
+msgstr "Sabit miktar (CHF)"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:126
 msgid "Betrag pro km (CHF)"
-msgstr ""
+msgstr "Km başı miktar (CHF)"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:131
 msgid "Sponsor Contact EMail"
-msgstr "E-Posta"
+msgstr "Sponsor'un E-Posta'sı"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:133
 msgid ""

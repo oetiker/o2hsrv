@@ -1,11 +1,11 @@
 Subject: Sponsor-Anfrage von <%= $part_name %> für <%= $evnt_name %>
-Reply-To: <%= $part_email // $enro_email %>
+%# Reply-To: <%= $part_email // $enro_email %>
 ----
 Guten Tag <%= $spon_name // '' %>
 
 % if ($spon_fix or $spon_pkm) {
     
-Soeben hat <%= $part_name %> Sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:
+Soeben hat <%= $part_name %> (<%= $part_email // $enro_email %>) Sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:
 
 % if ($spon_fix) {
     <%= $spon_fix %> CHF fix
@@ -42,7 +42,7 @@ OK <%= $evnt_name %>
 <p>Hallo <%= $spon_name // '' %></p>
 
 % if ($spon_fix or $spon_pkm) {
-<p>Soeben hat <%= $part_name %> Sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:</p>
+<p>Soeben hat <%= $part_name %>  (<%= $part_email // $enro_email %>) Sie als Sponsor für den <%= $evnt_name %> eingetragen. Mit folgendem Betrag:</p>
 
 <ul>
 % if ($spon_fix) {

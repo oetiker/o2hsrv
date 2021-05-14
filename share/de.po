@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-09 21:45+0200\n"
+"POT-Creation-Date: 2021-05-14 07:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -154,83 +154,87 @@ msgstr "Der eigene Benutzer kann nicht gelöscht werden."
 msgid "Faild to remove user %1"
 msgstr "Das Konto %1 konnte nicht entfernt werden."
 
-#: lib/O2hSrv.pm:13 lib/O2hSrv/GuiPlugin/PartForm.pm:160
+#: lib/O2hSrv.pm:13
+msgid "User"
+msgstr "E-Mail"
+
+#: lib/O2hSrv.pm:14 lib/O2hSrv/GuiPlugin/PartForm.pm:160
 msgid "Reset Password"
 msgstr "Passwort zurücksetzen"
 
-#: lib/O2hSrv.pm:14
+#: lib/O2hSrv.pm:15
 msgid "Register New Account"
 msgstr "<b style='font-size : 120%'>Noch kein Konto? Hier Anmelden!</b>"
 
-#: lib/O2hSrv.pm:15
+#: lib/O2hSrv.pm:16
 msgid "Anmeldung"
 msgstr ""
 
-#: lib/O2hSrv.pm:16
+#: lib/O2hSrv.pm:17
 msgid "Meine Gruppe"
 msgstr ""
 
-#: lib/O2hSrv.pm:17
+#: lib/O2hSrv.pm:18
 msgid "Meine Teilnehmenden"
 msgstr ""
 
-#: lib/O2hSrv.pm:18
+#: lib/O2hSrv.pm:19
 msgid "Running"
 msgstr ""
 
-#: lib/O2hSrv.pm:19
+#: lib/O2hSrv.pm:20
 msgid "Bike"
 msgstr ""
 
-#: lib/O2hSrv.pm:20
+#: lib/O2hSrv.pm:21
 msgid "Inline-Skates"
 msgstr ""
 
-#: lib/O2hSrv.pm:21
+#: lib/O2hSrv.pm:22
 msgid "Trottinette"
 msgstr ""
 
-#: lib/O2hSrv.pm:22
+#: lib/O2hSrv.pm:23
 msgid "Adult L 56W76L"
 msgstr ""
 
-#: lib/O2hSrv.pm:23
+#: lib/O2hSrv.pm:24
 msgid "Adult M 51W73L"
 msgstr ""
 
-#: lib/O2hSrv.pm:24
+#: lib/O2hSrv.pm:25
 msgid "Adult S 45W71L"
 msgstr ""
 
-#: lib/O2hSrv.pm:25
+#: lib/O2hSrv.pm:26
 msgid "Adult XL 61W78L"
 msgstr ""
 
-#: lib/O2hSrv.pm:26
+#: lib/O2hSrv.pm:27
 msgid "Adult XXL 66W81L"
 msgstr ""
 
-#: lib/O2hSrv.pm:27
+#: lib/O2hSrv.pm:28
 msgid "Kid 110/116 W3144L"
 msgstr ""
 
-#: lib/O2hSrv.pm:28
+#: lib/O2hSrv.pm:29
 msgid "Kid 122/128 34W49L"
 msgstr ""
 
-#: lib/O2hSrv.pm:29
+#: lib/O2hSrv.pm:30
 msgid "Kid 134/140 38W56L"
 msgstr ""
 
-#: lib/O2hSrv.pm:30
+#: lib/O2hSrv.pm:31
 msgid "Kid 98/104 29W40L"
 msgstr ""
 
-#: lib/O2hSrv.pm:31
+#: lib/O2hSrv.pm:32
 msgid "Teen 146/152 42W62L"
 msgstr ""
 
-#: lib/O2hSrv.pm:32
+#: lib/O2hSrv.pm:33
 msgid "Teen 158/164 46W67L"
 msgstr ""
 

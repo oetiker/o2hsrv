@@ -10,6 +10,7 @@ use Digest::SHA;
 use O2hSrv::Model::User;
 use I18N::AcceptLanguage;
 
+trm('User');
 trm('Reset Password');
 trm('Register New Account');
 trm('Anmeldung');
@@ -171,7 +172,7 @@ sub startup ($self) {
                 if (-r $self->home->child('templates',$base_tag.'.'.$args{ext}.'.ep')) {
                     return $base_tag;
                 }
-                if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.   ep')) {
+                if (-r $self->home->child('templates',$base.'.'.$args{ext}.'.ep')) {
                     return $base;
                 }
             }

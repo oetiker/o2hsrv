@@ -2,4 +2,5 @@
 % title 'Sponsor-link\'i gönderildi';
     <div class="uk-text-lead uk-text-bold">Teşekkürler, e-posta yolda.</div>
     <div>Posta kutunuzda,<%= $part_given %> sponsorluğunuzu kaydedebileceğiniz bir link bulacaksınız.
+<b>Eğer Mail size ulaşmadıysa, lütfen Spam veya Junk dosyanıza bakınız.</b>
     </div>
