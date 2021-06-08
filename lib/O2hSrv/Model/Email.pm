@@ -106,15 +106,16 @@ sub getText ($self,$template,$args) {
 sub sendMail ($self,$cfg) {
     my $in = $self->getText($cfg->{template},$cfg->{args});
     my $from = $cfg->{from} || $self->sender_address;
-    if ($ENV{OVERRIDE_TO}) {
-        $self->log->info("Overriding $cfg->{to} with $ENV{OVERRIDE_TO}");
-        $cfg->{to} = $ENV{OVERRIDE_TO};
-    }
-    my $to = $cfg->{to};
     my @bcc = map { $_->address } ($self->bcc ? (Email::Address->parse($self->bcc)) : ());
     if ($cfg->{bcc}){
         push @bcc, $cfg->{bcc};
     }
+    if ($ENV{OVERRIDE_TO}) {
+        $self->log->info("Overriding $cfg->{to} with $ENV{OVERRIDE_TO}");
+        $cfg->{to} = $ENV{OVERRIDE_TO};
+        @bcc=();
+    }
+    my $to = $cfg->{to};
     eval {
         my $msg = Email::MIME->create(
             header_str => [

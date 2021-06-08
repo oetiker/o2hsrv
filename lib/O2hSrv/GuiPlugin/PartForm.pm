@@ -86,9 +86,14 @@ has partId => sub ($self) {
         return $id;
     }
     if ($type eq 'edit') {
-        my $id = $self->args->{selection}{part_id}
+        my $args = $self->args;
+        $self->log->debug("partId ".dumper($args));
+        my $id = ( $args->{selection}{part_id} // $args->{currentFormData}{part_id} // $args->{part_id} )
             or die mkerror(39458,trm("No selection Part Id Found"));
-        return $id;
+        if ($self->user->mayIEditPart($id)){
+            return $id;
+        }
+        die mkerror(39459,trm("No Persmission to edit partId %1",$id));
     }
     return undef;
 };
@@ -350,8 +355,7 @@ trm('other');
 has formCfg => sub ($self) {
     my $db = $self->db;
     my $type = $self->config->{type};
-    my $id = $self->partId;
-    my $gotIv = $self->gotIv;
+    my $gotIv = eval { $self->gotIv } // 0;
     my $evntStarted = $self->eventStarted;
     my $shirts = $self->shirtList;
     my $transports = $self->transportList;
@@ -833,7 +837,7 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} if $self->config->{type} !~ /edit$/;
     my $id = $args->{selection}{part_id} // $self->user->partId;
     return {} unless $id;
-    return {} unless $self->user->may('admin') or $self->user->mayIEditPart($id);
+    return {} unless $self->user->mayIEditPart($id);
     my $db = $self->db;
     my $data = $db->query(<<'SQL_END',$id,$self->evntId)->hash;
 SELECT

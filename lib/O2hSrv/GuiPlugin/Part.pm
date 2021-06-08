@@ -128,7 +128,7 @@ has tableCfg => sub {
             label => trm('TT Distance'),
             type => 'string',
             width => '6*',
-            key => 'track_distance',
+            key => 'trackview_distance_km',
             sortable => false,
         },
         {
@@ -396,6 +396,7 @@ sub getTableData ($self,$args,$options){
         p.part_relay,
         shirt_name,
         transport_name,
+        trackview_distance_km,
         p.part_shirt_address,
         p.part_publish,
         p.part_invo,
@@ -406,7 +407,7 @@ sub getTableData ($self,$args,$options){
         p.part_cancellation_ts
     FROM partview AS p
     JOIN sex ON p.part_sex = sex_id
-    LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok
+    LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok AND trackview.track_evnt = p.part_evnt
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
     LEFT JOIN transport ON p.part_transport = transport_id

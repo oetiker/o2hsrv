@@ -14,7 +14,7 @@ has sponId => sub ($self) {
 
 has args => sub ($self) {
     my $now = time;
-    my $ivdata = $self->db->query(<<SQL_END,$self->sponId,$now)->hashes->to_array;
+    my $ivdata = $self->db->query(<<'SQL_END',$self->sponId,$now)->hashes->to_array;
 SELECT DISTINCT b.*,
     COALESCE(1.0*b.spon_pkm,0.0) AS pkm_chf,
     COALESCE(1.0*b.spon_fix,0.0) AS fix_chf,
@@ -60,7 +60,11 @@ SQL_END
     if (not $invo_id) {
         $invo_create_ts = time;
         my $db = $self->db;
-        my $tx = $db->begin;
+        my $tx;
+        if ($db->dbh->sqlite_get_autocommit) {
+            # unless we already in a transaction?
+            $tx = $db->begin;
+        }
         $invo_id = $db->insert('invo',{
             invo_type => 'spon',
             invo_create_ts => $invo_create_ts,
@@ -73,7 +77,7 @@ SQL_END
                 spon_id => $rec->{spon_id}
             });
         }
-        $tx->commit;
+        $tx->commit if $tx;
     } else {
         $invo_create_ts = $self->db->select('invo','invo_create_ts',{
             invo_id => $invo_id

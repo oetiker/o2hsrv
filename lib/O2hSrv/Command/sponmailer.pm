@@ -9,12 +9,14 @@ use O2hSrv::Model::InvoiceSponsor;
 use O2hSrv::Model::Email;
 use Mojo::Util qw(dumper);
 use Time::Piece;
-has description => "send out mail to newly enrolled participants\n";
+has description => "send out pending invoices\n";
 has usage       => <<"EOF";
-usage: $0 remails [option]
+usage: $0 sponmailer [options] {event-tag} {invoice|reminder|resend}
 
   --verbose
   --dry-run
+  --filter-sponsor=email
+  --filter-invoice=id
 
 EOF
 
@@ -33,56 +35,67 @@ has log => sub ($self) {
 
 sub run ($self,@args) {
     my $app = $self->app;
-    GetOptionsFromArray \@args, \%opt,qw(help verbose dry-run reminder=s) or exit 1;
-    my $sponInvo = shift @args;
+    GetOptionsFromArray \@args, \%opt,qw(help verbose dry-run filter-sponsor=s filter-invoice=s) or exit 1;
+    my $evnt = (shift @args) // '---';
+    my $action = (shift @args) // '---';
+
+    if ($action !~ /^(invoice|reminder|resend)$/) {
+        say "choose invoice, resend or reminder mode";
+        die $self->usage;
+    }
 
     $app->log->level($opt{verbose} ? 'debug' : 'info');
 
     if ($opt{help})     { die $self->usage }
+
     my $ivs;
-    if ($opt{reminder}){
-        my $ivs = $self->db->query(<<SQL,$opt{reminder})->hashes
-        SELECT spon_id,evnt.*
-        FROM spon
-        JOIN part ON spon_part = part_id
-        JOIN evnt ON part_evnt = evnt_id
-        WHERE evnt_tag = ?
-        AND spon_invo NOT IN (SELECT camt54_invo FROM camt54)
-        GROUP BY spon_invo
-SQL
+    my $tx;
+    if ($opt{'dry-run'}) {
+        $tx = $self->db->begin;
+    }
+    if ($action eq 'reminder' or $action eq 'resend'){
+        $self->db->select([
+            'spon',
+            [ 'part', part_id => 'spon_part' ],
+            [ 'evnt', evnt_id => 'part_evnt' ]
+        ],['spon_id','evnt.*'],{
+             evnt_tag => $evnt,
+             $opt{'filter-sponsor'} 
+                ? ( spon_email => $opt{'filter-sponsor'}) : (),
+             $opt{'filter-invoice'}
+                ? ( spon_invo => $opt{'filter_invoice'}) : (),
+             $action eq 'reminder' 
+                ? ( spon_invo => { 
+                    -not_in => \'SELECT camt54_invo FROM camt54' } ) : ()
+         },{
+             group_by => [qw(spon_invo)]
+         })->hashes
         ->map( sub {
-          $self->sendInvoice($_->{spon_id},$_,'spon-reminder');  
+          $self->sendInvoice($_->{spon_id},$_,
+            $action eq 'reminder' ? ('spon-reminder'):());  
         });
         exit 0;
     }
-    if ($sponInvo) {
-        my $ivs = $self->db->query(<<SQL,$sponInvo)->hashes
-        SELECT spon_id,evnt.*
-        FROM spon
-        JOIN part ON spon_part = part_id
-        JOIN evnt ON part_evnt = evnt_id
-        WHERE spon_invo = ?
-        AND spon_invo NOT IN (SELECT camt54_invo FROM camt54)
-        GROUP BY spon_invo
-SQL
-        ->map( sub {
-          $self->app->log->debug(
-               "Mailing #$sponInvo => $_->{spon_name} $_->{spon_email}");
-          $self->sendInvoice($_->{spon_id},$_);  
-        });
-        exit 0;
-    } else {
-       $self->db->query(<<'SQL_END',time)->hashes
-SELECT spon.*,evnt.*
-FROM spon
-JOIN part ON spon_part = part_id
-JOIN evnt ON part_evnt = evnt_id
-WHERE evnt_start_last_ts + evnt_duration_s < CAST(? AS INTEGER)
-    AND spon_confirmed_ts > 0
-    AND (spon_fix > 0 OR spon_pkm > 0)
-    AND spon_invo IS NULL
-ORDER BY spon_email;
-SQL_END
+    elsif ($action eq 'invoice') {
+        $self->db->select([
+            'spon',
+            [ 'part', part_id => 'spon_part'],
+            [ 'evnt', evnt_id => 'part.part_evnt' ]
+         ],['spon_id','evnt.*'],{
+                evnt_tag => $evnt,
+                $opt{'filter-sponsor'} 
+                    ? ( spon_email => $opt{'filter-sponsor'}) : (),
+                -bool => \['evnt_start_last_ts + evnt_duration_s  < CAST(? AS INTEGER)',time],
+                spon_confirmed_ts => { '>' => 0 },
+                -or => [
+                    spon_fix => { '>' => 0 },
+                    spon_pkm => { '>' => 0 }
+                ],
+                spon_invo => undef
+         }
+         ,{
+             order_by => [qw(spon_email)]
+         })->hashes
         ->map(sub {
             # make sure we have not already created that invoice
             return if $self->db->select('spon',undef,{
@@ -91,6 +104,9 @@ SQL_END
             )->hash;
             $self->sendInvoice($_->{spon_id},$_);
         });
+    }
+    else {
+        die "Unknown Action";
     }
 }
 
@@ -105,6 +121,7 @@ sub sendInvoice ($self,$sponId,$evnt,$tmpl='spon') {
         app => $self->app,
         log => $self->log,
         sponId => $sponId,
+        db => $db,
     );
     my $args = $iv->args  or do {
         $self->log->error("No Invoice for spon $sponId");

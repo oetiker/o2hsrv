@@ -11,7 +11,7 @@ sub db ($c) {
 
 sub shirtList ($c) {
     my $ev = $c->app->evntId;
-    my $shirts = $c->db->query(<<'SQL_END',$ev)->hashes->to_array;
+    my $shirts = $c->db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT COUNT(*) AS count,
     shirt_name AS model
 FROM part
@@ -32,7 +32,7 @@ SQL_END
 
 sub shirtListPlus ($c) {
     my $ev = $c->app->evntId;
-    my $shirts = $c->db->query(<<'SQL_END',$ev)->hashes->to_array;
+    my $shirts = $c->db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT pp.part_id,
        pp.part_given,
        pp.part_family,
@@ -71,7 +71,7 @@ sub trackTokDump ($self) {
     $self->openapi->valid_input or return;
     my $tag = $self->param('tag');
     my $ev = $self->app->evntId;
-    my $tracks = $self->db->query(<<'SQL_END',$tag,$ev)->hashes->to_array;
+    my $tracks = $self->db->query(<<"SQL_END",$tag,$ev)->hashes->to_array;
 SELECT track.*
 FROM track JOIN tracktok ON track_tracktok = tracktok_id
 WHERE tracktok_tag = ? AND track_evnt = CAST(? AS INTEGER)
@@ -109,7 +109,7 @@ sub partList ($c) {
     my $db = $c->db;
     my @cols = qw(part_id part_given part_family part_email part_publish part_create_ts part_mailinglist part_enroller partview_distance_km partview_spon_chf);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
+    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT part_id, part_given, part_family, part_email, part_publish, strftime('%Y-%m-%d %H:%M:%S',part_create_ts,'unixepoch') AS part_create_ts, part_mailinglist, part_enroller, partview_distance_km, partview_spon_chf from partview where part_evnt = ? order by part_id;
 SQL_END
     my $all = '';
@@ -128,13 +128,13 @@ sub sponList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(spon_invo spon_name spon_email invo_create_ts invo_amount camt54_amount camt54_booking_ts);
+    my @cols = qw(spon_invo spon_name spon_email spon_mailinglist invo_create_ts invo_amount camt54_amount camt54_booking_ts);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
+    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT distinct $cols 
    from spon
    join part on spon_part = part_id
-   join invo on invo_id = spon_invo
+   left join invo on invo_id = spon_invo
    left join camt54 on camt54_invo = spon_invo
    where part_evnt = ? order by spon_invo;
 SQL_END
@@ -162,7 +162,7 @@ sub gropList ($c) {
     my $db = $c->db;
     my @cols = qw(name contact iban address expected received);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<'SQL_END',$ev)->hashes->to_array;
+    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT distinct $cols 
     grop_name AS name,
     gb.part_first || ' ' || gb.part_last || ' <' || gb.part_email || '>' AS contact,
@@ -215,7 +215,7 @@ sub webResults ($c) {
    
     $webResultsCache{ts} = $now;
     $c->render(openapi => $webResultsCache{data} = {
-        results => $db->query(<<'SQL_END',$now,$ev,$ev,$ev)->hashes->to_array,
+        results => $db->query(<<"SQL_END",$now,$ev)->hashes->to_array,
 SELECT part_given || ' ' || part_family AS name,
        grop_name AS grop,
        printf('%.1f',partview_distance_km) AS dist,
@@ -236,9 +236,11 @@ SELECT part_given || ' ' || part_family AS name,
             THEN strftime('%H:%Mh',evnt_duration_s,'unixepoch')
             ELSE strftime('%H:%Mh',track_duration_s,'unixepoch')
         END AS duration,
+        transport_name AS transport,
         '${bu}' || part_id AS link
 FROM partview
 JOIN evnt ON part_evnt = evnt_id
+LEFT JOIN transport ON part_transport = transport_id
 LEFT JOIN trackview ON part_tracktok = track_tracktok AND part_evnt = track_evnt
 WHERE part_evnt = CAST(? AS INTEGER)
 AND part_publish
@@ -261,21 +263,22 @@ sub webData ($c) {
     my $db = $c->db;
     $webDataCache{ts} = $now;
     $c->render(openapi=>$webDataCache{data}={
-        part => $db->query(<<'SQL_END',$ev)->hashes->to_array,
+        part => $db->query(<<"SQL_END",$ev)->hashes->to_array,
 SELECT
     part_given AS given,
     part_family AS family,
     grop_name AS grop,
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
-    '${bu}' || part_id AS link
+    '${bu}' || part_id AS link,
+    CASE WHEN spon_pkm > 0 OR spon_fix > 0 THEN true ELSE false END AS spon_ok
 FROM partview
 WHERE
     part_publish = 1
     AND part_evnt = ?
 ORDER BY part_family, part_given;
 SQL_END
-        grop => $db->query(<<SQL_END,$ev)->hashes->to_array,
+        grop => $db->query(<<"SQL_END",$ev)->hashes->to_array,
 SELECT
     grop_name AS name,
     grop_project AS project,
@@ -303,7 +306,7 @@ JOIN (SELECT
 WHERE parts > 1
 ORDER BY grop_name
 SQL_END
-        meta => $db->query(<<SQL_END,$ev)->hash,
+        meta => $db->query(<<"SQL_END",$ev)->hash,
 SELECT
     COUNT(*) AS parts,
     SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
