@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-05-14 07:23+0200\n"
+"POT-Creation-Date: 2021-06-08 15:56+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -80,13 +80,13 @@ msgstr "Şifreyi onayla"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:85
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/Users.pm:53
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:383
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:387
 msgid "Given Name"
 msgstr "İsim"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:94
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/Users.pm:60
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:393
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:397
 msgid "Family Name"
 msgstr "Soyisim"
 
@@ -110,7 +110,7 @@ msgstr "Yönetici hesabı oluştur"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:275 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:822 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:826 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:102
 msgid "Save Changes"
@@ -159,7 +159,7 @@ msgstr "%1 kullanıcısı kaldırılamadı"
 msgid "User"
 msgstr "E-Mail"
 
-#: lib/O2hSrv.pm:14 lib/O2hSrv/GuiPlugin/PartForm.pm:160
+#: lib/O2hSrv.pm:14 lib/O2hSrv/GuiPlugin/PartForm.pm:165
 msgid "Reset Password"
 msgstr "Şifreyi yenile"
 
@@ -411,7 +411,7 @@ msgid "Require Address with Shirt Order"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:262 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:722 lib/O2hSrv/GuiPlugin/PartForm.pm:805
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:726 lib/O2hSrv/GuiPlugin/PartForm.pm:809
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
 msgstr "Kayıt güncelleştirilemedi"
@@ -420,7 +420,7 @@ msgstr "Kayıt güncelleştirilemedi"
 msgid "Boss"
 msgstr "Yönetmen"
 
-#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:481
+#: lib/O2hSrv/GuiPlugin/Group.pm:79 lib/O2hSrv/GuiPlugin/PartForm.pm:485
 msgid "Public"
 msgstr "Halka açık"
 
@@ -530,11 +530,11 @@ msgstr "Grup projesi"
 msgid "What are you going to use the money for?"
 msgstr "Para ne için kullanılmalı??"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:736
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:740
 msgid "Saved"
 msgstr "Kaydedildi"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:737
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:741
 msgid "Your changes have been saved."
 msgstr "Değişiklikleri kaydet."
 
@@ -542,23 +542,23 @@ msgstr "Değişiklikleri kaydet."
 msgid "search words ..."
 msgstr "ara ..."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:59 lib/O2hSrv/GuiPlugin/PartForm.pm:346
+#: lib/O2hSrv/GuiPlugin/Part.pm:59 lib/O2hSrv/GuiPlugin/PartForm.pm:351
 msgid "male"
 msgstr "erkek"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:60 lib/O2hSrv/GuiPlugin/PartForm.pm:347
+#: lib/O2hSrv/GuiPlugin/Part.pm:60 lib/O2hSrv/GuiPlugin/PartForm.pm:352
 msgid "female"
 msgstr "kadın"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:85 lib/O2hSrv/GuiPlugin/PartForm.pm:403
+#: lib/O2hSrv/GuiPlugin/Part.pm:85 lib/O2hSrv/GuiPlugin/PartForm.pm:407
 msgid "Sex"
 msgstr "Cinsiyet"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:92 lib/O2hSrv/GuiPlugin/PartForm.pm:428
+#: lib/O2hSrv/GuiPlugin/Part.pm:92 lib/O2hSrv/GuiPlugin/PartForm.pm:432
 msgid "Year of Birth"
 msgstr "Doğum yılı"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:99 lib/O2hSrv/GuiPlugin/PartForm.pm:583
+#: lib/O2hSrv/GuiPlugin/Part.pm:99 lib/O2hSrv/GuiPlugin/PartForm.pm:587
 msgid "Transport"
 msgstr ""
 
@@ -574,7 +574,7 @@ msgstr ""
 msgid "SD Distance"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:142 lib/O2hSrv/GuiPlugin/PartForm.pm:447
+#: lib/O2hSrv/GuiPlugin/Part.pm:142 lib/O2hSrv/GuiPlugin/PartForm.pm:451
 #, fuzzy
 msgid "Group"
 msgstr "Grup"
@@ -628,41 +628,45 @@ msgstr "Sponsor listesi"
 msgid "No Part Id Found"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:90
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:92
 msgid "No selection Part Id Found"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:183
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:96
+msgid "No Persmission to edit partId %1"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:188
 msgid "Invalid email address"
 msgstr "Geçersiz e-posta adresi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:192
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
 msgid "Unknown email address"
 msgstr "Geçersiz e-posta adresi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:197
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:202
 msgid "email address in use"
 msgstr "E-posta adresi kullanılmaktadır"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:203
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:208
 msgid "Invalid token"
 msgstr "Geçersiz PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:211
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:216
 msgid "Passwords must be 8 chars or longer"
 msgstr "Şifre en az 8 karakter uzunluğunda olmalıdır"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:213
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:218
 msgid "Passwords < 20 chars must contain upper- and lowercase letters"
 msgstr "20 karakterden az şifreler büyük ve küçük harf içermelidir"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:215
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:220
 msgid ""
 "Passwords < 16 chars must contain upper- and lowercase letters and numbers"
 msgstr ""
 "16 karakterden kısa şifreler büyük ve küçük harf ve rakamlardan oluşmalıdır"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:217
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:222
 msgid ""
 "Passwords < 12 chars must contain upper- and lowercase letters and numbers "
 "and special characters"
@@ -670,15 +674,15 @@ msgstr ""
 "12 karakterden az şifreler büyük harf, küçük harf, rakam ve özel karakter "
 "içermelidir"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:222
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:227
 msgid "Passwords must match"
 msgstr "şifreler eşleşmelidir"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:237
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:242
 msgid "Step 1 - eMail Address Validation"
 msgstr "Adım 1 - E-posta adresinizi kontrol edin"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:239
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:244
 msgid ""
 "Before setting your new password, you must validate your email address, "
 "enter the address and then press the [Request Token] button. Now check in "
@@ -688,146 +692,146 @@ msgstr ""
 "E-posta adresinizi girin ve [PIN Gönder] ile bir PIN isteyin. PIN'i e-posta "
 "kutunuzda bulabilirsiniz."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:247
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:252
 msgid "Step 2 - Set new Password"
 msgstr "Adım 2 - Yeni şifre"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:249
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:254
 msgid "Enter your new password below."
 msgstr "Yeni şifrenizi giriniz."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:256
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:261
 msgid "Step 2 - Complete the Enrolment Form"
 msgstr "Adım 2 - Kayıt formunu doldur"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:258
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:263
 msgid "Now you can fill in your enrolment information."
 msgstr "Şimdi kaydınızı doldurabilirsin."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:266
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:271
 msgid "Email Address"
 msgstr "E-Posta Adresi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:280
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:285
 msgid "your@email.address"
 msgstr "senin@eposta.adresin"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:286
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:291
 msgid "Validation Token"
 msgstr "PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:292
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:297
 msgid "the token is in your mailbox"
 msgstr "PIN e-posta kutunuzda"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:311
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:316
 msgid "New Password"
 msgstr "Yeni Şifre"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:316
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:321
 msgid "type your new password"
 msgstr "yeni Şifrenizi yazınız"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:328
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:333
 msgid "Repeat Password"
 msgstr "Şifreyi onayla"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:332
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:337
 msgid "repeat the password"
 msgstr "şifrenizi tekrarlayınız"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:348
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:353
 msgid "other"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:371
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:375
 msgid "PartId"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:413
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:417
 msgid "Select Sex"
 msgstr "Cinsiyet seç"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:421
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:425
 msgid "Please decide on your gender"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:436
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:440
 msgid "expected year"
 msgstr "yıl giriniz"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:439
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:443
 msgid "too old"
 msgstr "çok yaşlı"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:440
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:444
 msgid "too young"
 msgstr "çok genç"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:453
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:457
 msgid "Not part of a group"
 msgstr "Bir grubun parçası değil"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:472
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:476
 msgid "Mailinglist"
 msgstr "Mail listesi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:475
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:479
 msgid "Keep me informed about future events."
 msgstr "Lütfen beni gelecekteki etkinlikler hakkında bilgilendirin"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:484
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:488
 msgid "Please publish my results."
 msgstr "Lütfen sonuçlarımı yayınlayın."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:490
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:494
 msgid "TrackTok Tag"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:496
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:500
 msgid "Start the TrackTok App on your Mobile to find your Tag."
 msgstr "Tag'ı görmek için telefonunuzda TrackTok uygulamasını başlatın."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:503
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:507
 msgid "Unbekannter Tag"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:511
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:515
 msgid "Distanzmessung"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:512
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:516
 msgid ""
 "You have two options for reporting your running distance. Either use the "
 "TrackTok App to automatically report your distance or enter the distance by "
 "hand."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:520
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:524
 msgid "TrackTok Distance"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:530
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:534
 msgid "Selfreported Distance (km)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:534
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:538
 msgid "x.y    (in Kilometer)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:539
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:543
 msgid "Invalid Number"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:542
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:546
 msgid "You should try running a marathon!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:550
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:554
 msgid "Sponsor-Link"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:551
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:555
 msgid ""
 "Ask your firends to go to the following link, to commit to sponsoring you. "
 "Click to copy!"
@@ -835,93 +839,93 @@ msgstr ""
 "Size doğrudan sponsor olabilmeleri için bu bağlantıyı  arkadaşlarınıza "
 "gönderin. Kopyalamak için tıklayın!"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:559
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:563
 msgid "SponsorLink"
 msgstr "Sponsor Link'i"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:574
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:578
 msgid "Your Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:575
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:579
 msgid ""
 "If you already lined up people sponsoring you by distance, modifying your "
 "means of transport will invalidate all the relevant confirmations."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:593
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:597
 msgid "Select your Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:599
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:603
 msgid "Please decide on your transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:608
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:612
 msgid "Lauf T-Shirt Order"
 msgstr "Koşu tişörtü sipariş et"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:609
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:613
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:618 lib/O2hSrv/GuiPlugin/PartForm.pm:627
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:622 lib/O2hSrv/GuiPlugin/PartForm.pm:631
 msgid "Shirt Size"
 msgstr "Tişört bedeni"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:639
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:643
 msgid "I need no Shirt"
 msgstr "Tişört sipariş etmiyorum"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:647
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:651
 msgid "Shirt Shipping Address"
 msgstr "Teslimat adresi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:656
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:660
 msgid "Please proved a shipping address."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:703
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:707
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:749
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:753
 msgid "Edit Sponsor List"
 msgstr "Sponsor listesini düzenle"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:753
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:757
 msgid "Sponsor Table"
 msgstr "Sponsor listesi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:754
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:758
 msgid "Close"
 msgstr "Kapat"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:767
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:771
 msgid "Request Token"
 msgstr "PIN Gönder"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:783
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:787
 msgid "Token sent"
 msgstr "PIN gönderildi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:784
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:788
 msgid "The token has been sent to your Mailbox."
 msgstr "PIN, e-posta adresinize gönderildi."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:789
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:798
 msgid "%1 is required"
 msgstr "%1 gerekli"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:812
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:816
 msgid "Failed to update password for %1"
 msgstr "%1 için şifreniz güncelleşmedi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:823
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:827
 msgid "Enroll Participant"
 msgstr "Kaydet"
 
@@ -1160,11 +1164,11 @@ msgstr ""
 msgid "Add Transport"
 msgstr ""
 
-#: lib/O2hSrv/Model/Email.pm:178
+#: lib/O2hSrv/Model/Email.pm:179
 msgid "Failed to send mail to %1"
 msgstr "%1 e-posta gönderilemedi"
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:102
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:105
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:106
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:109
 msgid "%d.%m.%Y"
 msgstr ""

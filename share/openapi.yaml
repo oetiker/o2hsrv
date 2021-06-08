@@ -115,6 +115,8 @@ paths:
                           nullable: true
                         link:
                           type: string
+                        spon_ok:
+                          type: boolean
                   grop:
                     type: array
                     items:
@@ -301,6 +303,9 @@ paths:
                           nullable: true
                         active:
                           type: boolean
+                          nullable: true
+                        transport:
+                          type: string
                           nullable: true
                         speed:
                           type: string

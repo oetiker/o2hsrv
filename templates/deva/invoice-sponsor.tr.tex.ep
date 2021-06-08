@@ -18,7 +18,7 @@
   Version=0200,
   creditor={Gemeinnütziger Verein DEVA\\c/o Yesim Cetin\\8304 Wallisellen\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
-  Account=CH2309000000605468785,
+  Account=CH7130000001605468785,
   Message=WalkForDeva IV <%= $ivId %>,
   ReferenceType=NON,
 }
