@@ -1,4 +1,3 @@
-package O2hSrv::Command::sponmailer;
 
 use Mojo::Base 'Mojolicious::Command', -signatures;
 use Getopt::Long qw(GetOptionsFromArray :config no_auto_abbrev no_ignore_case);
@@ -11,6 +10,7 @@ use Mojo::Util qw(dumper);
 use Time::Piece;
 has description => "send out pending invoices\n";
 has usage       => <<"EOF";
+
 usage: $0 sponmailer [options] {event-tag} {invoice|reminder|resend}
 
   --verbose
@@ -35,7 +35,7 @@ has log => sub ($self) {
 
 sub run ($self,@args) {
     my $app = $self->app;
-    GetOptionsFromArray \@args, \%opt,qw(help verbose dry-run filter-sponsor=s filter-invoice=s) or exit 1;
+    GetOptionsFromArray \@args, \%opt,qw(help dry-run filter-sponsor=s filter-invoice=s) or exit 1;
     my $evnt = (shift @args) // '---';
     my $action = (shift @args) // '---';
 
@@ -44,7 +44,7 @@ sub run ($self,@args) {
         die $self->usage;
     }
 
-    $app->log->level($opt{verbose} ? 'debug' : 'info');
+    $app->log->level('debug');
 
     if ($opt{help})     { die $self->usage }
 
