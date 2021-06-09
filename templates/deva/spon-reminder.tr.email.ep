@@ -1,0 +1,37 @@
+Subject: Sponsoring Rechnung <%= $ivId %> -- <%= $evnt %> (Erinnerung)
+----
+Merhaba <%= $name %>
+
+Bundan bir kaç hafta önce <%= $evnt %> ile ilgili Sponsorunuza fatura No. <%= $ivId %> yollandı. Bugüne kadar fatura hesabımıza ulaşmamıştır.
+
+Bunun farklı nedenleri olabilir. Miktarı peşin veya Einzahlungsschein ile ödemiş olabilirsiniz. Öyle ise lütfen bu mail'i aldırmayınız.
+
+Faturanızı ek de bulabilirsiniz.
+
+Saygılarımızla 
+Deva Derneği <%= $evnt %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<p>Merhaba <%= $name %></p>
+
+<p>Bundan bir kaç hafta önce <%= $evnt %> ile ilgili Sponsorunuza fatura No. <%= $ivId %> yollandı. Bugüne kadar fatura hesabımıza ulaşmamıştır.</p>
+
+<p>Bunun farklı nedenleri olabilir. Miktarı peşin veya Einzahlungsschein ile ödemiş olabilirsiniz. Öyle ise lütfen bu mail'i aldırmayınız.</p>
+
+<p>Faturanızı ek de bulabilirsiniz.</p>
+
+<p>Saygılarımızla<br/>
+Deva Derneği <%= $evnt %></p>
+</body>
+</html>

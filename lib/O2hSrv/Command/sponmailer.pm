@@ -1,3 +1,4 @@
+package O2hSrv::Command::sponmailer;
 
 use Mojo::Base 'Mojolicious::Command', -signatures;
 use Getopt::Long qw(GetOptionsFromArray :config no_auto_abbrev no_ignore_case);
