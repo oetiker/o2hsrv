@@ -19,8 +19,8 @@ SELECT DISTINCT b.*,
     COALESCE(1.0*b.spon_pkm,0.0) AS pkm_chf,
     COALESCE(1.0*b.spon_fix,0.0) AS fix_chf,
     partview_distance_km AS distance_km,
-    part_given || ' ' || part_family AS part_name,
-    part_id,
+    partview.part_given || ' ' || partview.part_family AS part_name,
+    partview.part_id,
     grop_name,
     evnt_name,
     evnt_tag,
@@ -42,8 +42,11 @@ FROM spon AS a
         )
         AND b.spon_confirmed_ts > 0
         AND a.spon_id = ?
-    JOIN partview ON b.spon_part = part_id
-    JOIN evnt ON part_evnt = evnt_id
+    JOIN partview ON b.spon_part = partview.part_id
+    JOIN part 
+        ON a.spon_part = part.part_id
+        AND part.part_evnt = partview.part_evnt
+    JOIN evnt ON partview.part_evnt = evnt_id
         AND evnt_start_last_ts + evnt_duration_s < CAST(? AS INTEGER)
 SQL_END
     return unless @$ivdata;

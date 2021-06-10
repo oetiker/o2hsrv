@@ -8,6 +8,8 @@ Bunun farklı nedenleri olabilir. Miktarı peşin veya Einzahlungsschein ile öd
 
 Faturanızı ek de bulabilirsiniz.
 
+PayPal üzeri ödeme: https://www.paypal.com/pools/c/8tddguBMg2
+
 Saygılarımızla 
 Deva Derneği <%= $evnt %>
 ----
@@ -30,6 +32,8 @@ body {
 <p>Bunun farklı nedenleri olabilir. Miktarı peşin veya Einzahlungsschein ile ödemiş olabilirsiniz. Öyle ise lütfen bu mail'i aldırmayınız.</p>
 
 <p>Faturanızı ek de bulabilirsiniz.</p>
+
+<p>PayPal üzeri ödeme: https://www.paypal.com/pools/c/8tddguBMg2 </p>
 
 <p>Saygılarımızla<br/>
 Deva Derneği <%= $evnt %></p>

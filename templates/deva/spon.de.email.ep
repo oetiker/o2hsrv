@@ -4,6 +4,8 @@ Guten Tag <%= $name %>
 
 Anbei die Rechnungsnummer <%= $ivId %> für Ihr Sponsoring beim <%= $evnt %>.
 
+Für Zahlungen über PayPal: https://www.paypal.com/pools/c/8tddguBMg2
+
 Herzlichen Dank für Ihren Beitrag!
 
 Liebe Grüsse
@@ -27,6 +29,8 @@ body {
 <p>Guten Tag <%= $name %></p>
 
 <p>Anbei die Rechnungsnummer <%= $ivId %> für Ihr Sponsoring beim <a href="<%= $evnt_url %>"><%= $evnt %></a>.</p>
+
+Für Zahlungen über PayPal: https://www.paypal.com/pools/c/8tddguBMg2
 
 <p>Herzlichen Dank für Ihren Beitrag!</p>
 

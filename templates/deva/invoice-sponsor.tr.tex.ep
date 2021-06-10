@@ -20,7 +20,8 @@
   Amount=<%= sprintf("%0.2f",$amount) %>,
   Account=CH7130000001605468785,
   Message=WalkForDeva IV <%= $ivId %>,
-  ReferenceType=NON,
+  ReferenceType=QRR,
+  Reference=<%= $ref %>,
 }
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2ex}

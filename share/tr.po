@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-06-08 15:56+0200\n"
+"POT-Creation-Date: 2021-06-10 08:27+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,26 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.4.2\n"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:478
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:491
 msgid "Wrong password!"
 msgstr "Hatalı şifre!"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:451
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:547
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:429
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:507
 msgid "Access Denied"
 msgstr "Erişim reddedildi"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:456
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:554
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:434
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:514
 msgid "Plugin Name missing"
 msgstr "Plugin-Name eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:462
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:440
 msgid "Upload Missing"
 msgstr "Upload eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:471
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:564
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:449
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:524
 msgid "Data Decoding Problem %1"
 msgstr "Veri Çözme Sorunu %1"
 
@@ -44,7 +44,7 @@ msgstr "Veri Çözme Sorunu %1"
 msgid "cardCfg must be defined in child plugin class"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:137
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:139
 msgid "sorry, don't know the field you are talking about"
 msgstr "Seçilen alan bilinmiyor"
 
@@ -1168,7 +1168,7 @@ msgstr ""
 msgid "Failed to send mail to %1"
 msgstr "%1 e-posta gönderilemedi"
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:106
 #: lib/O2hSrv/Model/InvoiceSponsor.pm:109
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:112
 msgid "%d.%m.%Y"
 msgstr ""

@@ -14,7 +14,6 @@ has usage       => <<"EOF";
 
 usage: $0 sponmailer [options] {event-tag} {invoice|reminder|resend}
 
-  --verbose
   --dry-run
   --filter-sponsor=email
   --filter-invoice=id
@@ -58,7 +57,7 @@ sub run ($self,@args) {
         $self->db->select([
             'spon',
             [ 'part', part_id => 'spon_part' ],
-            [ 'evnt', evnt_id => 'part_evnt' ]
+            [ 'evnt', evnt_id => 'part.part_evnt' ]
         ],['spon_id','evnt.*'],{
              evnt_tag => $evnt,
              $opt{'filter-sponsor'} 
@@ -164,18 +163,6 @@ sub sendInvoice ($self,$sponId,$evnt,$tmpl='spon') {
 1;
 
 __END__
-
-=head1 NAME
-
-dbcleaner - database cleanup and info mail process
-
-=head1 SYNOPSIS
-
-hin-cred-mgr.pl B<dbcleanup> [--verbose] [--cron]
-
-=head1 DESCRIPTION
-
-Cleanup Tokens, Mappings, Session AcSrvKeys; send token info and token pre cleanup mails.
 
 =head1 COPYRIGHT
 

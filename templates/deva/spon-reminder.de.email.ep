@@ -8,6 +8,8 @@ Das kann verschiedene Gründe haben. Eventuell haben Sie das Geld direkt überge
 
 Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.
 
+Für Zahlungen über PayPal: https://www.paypal.com/pools/c/8tddguBMg2
+
 Liebe Grüsse
 Deva Verein <%= $evnt %>
 ----
@@ -30,6 +32,8 @@ body {
 <p>Das kann verschiedene Gründe haben. Eventuell haben Sie das Geld direkt übergeben oder mit einem anderen Einzahlungsschein eingezahlt. Wenn Ja, dann ignorieren Sie bitte diese Mail.</p>
 
 <p>Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.</p>
+
+<p>Für Zahlungen über PayPal: https://www.paypal.com/pools/c/8tddguBMg2 </p>
 
 <p>Liebe Grüsse<br/>
 Deva Verein <%= $evnt %></p>

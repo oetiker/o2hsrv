@@ -5,6 +5,8 @@ Merhaba <%= $name %>
 
 Ekte <%= $ivId %> numaralı faturanızı <%= $evnt %> etkinliği için bulabilirsiniz
 
+PayPal üzeri ödeme: https://www.paypal.com/pools/c/8tddguBMg2
+
 Destekleriniz için teşekkürler!
 
 Sevgiler
@@ -27,7 +29,9 @@ body {
 <body>
 <p>Merhaba <%= $name %></p>
 
-<p>Ekte <%= $ivId %> faturanızı <%= $evnt %> etkinliği için bulabilirsiniz. </a>.</p>
+<p>Ekte <%= $ivId %> numaralı faturanızı <%= $evnt %> etkinliği için bulabilirsiniz. </a>.</p>
+
+<p>PayPal üzeri ödeme: https://www.paypal.com/pools/c/8tddguBMg2 </p>
 
 <p>Destekleriniz için teşekkürler!</p>
 

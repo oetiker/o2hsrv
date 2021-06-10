@@ -15,3 +15,5 @@ requires 'LaTeX::Encode';
 requires 'I18N::AcceptLanguage';
 requires 'Net::SFTP::Foreign';
 requires 'SQL::Abstract::Pg';
+requires 'MIME::Base64';
+requires 'Authen::SASL';

@@ -15,5 +15,6 @@
     "sqltools.useNodeRuntime": true,
     "remote.SSH.defaultForwardedPorts": [
             3626
-    ]
+    ],
+    "perl.debugAdapterPort": "13609"
 }
