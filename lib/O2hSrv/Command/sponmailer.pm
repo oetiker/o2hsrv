@@ -63,7 +63,7 @@ sub run ($self,@args) {
              $opt{'filter-sponsor'} 
                 ? ( spon_email => $opt{'filter-sponsor'}) : (),
              $opt{'filter-invoice'}
-                ? ( spon_invo => $opt{'filter_invoice'}) : (),
+                ? ( spon_invo => $opt{'filter-invoice'}) : (),
              $action eq 'reminder' 
                 ? ( spon_invo => { 
                     -not_in => \'SELECT camt54_invo FROM camt54' } ) : ()
