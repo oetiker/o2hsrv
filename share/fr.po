@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-06-10 08:27+0200\n"
+"POT-Creation-Date: 2021-06-10 08:37+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1180,13 +1180,13 @@ msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Set New Password"
-#~ msgstr "Définir le mot de passe"
-
-#~ msgid "Create New Account"
-#~ msgstr "Sauvegarder l'enregistrement"
-
 #~ msgid "Neues Konto erstellen"
 #~ msgstr ""
 #~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
 #~ "b>"
+
+#~ msgid "Create New Account"
+#~ msgstr "Sauvegarder l'enregistrement"
+
+#~ msgid "Set New Password"
+#~ msgstr "Définir le mot de passe"

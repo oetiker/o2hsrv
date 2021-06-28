@@ -4,9 +4,9 @@ Subject: Ödeme onayı #<%= $invo_id %>
 
 Merhaba <%= $enroller_given // $part_given // $spon_name %>
 
-Hesabımıza <%= $camt54_dbtr %> etarafından <%= $camt54_amount.' '.$camt54_currency %> miktarında ulaştı #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır.
+Hesabımıza <%= $camt54_dbtr %> tarafından <%= $camt54_amount.' '.$camt54_currency %> miktarında ulaştı #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır.
 
-<p>Teşekkürler<br/>
+Teşekkürler
 Deva Derneği
 <%= $evnt_name %>
 ----
@@ -27,7 +27,7 @@ body {
 
 <p>Merhaba <%= $enroller_given // $part_given // $spon_name %></p>
 
-<p> Hesabımıza <%= $camt54_dbtr %> tarafından <%= $camt54_amount miktarında ulaştı.' '.$camt54_currency %>  #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır. </p>
+<p> Hesabımıza <%= $camt54_dbtr %> tarafından <%= $camt54_amount .' '.$camt54_currency %> miktarında ulaştı #<%= $invo_id %> faturanın ödemesi hesabımıza ulaşmıştır. </p>
 
 <p>Teşekkürler<br/>
 Deva Derneği <br/>
