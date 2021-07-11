@@ -129,6 +129,21 @@ has tableCfg => sub ($self) {
             key => 'evnt_lap_km',
             sortable => true,
         },
+        {
+            label => trm('Fee Age'),
+            type => 'string',
+            width => '2*',
+            key => 'evnt_fee',
+            sortable => true,
+        },
+        {
+            label => trm('Fee Age'),
+            type => 'string',
+            width => '2*',
+            key => 'evnt_fee_age',
+            sortable => true,
+        },
+
      ]
 };
 
@@ -151,8 +166,8 @@ has actionCfg => sub {
             key => 'add',
             popupTitle => trm('New Event'),
             set => {
-                height => 600,
-                width => 400
+                height => 800,
+                width => 500
             },
             backend => {
                 plugin => 'EvntForm',
@@ -173,8 +188,8 @@ has actionCfg => sub {
                 enabled => false
             },
             set => {
-                height => 500,
-                width => 400
+                height => 800,
+                width => 500
             },
             backend => {
                 plugin => 'EvntForm',
@@ -258,25 +273,23 @@ sub getTableRowCount ($self,$args,$options) {
 }
 
 sub getTableData ($self,$args,$options) {
-    my $SORT = '';
+    my %SORT;
     my $db = $self->db;
-    my $dbh = $db->dbh;
     if ( $args->{sortColumn} ){
-        $SORT = 'ORDER BY '.$dbh->quote_identifier($args->{sortColumn}).(
-            $args->{sortDesc}
-            ? ' DESC'
-            : ' ASC'
+        %SORT = (
+            ordery_by => { (
+                $args->{sortDesc}
+                ? '-desc'
+                : '-asc' ), $args->{sortColumn}
+            }
         );
     }
 
-    my $data = $db->query(<<"SQL_END",
-    SELECT * FROM evnt
-    $SORT
-    LIMIT ? OFFSET ?
-SQL_END
-       $args->{lastRow}-$args->{firstRow}+1,
-       $args->{firstRow},
-    )->hashes;
+    my $data = $db->select('evnt',undef,undef,{
+        %SORT,
+        limit => $args->{lastRow}-$args->{firstRow}+1,
+        offset => $args->{firstRow}
+    })->hashes;
     for my $row (@$data) {
         $row->{_actionSet} = {
             edit => {

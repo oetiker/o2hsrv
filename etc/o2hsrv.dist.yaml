@@ -5,9 +5,9 @@ BACKEND:
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
   sesame_pass: xxxx
 # perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
-  evnt_id: 1
+  evnt_id: 7
   sender_address: anmeldung@o2h.ch
-  base_url: http://engelberg.oetiker.ch:3626
+  base_url: http://127.0.0.1:36246
   latex: /opt/texlive-2020/bin/x86_64-linux/lualatex
 #  latex: lualatex
   bcc: tobi@oetiker.ch

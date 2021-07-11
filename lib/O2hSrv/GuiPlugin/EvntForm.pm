@@ -184,18 +184,7 @@ has formCfg => sub ($self) {
             widget => 'text',
             validator => sub ($value,$fieldName,$form) {
                 $value =~ /^\d+(?:\.\d+)?$/ or return trm("Expected a number");
-                $value == 0 or return trm("Lap length too short");
-                return "";
-            },
-        },
-        {
-            key => 'evnt_lap_km',
-            label => trm('Lap Length (km)'),
-            widget => 'text',
-            validator => sub ($value,$fieldName,$form) {
-                $value =~ /^\d+(?:\.\d+)?$/ or return trm("Expected a number");
-                $value == 0 or return trm("Lap length too short");
-                return "";
+                return;
             },
         },
         {
@@ -235,6 +224,33 @@ has formCfg => sub ($self) {
             label => trm('Require Address with Shirt Order'),
             widget => 'checkBox',
         },
+        {
+            key => 'evnt_shirt_postage',
+            label => trm('Shirt Postage'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                return "Enter a Number" if $value !~ /^\d+(\.\d+)?$/;
+                return;
+            }
+        },
+        {
+            key => 'evnt_fee',
+            label => trm('Participation Fee'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                return "Enter a Number" if $value !~ /^\d+(\.\d+)?$/;
+                return;
+            }
+        },
+        {
+            key => 'evnt_fee_age',
+            label => trm('At which age to pay fee'),
+            widget => 'text',
+            validator => sub ($value,$fieldName,$form) {
+                return "Enter an Age" if $value !~ /^\d{1,2}$/;
+                return;
+            }
+        },
     ];
 };
 
@@ -249,7 +265,7 @@ has actionCfg => sub ($self) {
             "evnt_".$_ => $args->{"evnt_".$_}
             } qw(name url duration_s start_official_ts start_first_ts tag langs
             start_last_ts kid_year localproject_percentage from bcc smtp
-            grop_percentage shirtaddr lap_km hide_token)
+            grop_percentage shirtaddr lap_km hide_token fee fee_age shirt_postage)
         };
         if ($type eq 'add')  {
             $metaInfo{recId} = $self->db->insert('evnt',$fieldMap)->last_insert_id;

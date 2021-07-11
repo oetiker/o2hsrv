@@ -1,6 +1,6 @@
 requires 'Mojolicious';
-requires 'CallBackery', '>= 0.37.3';
-requires 'Mojo::SQLite';
+requires 'CallBackery', '>= 0.38.1';
+requires 'Mojo::SQLite', '>= 3.006';
 requires 'Email::MIME';
 requires 'Email::Sender';
 requires 'Email::Address';

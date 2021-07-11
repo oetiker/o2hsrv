@@ -81,17 +81,17 @@ sub run ($self,@args) {
             'spon',
             [ 'part', part_id => 'spon_part'],
             [ 'evnt', evnt_id => 'part.part_evnt' ]
-         ],['spon_id','evnt.*'],{
-                evnt_tag => $evnt,
-                $opt{'filter-sponsor'} 
-                    ? ( spon_email => $opt{'filter-sponsor'}) : (),
-                -bool => \['evnt_start_last_ts + evnt_duration_s  < CAST(? AS INTEGER)',time],
-                spon_confirmed_ts => { '>' => 0 },
-                -or => [
-                    spon_fix => { '>' => 0 },
-                    spon_pkm => { '>' => 0 }
-                ],
-                spon_invo => undef
+         ],['spon_id','evnt.*'],{ -and => [
+                    evnt_tag => $evnt,
+                    $opt{'filter-sponsor'} 
+                        ? ( spon_email => $opt{'filter-sponsor'}) : (),
+                    -bool => \['evnt_start_last_ts + evnt_duration_s  < CAST(? AS INTEGER)',time],
+                    -bool => 'spon_confirmed_ts > 0',
+                    -or => [
+                        -bool => 'spon_fix > 0',
+                        -bool => 'spon_pkm > 0'
+                    ],
+                 ]        spon_invo => undef
          }
          ,{
              order_by => [qw(spon_email)]

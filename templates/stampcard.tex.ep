@@ -1,0 +1,23 @@
+\section*{Stempelkarte}
+
+Du hast Dich für den Lauf auf der Kirchgasse mit ``Runden-Stempeln'' angemeldet.Drucke diese Karte aus und bringe sie mit an den Lauf. Jedes Mal wenn du beim Start/Ziel vorbei kommst gibt es einen Stempel. Am Ende des Laufs gibst Du die Karte ab, und wir übertragen Deine Laufdistanz in den Computer.
+
+\begin{tikzpicture}
+\draw[step=0.2\textwidth,black,thin] (0,0) grid (5,5);
+\matrix[matrix of nodes,nodes={
+    inner sep=0pt,
+    text width=0.2\textwidth,
+    align=center,
+    minimum height=0.2\textwidth
+}]{
+% my $count = 0;
+% my $dist = 0;
+% for my $row (1..5) {
+%   for my $col (1..5) {
+    <%= sprintf("%.1f km",$count*$evnt_lap_km) %>\\ 
+    <%= $count++ %> Runden
+    <%= $col < 5 ? '&' : '\\' %>
+%   }
+% }
+};
+\end{tikzpicture}

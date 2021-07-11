@@ -128,7 +128,7 @@ sub sponList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(spon_invo spon_name spon_email spon_mailinglist invo_create_ts invo_amount camt54_amount camt54_booking_ts);
+    my @cols = qw(spon_invo spon_name spon_postaladdress spon_email spon_mailinglist invo_create_ts invo_amount camt54_amount camt54_booking_ts);
     my $cols = join(",",@cols);
     my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT distinct $cols 
@@ -140,8 +140,10 @@ SELECT distinct $cols
 SQL_END
     for my $row (@$data) {
        for my $key (%$row) {
-           next unless $key =~ /_ts$/;
-           $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
+           if ($key =~ /_ts$/) {
+               $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
+           }
+           $row->{$key} =~ s/\r?\n/\\n/g;
        }
     }
     my $all = '';

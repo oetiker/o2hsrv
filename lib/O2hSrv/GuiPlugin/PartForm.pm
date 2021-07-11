@@ -5,7 +5,7 @@ use CallBackery::Exception qw(mkerror);
 use Mojo::JSON qw(true false);
 use Mojo::Util qw(dumper hmac_sha1_sum md5_sum);
 use Time::Piece;
-use O2hSrv::Model::InvoiceShirt;
+use O2hSrv::Model::InvoicePart;
 use O2hSrv::Model::Email;
 use O2hSrv::GuiPlugin::SponsorForm;
 use Crypt::ScryptKDF qw(scrypt_hash);
@@ -646,6 +646,7 @@ has formCfg => sub ($self) {
                     ]
                 },
             }),
+            $self->shirtAddr ? (
             {
                 key => 'part_shirt_address',
                 label => trm('Shirt Shipping Address'),
@@ -654,14 +655,14 @@ has formCfg => sub ($self) {
                     readOnly => $gotIv ? true : false,
                     placeholder => "Maria Muster\nBeispielstrass 42\n3432 Example",
                     %visibility,
-                    $self->shirtAddr ? ( %required ):()
+                    %required,
                 },
                 validator => sub ($value,$fieldName,$form) {
                     return trm("Please proved a shipping address.")
                         if $form->{part_shirt} and not $value;
                     return;
                 }
-            }
+            }):()
        ) : (),
         ) # not pwreset
     ];
@@ -689,6 +690,8 @@ has actionCfg => sub {
         }
         $data{part_id} = $args->{part_id} if $args->{part_id};
         $self->log->debug('action data: '.dumper(\%data));
+        my $tx = $db->begin;
+        
         if ($type eq 'enroll' or $type eq 'add') {
             $data{part_create_ts} = time;
             $data{part_evnt} = $self->evntId;
@@ -700,6 +703,9 @@ has actionCfg => sub {
                 $data{part_email_validated_ts} = time;
                 $data{part_hash} = scrypt_hash($args->{pass1});  
             }
+            $data{part_snr} = (($db->select('part','max(part_snr) AS snr',{
+                part_evnt => $self->evntId
+            })->hash // { snr => 0})->{snr} // 0) + 1;
             $data{part_id} = $metaInfo{recId} =
                 $db->insert('part',\%data)->last_insert_id;
         }
@@ -717,7 +723,6 @@ has actionCfg => sub {
             # sqlite is particular in this way
             $data{part_distance_km} = undef
                 unless $data{part_distance_km};
-            my $tx = $db->begin;
             $self->log->debug(dumper \%data);
             $db->update('part', \%data,{
                 part_id => $data{part_id},
@@ -726,13 +731,13 @@ has actionCfg => sub {
             die mkerror(3834,trm("Failed to update record"))
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
-            $self->resetSposorConfirmation($data{part_id})
+            $self->resetSposorConfirmation($db,$data{part_id})
                 if $part->{part_transport} 
                     and $part->{part_transport} != $data{part_transport};
-            $tx->commit;
         }
 
-        $self->confirmMail($data{part_id});
+        $self->confirmMail($db,$data{part_id});
+        $tx->commit;
 
         return $type eq 'selfedit' ?
         {
@@ -872,7 +877,7 @@ SQL_END
         ->strftime("%d.%m.%Y")
         if $data->{part_cancellation_ts};
     $data->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
-        . '/'.$data->{part_id} if $data->{part_id};
+        . '/' . $data->{part_id} if $data->{part_id};
     return $data;
 }
 
@@ -881,62 +886,24 @@ sub mailer ($self) {
     O2hSrv::Model::Email->new( evnt=>$evnt,app=> $self->app, log=>$self->log );
 }
 
-sub confirmMail ($self,$partId) {
-    my $db = $self->db;
-    my $rec = $db->query(<<'SQL_END',$partId)->hash;
-SELECT
-    pe.part_given AS enroller_given,
-    pe.part_family AS enroller_family,
-    pe.part_email AS enroller_email,
-    invo_create_ts,
-    shirt_name,
-    shirt_price,
-    pp.part_id,
-    pp.part_shirt_address,
-    pp.part_given,
-    pp.part_family,
-    pp.part_yearofbirth,
-    sex_name,
-    pp.part_email,
-    evnt_name,
-    transport_name,
-    pp.part_relay,
-    pp.part_mailinglist,
-    pp.part_publish,
-    grop_name,
-    pp.part_create_ts,
-    tracktok_tag
-FROM part AS pp
-JOIN evnt ON pp.part_evnt = evnt_id
-JOIN sex ON pp.part_sex = sex_id
-LEFT JOIN invo ON pp.part_invo = invo_id
-LEFT JOIN grop ON pp.part_grop = grop_id
-LEFT JOIN shirt ON pp.part_shirt = shirt_id
-LEFT JOIN transport ON pp.part_transport = transport_id
-LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
-LEFT JOIN tracktok ON pp.part_tracktok = tracktok_id
-WHERE pp.part_id = ?
-SQL_END
-    for my $key (keys %$rec) {
-        next unless $key =~ /_ts$/;
-        $rec->{$key} = localtime($rec->{$key})
-            ->strftime("%d.%m.%Y %H:%M") if $rec->{$key};
-    }
+sub confirmMail ($self,$db,$partId) {
     my @attachements;
-    if ($rec->{shirt_price} and not $rec->{invo_create_ts}){
-        my $iv = O2hSrv::Model::InvoiceShirt->new(
-          app => $self->app,
-          log => $self->log,
-          partId => $partId,
-          template => $self->controller->lngTmpl(
-              'invoice-shirt',
-              ext => 'tex',
-            )
-        );
+    my $iv = O2hSrv::Model::InvoicePart->new(
+        app => $self->app,
+        log => $self->log,
+        partId => $partId,
+        db => $db,
+        template => $self->controller->lngTmpl(
+            'invoice-part',
+            ext => 'tex',
+        )
+    );
+    my $rec = $iv->args;
+    if ($iv->invoicePending) {
         push @attachements, {
             attributes => {
                 name => localtime->strftime(
-                    'tshirt-'.$partId.'-%Y-%m-%d-%H-%M-%S.pdf'),
+                    'part-'.$partId.'-%Y-%m-%d-%H-%M-%S.pdf'),
                 content_type => "application/pdf",
                 encoding => 'base64'
             },
@@ -955,12 +922,17 @@ SQL_END
     });
 }
 
-sub resetSposorConfirmation ($self,$partId) {
-    my $spons = $self->db->select('spon','*',{
+sub resetSposorConfirmation ($self,$db,$partId) {
+    my $spons = $db->select('spon','*',{ -and =>[
         spon_part => $partId,
-        spon_pkm => { '>' => 0},
-        spon_confirmed_ts =>  { '>' => 0}
-    })->hashes->each(sub ($rec)  {
+        -bool => 'spon_pkm > 0'
+        -bool => 'spon_confirmed_ts > 0'
+    ]})->hashes->each(sub ($rec)  {
+        $db->update('spon',{
+            spon_confirmed_ts => undef
+        },{
+            spon_id => $rec->{spon_id}
+        });
         $self->sponForm->sendVerificationMail($rec->{spon_id})
     });
 }

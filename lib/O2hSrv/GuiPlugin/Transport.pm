@@ -64,6 +64,12 @@ has tableCfg => sub {
             key => 'transport_name',
             sortable => true,
         },
+        {
+            label => trm('Stempelkarte'),
+            type => 'checkBox',
+            width => '6*',
+            key => 'transport_scard',
+        },
      ]
 };
 

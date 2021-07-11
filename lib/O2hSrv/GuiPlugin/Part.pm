@@ -145,25 +145,11 @@ has tableCfg => sub {
             key => 'grop_name',
             sortable => false,
         },
-        {
-            label => trm('Relay'),
-            type => 'string',
-            width => '6*',
-            key => 'part_relay',
-            sortable => false,
-        },
         # {
-        #     label => trm('Distance in km'),
+        #     label => trm('Relay'),
         #     type => 'string',
         #     width => '6*',
-        #     key => 'part_distance_km',
-        #     sortable => false,
-        # },
-        # {
-        #     label => trm('Distance Source'),
-        #     type => 'string',
-        #     width => '6*',
-        #     key => 'daso_key',
+        #     key => 'part_relay',
         #     sortable => false,
         # },
         $shirt ? (

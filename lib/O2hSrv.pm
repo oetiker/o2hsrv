@@ -116,10 +116,6 @@ has evntLangs => sub ($self) {
 
 has database => sub ($self) {
     my $database = $self->SUPER::database();
-    $database->sql->abstract(
-        SQL::Abstract::Pg->new(name_sep => '.', quote_char => '"')
-    );
-    $database->sql->db->query("PRAGMA foreign_keys = ON;");
     $database->sql->migrations
         ->name('O2hSrvBaseDB')
         ->from_data(__PACKAGE__,'appdb.sql')
@@ -483,7 +479,7 @@ ALTER TABLE part ADD part_transport INTEGER REFERENCES transport(transport_id);
 
 CREATE TABLE transport (
     transport_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    transport_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
+    transport_evnt INTEGER NOT NULL REFERENCES evnt(event_id),
     transport_name TEXT NOT NULL
 );
 
@@ -504,3 +500,31 @@ ALTER TABLE evnt ADD evnt_from TEXT;
 -- 12 up
 
 ALTER TABLE evnt ADD evnt_hide_token BOOLEAN NOT NULL DEFAULT false;
+
+-- 13 up
+
+ALTER TABLE evnt ADD evnt_fee DOUBLE;
+ALTER TABLE evnt ADD evnt_fee_age INTEGER;
+ALTER TABLE evnt ADD evnt_shirt_postage DOUBLE;
+ALTER TABLE part ADD part_snr INTEGER;
+ALTER TABLE part ADD part_finv INTEGER REFERENCES invo(invo_id);
+ALTER TABLE transport ADD transport_scard BOOLEAN NOT NULL DEFAULT false;
+
+
+COMMIT;
+PRAGMA foreign_keys=off;
+BEGIN;
+
+CREATE TABLE transport_new (
+    transport_id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    transport_evnt INTEGER NOT NULL REFERENCES evnt(evnt_id),
+    transport_name TEXT NOT NULL,
+    transport_scard BOOLEAN NOT NULL DEFAULT false
+);
+
+INSERT INTO transport_new SELECT * from transport;
+DROP TABLE transport;
+ALTER TABLE transport_new RENAME to transport;
+COMMIT;
+PRAGMA foreign_keys=on;
+BEGIN;
