@@ -68,6 +68,20 @@ has formCfg => sub {
             }
         },
         {
+            key => 'transport_desc',
+            label => trm('Description'),
+            widget => 'text',
+            set => {
+                required => true,
+            }
+        },
+        {
+            key => 'transport_order',
+            label => trm('Order'),
+            widget => 'text',
+        },
+
+        {
             key => 'transport_scard',
             label => trm('Stempelkarte'),
             widget => 'checkBox',
@@ -86,7 +100,7 @@ has actionCfg => sub {
         my %metaInfo;
         my $fieldMap = { map {
             "transport_".$_ => $args->{"transport_".$_}
-            } qw(name evnt scard)
+            } qw(name evnt scard desc order)
         };
         if ($type eq 'add') {
             $metaInfo{recId} = $self->db->insert('transport',$fieldMap)->last_insert_id;

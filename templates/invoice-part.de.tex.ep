@@ -79,14 +79,15 @@ T-Shirt im Cafe Grogg zum Abholen bereit ist.
 %# Startnummer
 
 \newpage
+\begin{centering}
 \resizebox{0.7\textwidth}{!}{<%= $evnt_name %>}
 
 \vspace{1cm}
-\begin{centering}
+
 \resizebox{!}{0.35\textwidth}{\textbf{<%= $part_snr %>}}
 
 \vspace{1cm}
-\resizebox{0.7\textwidth}{!}{<%= $part_given . " " . $part_family %>}
+\resizebox{0.6\textwidth}{!}{<%= $part_given . " " . $part_family %>}
 
 \vspace{4ex}
 % if ($transport_scard) {

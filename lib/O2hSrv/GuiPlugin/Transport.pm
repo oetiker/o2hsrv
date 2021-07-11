@@ -65,6 +65,20 @@ has tableCfg => sub {
             sortable => true,
         },
         {
+            label => trm('Order'),
+            type => 'number',
+            width => '1*',
+            key => 'transport_order',
+            sortable => true,
+        },
+        {
+            label => trm('Description'),
+            type => 'string',
+            width => '6*',
+            key => 'transport_desc',
+            sortable => true,
+        },
+        {
             label => trm('Stempelkarte'),
             type => 'checkBox',
             width => '6*',

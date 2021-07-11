@@ -1,3 +1,9 @@
+0.3.0 2021-07-11 20:33:59 +0200 Tobias Oetiker <tobi@oetiker.ch>
+
+ - better transport descriptions
+ - added fee support
+ - startnummer in pdf
+
 0.2.1 2021-06-11 08:47:09 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -

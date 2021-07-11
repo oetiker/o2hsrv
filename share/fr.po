@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-10 22:08+0200\n"
+"POT-Creation-Date: 2021-07-11 21:43+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,9 +111,9 @@ msgstr "Créer un compte admin"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:831 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
-#: lib/O2hSrv/GuiPlugin/TransportForm.pm:108
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
 
@@ -425,7 +425,7 @@ msgid "At which age to pay fee"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:732 lib/O2hSrv/GuiPlugin/PartForm.pm:815
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:731 lib/O2hSrv/GuiPlugin/PartForm.pm:814
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
 msgstr "L'entrée n'a pas pu être mise à jour."
@@ -455,7 +455,7 @@ msgid "Bank Desc"
 msgstr "Nom du compte"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:127 lib/O2hSrv/GuiPlugin/Shirt.pm:89
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194 lib/O2hSrv/GuiPlugin/Transport.pm:88
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194 lib/O2hSrv/GuiPlugin/Transport.pm:102
 msgid "Add"
 msgstr "Ajouter"
 
@@ -464,7 +464,7 @@ msgid "New Group"
 msgstr "Nouveau groupe"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Transport.pm:106
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Transport.pm:120
 msgid "Edit"
 msgstr "Edit"
 
@@ -544,11 +544,11 @@ msgstr "Projet de groupe"
 msgid "What are you going to use the money for?"
 msgstr "À quoi servira l'argent ?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:746
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:745
 msgid "Saved"
 msgstr "enregistrée"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:747
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:746
 msgid "Your changes have been saved."
 msgstr "Les modifications sont enregistrées."
 
@@ -903,43 +903,43 @@ msgstr ""
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:759
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:758
 msgid "Edit Sponsor List"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
 msgid "Sponsor Table"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:776
 msgid "Request Token"
 msgstr "Envoyer le code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:792
 msgid "Token sent"
 msgstr "Envoi du code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
 msgid "The token has been sent to your Mailbox."
 msgstr "Le code PIN a été envoyé à votre adresse électronique."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:799
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:798
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:804
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:803
 msgid "%1 is required"
 msgstr "%1 est nécessaire"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:822
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:821
 msgid "Failed to update password for %1"
 msgstr "Le mot de passe pour %1 n'a pas pu être défini."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:833
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:832
 msgid "Enroll Participant"
 msgstr "Sauvegarder l'enregistrement"
 
@@ -955,7 +955,7 @@ msgstr "Nouveau T-Shirt"
 msgid "Edit Shirt"
 msgstr "Modifier le T-shirt"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:128 lib/O2hSrv/GuiPlugin/Transport.pm:127
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:128 lib/O2hSrv/GuiPlugin/Transport.pm:141
 msgid "Remove"
 msgstr "Annuler un T-shirt"
 
@@ -1162,25 +1162,35 @@ msgstr ""
 "correct. D'accord?"
 
 #: lib/O2hSrv/GuiPlugin/Transport.pm:68
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:80
+msgid "Order"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Transport.pm:75
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:72
+msgid "Description"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Transport.pm:82
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:86
 msgid "Stempelkarte"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:93
+#: lib/O2hSrv/GuiPlugin/Transport.pm:107
 msgid "New Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:111
+#: lib/O2hSrv/GuiPlugin/Transport.pm:125
 msgid "Edit Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:130
+#: lib/O2hSrv/GuiPlugin/Transport.pm:144
 msgid ""
 "Do you really want to delete the selected Transport? This will only work if "
 "there are no other entries referring to that Transport."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/TransportForm.pm:109
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:123
 msgid "Add Transport"
 msgstr ""
 
@@ -1193,19 +1203,19 @@ msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Set New Password"
-#~ msgstr "Définir le mot de passe"
+#~ msgid "Lap length too short"
+#~ msgstr "Longueur de tour trop courte"
 
-#~ msgid "Create New Account"
-#~ msgstr "Sauvegarder l'enregistrement"
+#~ msgid "Relay"
+#~ msgstr "Relais"
 
 #~ msgid "Neues Konto erstellen"
 #~ msgstr ""
 #~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
 #~ "b>"
 
-#~ msgid "Relay"
-#~ msgstr "Relais"
+#~ msgid "Create New Account"
+#~ msgstr "Sauvegarder l'enregistrement"
 
-#~ msgid "Lap length too short"
-#~ msgstr "Longueur de tour trop courte"
+#~ msgid "Set New Password"
+#~ msgstr "Définir le mot de passe"

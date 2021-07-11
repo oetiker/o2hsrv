@@ -134,10 +134,10 @@ has shirtAddr => sub ($self) {
 
 has transportList => sub ($self) {
     $self->db->select(
-        'transport',[\"transport_id AS key",\"transport_name AS title"],{
+        'transport',[\"transport_id AS key",\"transport_desc AS title"],{
             transport_evnt => $self->evntId,
         },{
-            order_by => { -asc => 'transport_name'}
+            order_by => [ {-asc => 'transport_order'},{ -asc => 'transport_desc'}]
         }
     )->hashes;
 };

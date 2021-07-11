@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-07-10 22:08+0200\n"
+"POT-Creation-Date: 2021-07-11 21:43+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,9 +109,9 @@ msgstr "Admin-Konto erzeugen"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:831 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
-#: lib/O2hSrv/GuiPlugin/TransportForm.pm:108
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
@@ -423,7 +423,7 @@ msgid "At which age to pay fee"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:732 lib/O2hSrv/GuiPlugin/PartForm.pm:815
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:731 lib/O2hSrv/GuiPlugin/PartForm.pm:814
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
@@ -453,7 +453,7 @@ msgid "Bank Desc"
 msgstr "Konto-Bezeichnung"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:127 lib/O2hSrv/GuiPlugin/Shirt.pm:89
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194 lib/O2hSrv/GuiPlugin/Transport.pm:88
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:194 lib/O2hSrv/GuiPlugin/Transport.pm:102
 msgid "Add"
 msgstr "Hinzufügen"
 
@@ -462,7 +462,7 @@ msgid "New Group"
 msgstr "Neue Gruppe"
 
 #: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Transport.pm:106
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Transport.pm:120
 #, fuzzy
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -543,11 +543,11 @@ msgstr "Gruppenprojekt"
 msgid "What are you going to use the money for?"
 msgstr "Wofür soll das Geld eingesetzt werden?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:746
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:745
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:747
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:746
 msgid "Your changes have been saved."
 msgstr "Die Änderungen sind gespeichert."
 
@@ -909,43 +909,43 @@ msgstr "Lege eine Lieferadresse fest."
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:759
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:758
 msgid "Edit Sponsor List"
 msgstr "Sponsorenliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
 msgid "Sponsor Table"
 msgstr "Sponsorenliste"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
 msgid "Close"
 msgstr "Schliessen"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:776
 msgid "Request Token"
 msgstr "PIN senden"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:792
 msgid "Token sent"
 msgstr "PIN gesendet"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
 msgid "The token has been sent to your Mailbox."
 msgstr "Der PIN wurde an deine E-Mail-Adresse gesendet."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:799
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:798
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:804
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:803
 msgid "%1 is required"
 msgstr "%1 ist erforderlich"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:822
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:821
 msgid "Failed to update password for %1"
 msgstr "Passwort für %1 konnte nicht gesetzt werden."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:833
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:832
 msgid "Enroll Participant"
 msgstr "Anmeldung speichern"
 
@@ -961,7 +961,7 @@ msgstr "Neues T-Shirt"
 msgid "Edit Shirt"
 msgstr "T-Shirt bearbeiten"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:128 lib/O2hSrv/GuiPlugin/Transport.pm:127
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:128 lib/O2hSrv/GuiPlugin/Transport.pm:141
 msgid "Remove"
 msgstr "Löschen"
 
@@ -1170,25 +1170,35 @@ msgstr ""
 "anzufragen, ob das Sponsoring so in Ordnung ist. OK?"
 
 #: lib/O2hSrv/GuiPlugin/Transport.pm:68
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:80
+msgid "Order"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Transport.pm:75
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:72
+msgid "Description"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Transport.pm:82
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:86
 msgid "Stempelkarte"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:93
+#: lib/O2hSrv/GuiPlugin/Transport.pm:107
 msgid "New Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:111
+#: lib/O2hSrv/GuiPlugin/Transport.pm:125
 msgid "Edit Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:130
+#: lib/O2hSrv/GuiPlugin/Transport.pm:144
 msgid ""
 "Do you really want to delete the selected Transport? This will only work if "
 "there are no other entries referring to that Transport."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/TransportForm.pm:109
+#: lib/O2hSrv/GuiPlugin/TransportForm.pm:123
 msgid "Add Transport"
 msgstr ""
 
@@ -1201,8 +1211,8 @@ msgstr "Mail an %1 konnte nicht gesendet werden."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Relay"
-#~ msgstr "Stafette"
-
 #~ msgid "Lap length too short"
 #~ msgstr "Rundenlänge zu kurz"
+
+#~ msgid "Relay"
+#~ msgstr "Stafette"

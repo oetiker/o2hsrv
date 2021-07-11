@@ -528,3 +528,9 @@ ALTER TABLE transport_new RENAME to transport;
 COMMIT;
 PRAGMA foreign_keys=on;
 BEGIN;
+
+-- 14 up
+
+ALTER TABLE transport ADD transport_desc TEXT NOT NULL DEFAULT '-';
+ALTER TABLE transport ADD transport_order INTEGER;
+
