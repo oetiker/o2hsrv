@@ -1,5 +1,7 @@
 0.3.0 2021-07-11 20:33:59 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
+ - support part_finv
+ - fix invoice
  - better transport descriptions
  - added fee support
  - startnummer in pdf

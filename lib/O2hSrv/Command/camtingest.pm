@@ -78,7 +78,7 @@ sub ingest ($self,$camtFile) {
         pe.part_email AS enroller_email
     FROM camt54
     JOIN invo ON camt54_invo = invo_id
-    LEFT JOIN part AS pp ON pp.part_invo = invo_id
+    LEFT JOIN part AS pp ON pp.part_invo = invo_id or pp.part_finv = invo_id
     LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
     LEFT JOIN spon ON spon_invo = invo_id
     LEFT JOIN part AS sp ON sp.part_id = spon_part

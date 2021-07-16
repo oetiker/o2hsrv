@@ -17,8 +17,8 @@
 \pagestyle{empty}
 \setlength{\TPHorizModule}{1mm}
 \TPVertModule=\TPHorizModule
-% my $cost = $iv_shirt ? $shirt_price : 0 
-%    + $iv_fee ? $evnt_fee : 0;
+% my $cost = ($iv_shirt ? $shirt_price : 0) 
+%    + ($iv_fee ? $evnt_fee : 0);
 \qrbillsetdata{
   Version=0200,
   creditor={Oltner 2-Stunden-Lauf\\\\4600 Olten\\CH},
@@ -65,7 +65,7 @@ Startgeld&<%= sprintf("%.2f",$evnt_fee) %> CHF\\\
 
 \vspace{3ex}
 
-% if ($iv_fee) {
+% if ($iv_shirt) {
 \textbf{Das T-Shirt erst gedruckt, wenn Deine Zahlung bei uns eingetroffen ist.}
 
 Wir benachrichtigen dich, wenn das

@@ -13,7 +13,7 @@ Name: <%= $part_family %>
 Jahrgang: <%= $part_yearofbirth %>
 Geschlecht: <%= $sex_name %>
 % if ($transport_name) {
-Fortbewegungsmittel: <%= $transport_name %>
+Kategorie: <%= $transport_desc %>
 % }
 % if ($part_email) {
 E-Mail: <%= $part_email %>
@@ -77,7 +77,7 @@ tr:hover {background-color: #ddd;}
 <tr><td>E-Mail:</td><td><%= $part_email %></td></tr>
 % }
 % if ($transport_name) {
-<tr><td>Fortbewegungsmittel:</td><td><%= $transport_name %></td></tr>
+<tr><td>Kategorie:</td><td><%= $transport_desc %></td></tr>
 % }
 % if ($tracktok_tag) {
 <tr><td>TrackTok:</td><td><%= $tracktok_tag %></td></tr>
