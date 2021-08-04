@@ -116,7 +116,7 @@ has eventStarted => sub ($self) {
 
 has shirtList => sub ($self) {
     $self->db->select(
-        'shirt',[\"shirt_id AS key",\"shirt_name AS title"],{
+        'shirt',[\"shirt_id AS key",\"shirt_name || ' – ' || shirt_price || ' CHF' AS title"],{
             shirt_evnt => $self->evntId,
         },{
            order_by => { -asc => 'shirt_id' }

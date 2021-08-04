@@ -1,5 +1,8 @@
-0.3.0 2021-07-11 20:33:59 +0200 Tobias Oetiker <tobi@oetiker.ch>
-
+0.3.0 2021-07-18 19:15:33 +0200 Tobias Oetiker <tobi@oetiker.ch>
+ - default sponsor lang
+ - transport webdata
+ - better translation
+ - added shirt price to selectbox
  - support part_finv
  - fix invoice
  - better transport descriptions

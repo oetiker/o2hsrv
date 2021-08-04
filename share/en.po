@@ -91,7 +91,7 @@ msgstr ""
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:831 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:204
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr ""
@@ -223,7 +223,7 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/GroupForm.pm:96
 #: lib/O2hSrv/GuiPlugin/Part.pm:70 lib/O2hSrv/GuiPlugin/Shirt.pm:53
 #: lib/O2hSrv/GuiPlugin/ShirtForm.pm:54 lib/O2hSrv/GuiPlugin/Sponsor.pm:73
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:102 lib/O2hSrv/GuiPlugin/Transport.pm:53
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:99 lib/O2hSrv/GuiPlugin/Transport.pm:53
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:54
 msgid "Id"
 msgstr ""
@@ -231,7 +231,7 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:49 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
 #: lib/O2hSrv/GuiPlugin/Group.pm:65 lib/O2hSrv/GuiPlugin/Part.pm:78
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:61 lib/O2hSrv/GuiPlugin/Sponsor.pm:81
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:112 lib/O2hSrv/GuiPlugin/Transport.pm:61
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:109 lib/O2hSrv/GuiPlugin/Transport.pm:61
 msgid "Name"
 msgstr ""
 
@@ -404,7 +404,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:731 lib/O2hSrv/GuiPlugin/PartForm.pm:814
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:193
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:190
 msgid "Failed to update record"
 msgstr ""
 
@@ -1030,35 +1030,35 @@ msgid "English"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:61
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:69
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:66
 msgid "Language"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:74
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:71
 msgid "Select Language"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:81
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:78
 msgid "Please decide on your Sponsors Language"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:107
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:104
 msgid "Part"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:121
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:118
 msgid "Betrag fix (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:126
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:123
 msgid "Betrag pro km (CHF)"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:131
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:128
 msgid "Sponsor Contact EMail"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:133
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:130
 msgid ""
 "When you save this form, we will send email to your sponsor, asking for "
 "confirmation of the sponsorship. There will be a link in the email message "
@@ -1067,15 +1067,15 @@ msgid ""
 "and enter your own email address here."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:137
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:134
 msgid "Email"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:145
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:142
 msgid "Custom Address for Invoice"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:144
 msgid ""
 "After the event, we will send an invoice to your Sponsor. We will be sending "
 "the invoice by eMail, normally it will just have the name of your sponsor "
@@ -1083,11 +1083,11 @@ msgid ""
 "field to specify it."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:151
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:148
 msgid "Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:155
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152
 msgid ""
 "Dr. Peter Marx\n"
 "Director\n"
@@ -1096,19 +1096,19 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:171
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
 msgid "Access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:177
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:174
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:208
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:205
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."

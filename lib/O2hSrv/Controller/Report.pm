@@ -273,8 +273,11 @@ SELECT
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
     '${bu}' || part_id AS link,
-    CASE WHEN spon_pkm > 0 OR spon_fix > 0 THEN true ELSE false END AS spon_ok
-FROM partview
+    CASE WHEN spon_pkm > 0 OR spon_fix > 0 THEN true ELSE false END AS spon_ok,
+    transport_id as transport_id,
+    transport_desc as transport_desc,
+    transport_name as transport_name
+FROM partview LEFT JOIN transport ON part_transport = transport_id
 WHERE
     part_publish = 1
     AND part_evnt = ?
@@ -290,12 +293,14 @@ SELECT
     CASE WHEN grop_money THEN printf('%.0f',expected_chf) ELSE NULL END AS expected_chf,
     CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received_chf,
     printf('%.0f',distance_km) AS distance_km,
-    parts
+    parts,
+    pub_part
 FROM
     grop
 JOIN (SELECT
         part_grop,
         COUNT(*) AS parts,
+        CASE WHEN SUM(CASE WHEN part_publish THEN 1 ELSE 0 END) > 0 THEN 'yes' ELSE NULL END AS pub_part,
         SUM(spon_fix) AS spon_fix,
         SUM(spon_pkm) AS spon_pkm,
         SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
@@ -305,8 +310,16 @@ JOIN (SELECT
     WHERE part_evnt = ?
     GROUP BY part_grop
 ) AS x ON x.part_grop = grop_id
-WHERE parts > 1
+WHERE parts >= 1
 ORDER BY grop_name
+SQL_END
+        transport => $db->query(<<"SQL_END",$ev,$ev)->hashes->to_array,
+SELECT transport_id AS id, transport_name AS name, transport_desc AS desc, inuse
+FROM transport 
+ LEFT JOIN (SELECT part_transport, COUNT(*) AS inuse FROM part WHERE part_evnt = ? GROUP BY part_transport)
+  ON transport_id = part_transport
+WHERE transport_evnt = ?
+ORDER BY transport_id
 SQL_END
         meta => $db->query(<<"SQL_END",$ev)->hash,
 SELECT

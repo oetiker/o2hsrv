@@ -115,8 +115,34 @@ paths:
                           nullable: true
                         link:
                           type: string
+                        transport_id:
+                          type: string
+                          nullable: true
+                        transport_name:
+                          type: string
+                          nullable: true
+                        transport_desc:
+                          type: string
+                          nullable: true
+                        link:
+                          type: string
                         spon_ok:
                           type: boolean
+                  transport:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        desc:
+                          type: string
+                        inuse:
+                          type: string
+                          nullable: true
                   grop:
                     type: array
                     items:
@@ -147,6 +173,9 @@ paths:
                           nullable: true
                         parts:
                           type: string
+                        pub_part:
+                          type: string
+                          nullable: true
                   meta:
                     type: object
                     additionalProperties: false

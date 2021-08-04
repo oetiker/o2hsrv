@@ -26,7 +26,8 @@ Gruppe: <%= $grop_name %>
 % }
 Datum der Anmeldung: <%= $part_create_ts %>
 
-Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf https://www.o2h.ch/spon.de.html
+Nun gehts auf Sponsorensuche. Auf unserer Website haben wir ein paar Tipps zusammengestellt auf
+https://www.o2h.ch/#spon-tip
 
 Du kannst deinen Sponsoren auch deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können sie ihr Sponsoring gleich selber eintragen.
 

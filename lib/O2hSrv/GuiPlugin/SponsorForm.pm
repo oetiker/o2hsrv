@@ -54,14 +54,11 @@ my %langMap = (
 
 has sponLang => sub ($self) {
     my @evntLangs = @{$self->app->evntLangs};
-    if (@evntLangs == 1) {
+    if (scalar @evntLangs == 1) {
         return {
             key => 'spon_lang',
             widget => 'hiddenText',
             label => trm('Language'),
-            getter => sub {
-                return $evntLangs[0];
-            }
         }
     }
     return {
@@ -232,7 +229,8 @@ sub getAllFieldValues {
     my $self = shift;
     my $args = shift;
     return {
-        spon_part => $args->{part_id}
+        spon_part => $args->{part_id},
+        spon_lang => $self->app->evntLangs->[0],
     } if $self->config->{type} ne 'edit';
 
     my $id = $args->{selection}{spon_id};
