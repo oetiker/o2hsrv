@@ -2,22 +2,22 @@
 msgid "Wrong password!"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:429
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:507
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:423
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:500
 msgid "Access Denied"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:434
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:514
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:428
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:507
 msgid "Plugin Name missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:440
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:434
 msgid "Upload Missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:449
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:524
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:443
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:517
 msgid "Data Decoding Problem %1"
 msgstr ""
 
@@ -844,11 +844,11 @@ msgstr ""
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:622 lib/O2hSrv/GuiPlugin/PartForm.pm:631
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:623 lib/O2hSrv/GuiPlugin/PartForm.pm:641
 msgid "Shirt Size"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:643
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:634
 msgid "I need no Shirt"
 msgstr ""
 
@@ -860,7 +860,7 @@ msgstr ""
 msgid "Please proved a shipping address."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:713
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:712
 msgid "No, you may not edit this user!"
 msgstr ""
 

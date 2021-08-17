@@ -16,7 +16,7 @@ Soeben hat <%= $part_name %> (<%= $part_email // $enro_email %>) Sie als Sponsor
 % }
 
 % if ($transport_name) {
-Fortbewegungsmittel: $transport_name
+Kategorie: <%= $transport_name %>
 % }
 
 Bitte öffnen Sie folgenden Link, um ihren Beitrag zu bestätigen und allenfalls zu bearbeiten.

@@ -319,7 +319,7 @@ FROM transport
  LEFT JOIN (SELECT part_transport, COUNT(*) AS inuse FROM part WHERE part_evnt = ? GROUP BY part_transport)
   ON transport_id = part_transport
 WHERE transport_evnt = ?
-ORDER BY transport_id
+ORDER BY transport_order
 SQL_END
         meta => $db->query(<<"SQL_END",$ev)->hash,
 SELECT

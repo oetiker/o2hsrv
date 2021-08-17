@@ -5,9 +5,9 @@
     <div>
     <b><%= $part_name %></b> macht am <%= $evnt_date %> beim <%= $evnt_name %> mit.
 % if ($transport_name) {
-    <%= $part_name %> nimmt in der Kategorie <%= $transport_name %> teil.
+    <%= $part_name %> nimmt in der <b>Kategorie <%= $transport_name %></b> teil.
 % }
-    Sie sind in <%= $part_sex == 1 ? 'ihrer' : 'seiner' %> Sponsor*innenliste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
+    Sie sind in <%= $part_sex == 2 ? 'seiner' : 'ihrer' %> Sponsor*innenliste erfasst. Im untenstehenden Formular können Sie Ihre Angaben anpassen.
     </div>
 
         <form method="POST" enctype="multipart/form-data" class="uk-form-stacked">
@@ -49,10 +49,10 @@
             </div>
         </div>
         <div  class="uk-margin">
-            <label class="uk-form-label">Adresse für Rechnung (optional)</label>
+            <label class="uk-form-label">Anschrift für Rechnung (optional)</label>
             <div class="uk-form-controls">
-%= text_area 'spon_postaladdress' => $spon_postaladdress, class => 'uk-textarea', style=>'height: 20ex;';
-                <div class="uk-text-small">Diese Adresse wird auf der Rechnung aufgedruckt. Die Rechnung wird in jedem Fall per E-Mail zugestellt.</div>
+%= text_area 'spon_postaladdress' => $spon_postaladdress, class => 'uk-textarea', style=>'height: 20ex;', placeholder=>"Ein Name\nStrasse Nr\n1243 Musterdorf";
+                <div class="uk-text-small">Diese Anschrift wird auf der Rechnung aufgedruckt. Die Rechnung wird in jedem Fall per E-Mail zugestellt.</div>
             </div>
         </div>
         <div class="uk-margin">

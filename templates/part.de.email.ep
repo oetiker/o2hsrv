@@ -89,7 +89,7 @@ tr:hover {background-color: #ddd;}
 <tr><td>Datum:</td><td><%= $part_create_ts %></td></tr>
 </table>
 
-<p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://www.o2h.ch/spon.de.html">Tipps zusammengestellt</a>.</p>
+<p>Nun geht es auf Sponsorensuche. Auf unserer Website haben wir ein paar <a href="https://o2h.ch#spon-tip">Tipps zusammengestellt</a>.</p>
 
 <p>Du kannst Deinen Sponsoren auch Deinen persönlichen Sponsoren-Link <%= $spon_link %> mitteilen. Damit können diese ihr Sponsoring gleich selber eintragen.</p>
 

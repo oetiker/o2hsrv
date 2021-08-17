@@ -16,7 +16,7 @@ Hallo Merhaba <%= $spon_name // '' %>
 % }
 
 % if ($transport_name) {
-Fortbewegungsmittel: $transport_name
+Fortbewegungsmittel: <%= $transport_name %>
 % }
 
 

@@ -617,23 +617,14 @@ has formCfg => sub ($self) {
                 }
             },
 
-            ($type =~ /edit$/ and $gotIv ) ? ({
-                key => 'shirt_name',
-                label => trm('Shirt Size'),
-                widget => 'text',
-                set => {
-                    readOnly => true,
-                    %visibility
-                },
-            }):(
-            {
+            ($type =~ /edit$/ and (not $gotIv or $self->user->may('admin')) ) ? (
+                            {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),
                 widget => 'selectBox',
                 reloadOnFormReset => false,
                 triggerFormReset => true,
                 set => {
-                    $gotIv ? ( enabled => false ):(),
                     %visibility
                 },
                 cfg => {
@@ -645,7 +636,16 @@ has formCfg => sub ($self) {
                         @{$shirts->to_array}
                     ]
                 },
-            }),
+            }):({
+                key => 'shirt_name',
+                label => trm('Shirt Size'),
+                widget => 'text',
+                set => {
+                    readOnly => true,
+                    %visibility
+                },
+            }
+            ),
             $self->shirtAddr ? (
             {
                 key => 'part_shirt_address',
@@ -677,7 +677,6 @@ has actionCfg => sub {
     my $handler = sub ($self,$args) {
         my %metaInfo;
         my $db = $self->db;
-        my $gotIv;
         my %data;
         $data{part_evnt} = $self->evntId;
         my $formCfg = $self->formCfg;
@@ -716,7 +715,8 @@ has actionCfg => sub {
                 part_id => $data{part_id}
             })->hash;
 
-            if ($gotIv = $part->{part_invo}){
+            if ($part->{part_invo} and 
+                not ($self->user->may('admin') and $data{part_shift})) {
                 delete $data{part_shirt};
                 delete $data{part_shirt_address};
             }
