@@ -198,9 +198,18 @@ sub validate ($self) {
 }
 
 sub sendSponsorStatus ($self,$spon_id) {
-    my $spon = $self->db->select(\'spon join part on spon_part = part_id','spon_email,part_evnt',{
+    my $spon = $self->db->select(\'spon join part on spon_part = part_id join evnt ON part_evnt = evnt_id','*',{
         spon_id => $spon_id
     })->hash;
+    if ($spon->{part_email}) {
+        $self->sponForm->mailer($spon)->sendMail({
+            to => $spon->{part_email},
+            template => $self->lngTmpl('partspon',
+                ext=>'email',lng=>'de'
+            ),
+            args => $spon
+         });
+    }
     my $data = $self->db->select(\'spon join part on spon_part = part_id join evnt on part_evnt = evnt_id left join transport on part_transport = transport_id','spon.*,evnt.*,part_given,part_family,part_id',{
         spon_email => $spon->{spon_email},
         part_evnt => $spon->{part_evnt},

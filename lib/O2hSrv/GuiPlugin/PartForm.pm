@@ -572,7 +572,6 @@ has formCfg => sub ($self) {
         },
         ) : (),
         $transports->size ? (
-            $type ne 'new' ? (
             {
                 widget => 'header',
                 label => trm('Your Transport'),
@@ -581,7 +580,7 @@ has formCfg => sub ($self) {
                 set => {
                     %visibility 
                 }
-            }):(),
+            },
             {
                 key => 'part_transport',
                 label => trm('Transport'),
@@ -617,7 +616,7 @@ has formCfg => sub ($self) {
                 }
             },
 
-            ($type =~ /edit$/ and (not $gotIv or $self->user->may('admin')) ) ? (
+            (not $gotIv or $self->user->may('admin')) ? (
                             {
                 key => 'part_shirt',
                 label => trm('Shirt Size'),

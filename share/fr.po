@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-17 09:41+0200\n"
+"POT-Creation-Date: 2021-08-18 22:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,7 +111,7 @@ msgstr "Créer un compte admin"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:831 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:830 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:204
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
@@ -425,7 +425,7 @@ msgid "At which age to pay fee"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:731 lib/O2hSrv/GuiPlugin/PartForm.pm:814
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:730 lib/O2hSrv/GuiPlugin/PartForm.pm:813
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:190
 msgid "Failed to update record"
 msgstr "L'entrée n'a pas pu être mise à jour."
@@ -544,11 +544,11 @@ msgstr "Projet de groupe"
 msgid "What are you going to use the money for?"
 msgstr "À quoi servira l'argent ?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:745
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:744
 msgid "Saved"
 msgstr "enregistrée"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:746
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:745
 msgid "Your changes have been saved."
 msgstr "Les modifications sont enregistrées."
 
@@ -572,7 +572,7 @@ msgstr "Genre"
 msgid "Year of Birth"
 msgstr "Année de naissance"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:99 lib/O2hSrv/GuiPlugin/PartForm.pm:587
+#: lib/O2hSrv/GuiPlugin/Part.pm:99 lib/O2hSrv/GuiPlugin/PartForm.pm:586
 msgid "Transport"
 msgstr "Moyen de transport"
 
@@ -855,11 +855,11 @@ msgstr ""
 msgid "SponsorLink"
 msgstr "Lien du sponsor"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:578
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:577
 msgid "Your Transport"
 msgstr "Ton moyen de transport"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:579
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:578
 msgid ""
 "If you already lined up people sponsoring you by distance, modifying your "
 "means of transport will invalidate all the relevant confirmations."
@@ -867,79 +867,79 @@ msgstr ""
 "Ici, tu peux choisir ton moyen de transport. Si tu souhaites le modifier "
 "ultérieurement, tu dois confirmer à nouveau les engagements des sponsors."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:597
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:596
 msgid "Select your Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:603
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:602
 msgid "Please decide on your transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:612
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:611
 msgid "Lauf T-Shirt Order"
 msgstr "Commander un T-shirt"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:613
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:612
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:623 lib/O2hSrv/GuiPlugin/PartForm.pm:641
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:622 lib/O2hSrv/GuiPlugin/PartForm.pm:640
 msgid "Shirt Size"
 msgstr "Taille du T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:634
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:633
 msgid "I need no Shirt"
 msgstr "Je ne commande pas de T-shirt"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:652
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:651
 msgid "Shirt Shipping Address"
 msgstr "Adresse de livraison"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:661
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:660
 msgid "Please proved a shipping address."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:712
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:711
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:758
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:757
 msgid "Edit Sponsor List"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:761
 msgid "Sponsor Table"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:762
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:776
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:775
 msgid "Request Token"
 msgstr "Envoyer le code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:792
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:791
 msgid "Token sent"
 msgstr "Envoi du code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:792
 msgid "The token has been sent to your Mailbox."
 msgstr "Le code PIN a été envoyé à votre adresse électronique."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:798
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:797
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:803
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:802
 msgid "%1 is required"
 msgstr "%1 est nécessaire"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:821
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:820
 msgid "Failed to update password for %1"
 msgstr "Le mot de passe pour %1 n'a pas pu être défini."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:832
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:831
 msgid "Enroll Participant"
 msgstr "Sauvegarder l'enregistrement"
 
