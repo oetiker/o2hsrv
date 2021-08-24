@@ -39,9 +39,9 @@ All the methods of L<CallBackery::GuiPlugin::AbstractForm> plus:
 
 =cut
 
-sub db ($self) {
+has db => sub ($self) {
     $self->app->database->sql->db;
-}
+};
 
 
 
@@ -265,6 +265,7 @@ LEFT JOIN transport ON pp.part_transport = transport_id
 WHERE spon_id = ?
 SQL_END
     if ($data->{spon_confirmed_ts}) {
+        $self->log->debug("Resetting spon confirmation");
         $self->db->update('spon',{
            spon_confirmed_ts => undef 
         }, {

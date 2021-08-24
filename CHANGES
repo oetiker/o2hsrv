@@ -1,4 +1,6 @@
 0.3.0 2021-07-18 19:15:33 +0200 Tobias Oetiker <tobi@oetiker.ch>
+ - allow for deleting 'my part enrolments'
+ - fix password rest link
  - email on sponsoring zusage
  - allow tshirt edit for admin
  - better templates

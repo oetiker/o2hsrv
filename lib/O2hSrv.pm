@@ -534,3 +534,15 @@ BEGIN;
 ALTER TABLE transport ADD transport_desc TEXT NOT NULL DEFAULT '-';
 ALTER TABLE transport ADD transport_order INTEGER;
 
+-- 15 up
+
+DROP VIEW partview;
+CREATE VIEW partview AS
+    SELECT part.*,grop.*,sponview.*,
+      partdistview_distance_km AS partview_distance_km,
+      sponview_expected_chf AS partview_spon_chf
+    FROM part
+    JOIN partdistview ON partdistview.part_id = part.part_id
+    LEFT JOIN sponview ON spon_part = part.part_id
+    LEFT JOIN grop ON part_grop = grop_id
+    WHERE part_cancellation_ts IS NULL;

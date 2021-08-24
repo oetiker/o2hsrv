@@ -16,7 +16,7 @@ SELECT COUNT(*) AS count,
     shirt_name AS model
 FROM part
 JOIN shirt ON part_shirt = shirt_id
-WHERE part_evnt = ?
+WHERE part_evnt = ? AND part_cancellation_ts is NULL
 GROUP BY part_shirt
 ORDER BY shirt_id
 SQL_END
@@ -49,7 +49,7 @@ SELECT pp.part_id,
        LEFT JOIN part AS pe ON pp.part_enroller = pe.part_id
        LEFT JOIN camt54 ON camt54_invo = pp.part_invo
        LEFT JOIN invo ON invo_id = pp.part_invo
-WHERE pp.part_evnt = ?
+WHERE pp.part_evnt = ? AND pp.part_cancellation_ts is NULL
 ORDER BY pp.part_family, pp.part_given
 SQL_END
     for my $row (@$shirts){
@@ -136,7 +136,7 @@ SELECT distinct $cols
    join part on spon_part = part_id
    left join invo on invo_id = spon_invo
    left join camt54 on camt54_invo = spon_invo
-   where part_evnt = ? order by spon_invo;
+   where part_evnt = ? AND part_cancellation_ts is NULL order by spon_invo;
 SQL_END
     for my $row (@$data) {
        for my $key (%$row) {
@@ -182,7 +182,7 @@ JOIN (SELECT
     WHERE part_evnt = ?
     GROUP BY part_grop
 ) AS x ON x.part_grop = grop_id
-WHERE parts > 1
+WHERE parts > 1 AND gb.part_cancellation_ts is NULL
 ORDER BY grop_name
 SQL_END
     for my $row (@$data) {

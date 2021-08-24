@@ -59,13 +59,13 @@ All the methods of L<CallBackery::GuiPlugin::AbstractForm> plus:
 
 =cut
 
-sub sponForm ($self) {
+has sponForm => sub ($self) {
     O2hSrv::GuiPlugin::SponsorForm->new(
         controller => $self->controller,
         app => $self->app,
         log => $self->log
     );
-}
+};
 
 
 sub db ($self) {
@@ -87,7 +87,7 @@ has partId => sub ($self) {
     }
     if ($type eq 'edit') {
         my $args = $self->args;
-        $self->log->debug("partId ".dumper($args));
+        #$self->log->debug("partId ".dumper($args));
         my $id = ( $args->{selection}{part_id} // $args->{currentFormData}{part_id} // $args->{part_id} )
             or die mkerror(39458,trm("No selection Part Id Found"));
         if ($self->user->mayIEditPart($id)){
@@ -679,7 +679,7 @@ has actionCfg => sub {
         my %data;
         $data{part_evnt} = $self->evntId;
         my $formCfg = $self->formCfg;
-        $self->log->debug(dumper $formCfg);
+        #$self->log->debug(dumper $formCfg);
         for my $entry (@{$formCfg}) {
             next if $entry->{key} !~ /^part_/;
             next if $entry->{set}{readOnly};
@@ -687,9 +687,8 @@ has actionCfg => sub {
             $data{$entry->{key}} = $args->{$entry->{key}};
         }
         $data{part_id} = $args->{part_id} if $args->{part_id};
-        $self->log->debug('action data: '.dumper(\%data));
-        my $tx = $db->begin;
-        
+        #$self->log->debug('action data: '.dumper(\%data));
+        my $tx = $db->begin('IMMEDIATE');
         if ($type eq 'enroll' or $type eq 'add') {
             $data{part_create_ts} = time;
             $data{part_evnt} = $self->evntId;
@@ -722,7 +721,9 @@ has actionCfg => sub {
             # sqlite is particular in this way
             $data{part_distance_km} = undef
                 unless $data{part_distance_km};
-            $self->log->debug(dumper \%data);
+            #self->log->debug(dumper \%data);
+
+
             $db->update('part', \%data,{
                 part_id => $data{part_id},
                 part_evnt => $self->evntId,
@@ -782,7 +783,7 @@ has actionCfg => sub {
                     args => {
                         token => $self->getToken(lc($args->{email})),
                         email => lc($args->{email}),
-                        app => $type eq 'pwreset' ? 'passwortreset' : 'registration',
+                        app => $type eq 'pwreset' ? 'passwordreset' : 'registration',
                         url => $self->app->config->cfgHash->{BACKEND}{base_url}
                     }
                 });
@@ -872,9 +873,6 @@ LEFT JOIN (
 LEFT JOIN shirt ON part_shirt = shirt_id
 WHERE part_id = ? AND part_evnt = ?
 SQL_END
-    $data->{part_cancellation_ts} = localtime($data->{part_cancellation_ts})
-        ->strftime("%d.%m.%Y")
-        if $data->{part_cancellation_ts};
     $data->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
         . '/' . $data->{part_id} if $data->{part_id};
     return $data;
@@ -922,16 +920,13 @@ sub confirmMail ($self,$db,$partId) {
 }
 
 sub resetSposorConfirmation ($self,$db,$partId) {
+    $self->sponForm->db($db);
     my $spons = $db->select('spon','*',{ -and =>[
         spon_part => $partId,
-        -bool => 'spon_pkm > 0'
-        -bool => 'spon_confirmed_ts > 0'
-    ]})->hashes->each(sub ($rec)  {
-        $db->update('spon',{
-            spon_confirmed_ts => undef
-        },{
-            spon_id => $rec->{spon_id}
-        });
+        -bool => \'spon_pkm > 0',
+        -bool => \'spon_confirmed_ts > 0'
+    ]})->hashes;
+    $spons->each(sub ($rec,$)  {
         $self->sponForm->sendVerificationMail($rec->{spon_id})
     });
 }

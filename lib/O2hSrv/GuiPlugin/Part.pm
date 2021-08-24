@@ -239,7 +239,7 @@ has actionCfg => sub ($self) {
             label => trm('Delete Participant'),
             action => 'submitVerify',
             addToContextMenu => true,
-            question => trm('Do you really want to delete the selected Participant. This will only work if there are no other entries refering to that participant. Maybe edit the Cancellation Date instead.'),
+            question => trm('Do you really want to delete the selected Participant?'),
             key => 'delete',
             buttonSet => {
                 enabled => false
@@ -253,13 +253,16 @@ has actionCfg => sub ($self) {
                 my $id = $args->{selection}{part_id};
                 die mkerror(4992,"You have to select a participant first")
                     if not $id;
-                $self->db->delete('part',{
-                    part_id => $id,
-                    $adm ? () : (
-                        part_enroller => $partId
-                    ),
-                    part_evnt => $evntId,
-                    part_invo => undef
+                $self->db->update('part',{
+                        part_cancellation_ts => time,
+                        part_email => \["part_email || ?","-".time ]
+                    },
+                    {
+                        part_id => $id,
+                        $adm ? () : (
+                            part_enroller => $partId
+                        ),
+                        part_evnt => $evntId,
                 });
                 die mkerror(9834,trm("Failed to remove participant"))
                    unless $self->db->query('SELECT changes() AS c')
@@ -314,11 +317,12 @@ sub WHERE {
     my $where = {
         -and => [
             "p.part_evnt" => $evnt_id,
-            "p.part_id" => { '!=' => $self->user->partId },
-            -or => [
-                $adm ? () : ("p.part_enroller" => $partId),
+            $adm ? () : (-or => [
+                "p.part_id" => $partId,
+                "p.part_enroller" => $partId,
                 $myGrop ? ("p.part_grop" => $myGrop) : (),
-            ]
+            ]),
+            'p.part_cancellation_ts' => undef
         ]
     };
 
@@ -408,14 +412,17 @@ SQL_END
     my $adm = $self->user->may('admin');
     my $partId = $self->user->partId;
     for my $row (@$data) {
-        my $ok = ( $adm or $row->{part_enroller} == $partId )
+        my $ok = ( $adm or $row->{part_enroller} == $partId or $row->{part_id} == $partId)
             ? true : false;
+        if ($row->{part_id} == $partId) {
+            $row->{the_name} = "$row->{the_name} (ICH)";
+        }
         $row->{_actionSet} = {
             edit => {
                 enabled => $ok
             },
             delete => {
-                enabled => ($ok and not $row->{part_invo}) ? true : false,
+                enabled => ($ok and $row->{part_id} != $partId) ? true : false,
             },
             sponsor => {
                 enabled => $ok,
