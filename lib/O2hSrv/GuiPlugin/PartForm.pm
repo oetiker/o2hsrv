@@ -709,7 +709,7 @@ has actionCfg => sub {
         else {
             die mkerror(5739,trm("No, you may not edit this user!"))
                 unless $self->user->mayIEditPart($args->{part_id});
-            my $part = $db->select('part','*',{
+            my $part = $db->select(['part',[-left => 'transport','transport_id','part_transport']],'*',{
                 part_id => $data{part_id}
             })->hash;
 
@@ -731,7 +731,7 @@ has actionCfg => sub {
             die mkerror(3834,trm("Failed to update record"))
                 unless $db->query('SELECT changes() AS c')
                     ->hash->{c} == 1;
-            $self->resetSposorConfirmation($db,$data{part_id})
+            $self->resetSposorConfirmation($db,$data{part_id},$part->{transport_name})
                 if $part->{part_transport} 
                     and $part->{part_transport} != $data{part_transport};
         }
@@ -919,7 +919,7 @@ sub confirmMail ($self,$db,$partId) {
     });
 }
 
-sub resetSposorConfirmation ($self,$db,$partId) {
+sub resetSposorConfirmation ($self,$db,$partId,$transport_old) {
     $self->sponForm->db($db);
     my $spons = $db->select('spon','*',{ -and =>[
         spon_part => $partId,
@@ -927,7 +927,7 @@ sub resetSposorConfirmation ($self,$db,$partId) {
         -bool => \'spon_confirmed_ts > 0'
     ]})->hashes;
     $spons->each(sub ($rec,$)  {
-        $self->sponForm->sendVerificationMail($rec->{spon_id})
+        $self->sponForm->sendVerificationMail($rec->{spon_id},$transport_old);
     });
 }
 

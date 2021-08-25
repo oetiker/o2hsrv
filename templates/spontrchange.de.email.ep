@@ -1,0 +1,40 @@
+Subject: <%= $part_name %> hat die Kategorie gewechselt ...
+# Reply-To: <%= $part_email // $enro_email %>
+----
+Guten Tag <%= $spon_name // '' %>
+
+Sie haben <%= $part_name %> (<%= $part_email // $enro_email %>) einen Betrag von <%= $spon_pkm %> CHF pro Kilometer für den <%= $evnt_name %> zugesagt.
+
+Nun hat <%= $part_name %> die Kategorie von "<%= $transport_old %>" zu
+"<%= $transport_name %>" gewechselt. Wir haben daher ihre Sponsoring Zusage wieder als unbestätigt markiert.
+
+
+Bitte öffnen Sie folgenden Link, um ihren Beitrag unter den geänderten Bedingungen erneute zu bestätigen und allenfalls zu bearbeiten.
+
+  <%= "${url}/yes" %>
+
+Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies  bitte auch wissen, indem Sie auf folgenden Link klicken:
+
+  <%= "${url}/no" %>
+
+Freundliche Grüsse
+OK <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<body>
+<p>Guten Tag <%= $spon_name // '' %></p>
+
+<p>Sie haben <%= $part_name %> (<%= $part_email // $enro_email %>) einen Betrag von <%= $spon_pkm %> CHF pro Kilometer für den <%= $evnt_name %> zugesagt.</p>
+
+<p>Nun hat <%= $part_name %> die Kategorie von "<%= $transport_old %>"" zu
+"<%= $transport_name %>"" gewechselt. Wir haben daher ihre Sponsoring Zusage wieder als unbestätigt markiert.</p>
+
+<p>Bitte öffnen Sie folgenden Link, um ihren Beitrag unter den geänderten Bedingungen erneute zu <a href="<%= "${url}/yes" %>">bestätigen und allenfalls zu bearbeiten</a>.</p>
+
+<p>Wenn das Sponsoring nicht in Ihrem Sinn ist, lassen Sie uns dies bitte <a href="<%= "${url}/no" %>">auch wissen</a>.</p>
+
+<p>Freundliche Grüsse<br/>
+OK <%= $evnt_name %></p>
+</body>
+</html>

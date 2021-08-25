@@ -242,7 +242,7 @@ sub getAllFieldValues {
     return $data;
 }
 
-sub sendVerificationMail ($self,$spon_id) {
+sub sendVerificationMail ($self,$spon_id,$transport_old=undef) {
     $self->log->debug("Sending mail for $spon_id");
     my $data = $self->db->query(<<'SQL_END',$spon_id)->hash;
 SELECT
@@ -279,9 +279,10 @@ SQL_END
         . "/REST/v1/sc/${spon_id}/"
         . $self->sponToken($spon_id);
     # $self->log->debug(dumper $data);
+    $data->{transport_old} = $transport_old;
     $self->mailer($data)->sendMail({
         to => $data->{spon_email},
-        template => $self->controller->lngTmpl('sponcheck',ext=>'email',lng=>$data->{spon_lang}),
+        template => $self->controller->lngTmpl($transport_old ? 'spontrchange' : 'sponcheck',ext=>'email',lng=>$data->{spon_lang}),
         args => $data
     });
     $self->db->update('spon',{

@@ -55,7 +55,7 @@ OK <%= $evnt_name %>
 </ul>
 
 % if ($transport_name) {
-<p>Fortbewegungsmittel: $transport_name</p>
+<p>Fortbewegungsmittel: <%= $transport_name %></p>
 % }
 
 <p>Bitte <a href='<%= "$url/yes" %>'>öffnen Sie Ihren Eintrag</a>, um Ihr Sponsoring zu bestätigen und allenfalls anzupassen.</p>
