@@ -3,6 +3,7 @@ use Mojo::Base 'CallBackery::GuiPlugin::AbstractTable', -signatures;
 use CallBackery::Translate qw(trm);
 use CallBackery::Exception qw(mkerror);
 use Mojo::JSON qw(true false);
+use Mojo::Util qw(dumper);
 use Time::Piece;
 use Text::ParseWords;
 
@@ -75,30 +76,37 @@ has tableCfg => sub {
             primary => true
         },
         {
+            label => trm('SNR'),
+            type => 'number',
+            width => '2*',
+            key => 'part_snr',
+            sortable => true,
+        },
+        {
             label => trm('Name'),
             type => 'string',
-            width => '6*',
+            width => '5*',
             key => 'the_name',
             sortable => true,
         },
         {
             label => trm('Sex'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'sex_name',
             sortable => true,
         },
         {
             label => trm('Year of Birth'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'part_yearofbirth',
             sortable => true,
         },
         {
             label => trm('Transport'),
             type => 'string',
-            width => '6*',
+            width => '3*',
             key => 'transport_name',
             sortable => true,
         },
@@ -120,28 +128,52 @@ has tableCfg => sub {
         {
             label => trm('TrackTok'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'tracktok_tag',
             sortable => false,
         },
         {
             label => trm('TT Distance'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'trackview_distance_km',
             sortable => false,
         },
         {
             label => trm('SD Distance'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'part_distance_km',
             sortable => false,
         },
         {
+            label => trm('CHF'),
+            type => 'string',
+            width => '1*',
+            key => 'spon_fix',
+        },
+        {
+            label => trm('CHF/km'),
+            type => 'string',
+            width => '1*',
+            key => 'spon_pkm',
+        },
+        {
+            label => trm('CHF Expected'),
+            type => 'string',
+            width => '1*',
+            key => 'partview_spon_chf',
+        },
+        {
+            label => trm('SponsorLink'),
+            type => 'string',
+            width => '1*',
+            key => 'spon_link',
+        },
+        {
             label => trm('Group'),
             type => 'string',
-            width => '6*',
+            width => '2*',
             key => 'grop_name',
             sortable => false,
         },
@@ -156,22 +188,22 @@ has tableCfg => sub {
         {
             label => trm('Shirt'),
             type => 'string',
-            width => '6*',
+            width => '3*',
             key => 'shirt_name',
             sortable => false,
         },
         {
             label => trm('Shirt Address'),
             type => 'string',
-            width => '6*',
+            width => '1*',
             key => 'part_shirt_address',
-            sortable => true,
+            sortable => false,
         },
         ) : (),
         {
             label => trm('Pubish'),
             type => 'string',
-            width => '6*',
+            width => '1*',
             key => 'part_publish',
             sortable => true,
         },
@@ -271,7 +303,7 @@ has actionCfg => sub ($self) {
                 return {
                     action => 'reload',
                 };
-            }
+            },
         },
         {
             label => trm('Edit Sponsorlist'),
@@ -294,6 +326,7 @@ has actionCfg => sub ($self) {
                 }
             }
         },
+        $self->makeExportAction()
     ];
 };
 
@@ -352,11 +385,12 @@ sub WHERE {
     return $where;
 }
 
-sub getTableRowCount ($self,$args,$options){
+sub getTableRowCount ($self,$args,$options={}) {
     return $self->db->select(\'part as p',[\'COUNT(*) AS count'],$self->WHERE($args))->hash->{count};
 }
 
-sub getTableData ($self,$args,$options){
+sub getTableData ($self,$args,$options={}){
+    $self->log->debug(dumper [$args,$options]);
     my $SORT = '';
     my $db = $self->db;
     my $dbh = $db->dbh;
@@ -378,6 +412,7 @@ sub getTableData ($self,$args,$options){
         p.part_given || ' ' || p.part_family AS the_name,
         sex_name,
         p.part_email,
+        p.part_snr,
         p.part_enroller,
         p.part_email_validated_ts,
         p.part_yearofbirth,
@@ -390,6 +425,7 @@ sub getTableData ($self,$args,$options){
         p.part_shirt_address,
         p.part_publish,
         p.part_invo,
+        p.part_id,
         p.part_mailinglist,
         p.part_distance_km,
         trackview_distance_km,
@@ -414,7 +450,9 @@ SQL_END
     for my $row (@$data) {
         my $ok = ( $adm or $row->{part_enroller} == $partId or $row->{part_id} == $partId)
             ? true : false;
-        if ($row->{part_id} == $partId) {
+        $row->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
+        . '/' . $row->{part_id};
+        if ($partId == $row->{part_id}){
             $row->{the_name} = "$row->{the_name} (ICH)";
         }
         $row->{_actionSet} = {

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-24 21:48+0200\n"
+"POT-Creation-Date: 2021-08-27 14:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,22 +20,22 @@ msgstr ""
 msgid "Wrong password!"
 msgstr "Falsches Passwort!"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:423
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:500
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:424
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:501
 msgid "Access Denied"
 msgstr "Zugriff verweigert"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:428
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:507
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:429
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:508
 msgid "Plugin Name missing"
 msgstr "Plugin-Name fehlt"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:434
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:435
 msgid "Upload Missing"
 msgstr "Upload fehlt"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:443
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:517
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:444
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:518
 msgid "Data Decoding Problem %1"
 msgstr "Dekodierungsproblem %1"
 
@@ -47,7 +47,7 @@ msgstr ""
 msgid "sorry, don't know the field you are talking about"
 msgstr "Das gewählte Feld ist unbekannt."
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:132
 msgid "Export %1"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:41 lib/O2hSrv/GuiPlugin/EvntForm.pm:69
 #: lib/O2hSrv/GuiPlugin/Group.pm:57 lib/O2hSrv/GuiPlugin/GroupForm.pm:96
-#: lib/O2hSrv/GuiPlugin/Part.pm:70 lib/O2hSrv/GuiPlugin/Shirt.pm:53
+#: lib/O2hSrv/GuiPlugin/Part.pm:71 lib/O2hSrv/GuiPlugin/Shirt.pm:53
 #: lib/O2hSrv/GuiPlugin/ShirtForm.pm:54 lib/O2hSrv/GuiPlugin/Sponsor.pm:73
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:99 lib/O2hSrv/GuiPlugin/Transport.pm:53
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:54
@@ -248,7 +248,7 @@ msgid "Id"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Evnt.pm:49 lib/O2hSrv/GuiPlugin/EvntForm.pm:78
-#: lib/O2hSrv/GuiPlugin/Group.pm:65 lib/O2hSrv/GuiPlugin/Part.pm:78
+#: lib/O2hSrv/GuiPlugin/Group.pm:65 lib/O2hSrv/GuiPlugin/Part.pm:86
 #: lib/O2hSrv/GuiPlugin/Shirt.pm:61 lib/O2hSrv/GuiPlugin/Sponsor.pm:81
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:109 lib/O2hSrv/GuiPlugin/Transport.pm:61
 msgid "Name"
@@ -551,81 +551,101 @@ msgstr "Gespeichert"
 msgid "Your changes have been saved."
 msgstr "Die Änderungen sind gespeichert."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:47
+#: lib/O2hSrv/GuiPlugin/Part.pm:48
 msgid "search words ..."
 msgstr "suchen ..."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:59 lib/O2hSrv/GuiPlugin/PartForm.pm:351
+#: lib/O2hSrv/GuiPlugin/Part.pm:60 lib/O2hSrv/GuiPlugin/PartForm.pm:351
 msgid "male"
 msgstr "männlich"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:60 lib/O2hSrv/GuiPlugin/PartForm.pm:352
+#: lib/O2hSrv/GuiPlugin/Part.pm:61 lib/O2hSrv/GuiPlugin/PartForm.pm:352
 msgid "female"
 msgstr "weiblich"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:85 lib/O2hSrv/GuiPlugin/PartForm.pm:407
+#: lib/O2hSrv/GuiPlugin/Part.pm:79
+msgid "SNR"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:93 lib/O2hSrv/GuiPlugin/PartForm.pm:407
 msgid "Sex"
 msgstr "Geschlecht"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:92 lib/O2hSrv/GuiPlugin/PartForm.pm:432
+#: lib/O2hSrv/GuiPlugin/Part.pm:100 lib/O2hSrv/GuiPlugin/PartForm.pm:432
 msgid "Year of Birth"
 msgstr "Jahrgang"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:99 lib/O2hSrv/GuiPlugin/PartForm.pm:586
+#: lib/O2hSrv/GuiPlugin/Part.pm:107 lib/O2hSrv/GuiPlugin/PartForm.pm:586
 msgid "Transport"
 msgstr "Kategorie"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:121
+#: lib/O2hSrv/GuiPlugin/Part.pm:129
 msgid "TrackTok"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:128
+#: lib/O2hSrv/GuiPlugin/Part.pm:136
 msgid "TT Distance"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:135
+#: lib/O2hSrv/GuiPlugin/Part.pm:143
 msgid "SD Distance"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:142 lib/O2hSrv/GuiPlugin/PartForm.pm:451
+#: lib/O2hSrv/GuiPlugin/Part.pm:150
+msgid "CHF"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:156 lib/O2hSrv/GuiPlugin/Sponsor.pm:109
+msgid "CHF/km"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:162
+msgid "CHF Expected"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:168 lib/O2hSrv/GuiPlugin/PartForm.pm:563
+msgid "SponsorLink"
+msgstr "Sponsor-Link"
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:174 lib/O2hSrv/GuiPlugin/PartForm.pm:451
 #, fuzzy
 msgid "Group"
 msgstr "Gruppe"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:157
+#: lib/O2hSrv/GuiPlugin/Part.pm:189
 msgid "Shirt"
 msgstr "T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:164
+#: lib/O2hSrv/GuiPlugin/Part.pm:196
 msgid "Shirt Address"
 msgstr "Zustelladresse T-Shirt"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:172
+#: lib/O2hSrv/GuiPlugin/Part.pm:204
 msgid "Pubish"
 msgstr "Veröffentlichung"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:200 lib/O2hSrv/GuiPlugin/Part.pm:205
+#: lib/O2hSrv/GuiPlugin/Part.pm:232 lib/O2hSrv/GuiPlugin/Part.pm:237
 msgid "New Participant"
 msgstr "Neu"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:218 lib/O2hSrv/GuiPlugin/Part.pm:223
+#: lib/O2hSrv/GuiPlugin/Part.pm:250 lib/O2hSrv/GuiPlugin/Part.pm:255
 msgid "Edit Participant"
 msgstr "Bearbeiten"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:239
+#: lib/O2hSrv/GuiPlugin/Part.pm:271
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Löschen"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:242
+#: lib/O2hSrv/GuiPlugin/Part.pm:274
 msgid "Do you really want to delete the selected Participant?"
 msgstr "Willst du die ausgewählte Anmeldung wirklich löschen?"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:267
+#: lib/O2hSrv/GuiPlugin/Part.pm:299
 msgid "Failed to remove participant"
 msgstr "Anmeldung konnte nicht gelöscht werden."
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:277 lib/O2hSrv/GuiPlugin/Part.pm:282
+#: lib/O2hSrv/GuiPlugin/Part.pm:309 lib/O2hSrv/GuiPlugin/Part.pm:314
 msgid "Edit Sponsorlist"
 msgstr "Sponsorenliste"
 
@@ -847,10 +867,6 @@ msgstr ""
 "Sende diesen Link an deine Bekannten, damit sie dich direkt sponsern "
 "koennen. Drauf klicken zum Kopieren!"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:563
-msgid "SponsorLink"
-msgstr "Sponsor-Link"
-
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:577
 msgid "Your Transport"
 msgstr "Teilnahmekategorie"
@@ -997,10 +1013,6 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:102
 msgid "CHF fix"
-msgstr ""
-
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:109
-msgid "CHF/km"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Sponsor.pm:117
