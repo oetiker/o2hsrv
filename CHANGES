@@ -1,8 +1,5 @@
-0.3.0 2021-08-27 15:03:23 +0200 Tobias Oetiker <tobi@oetiker.ch>
-
- -
-
 0.3.0 2021-07-18 19:15:33 +0200 Tobias Oetiker <tobi@oetiker.ch>
+ - add lap counting support
  - add export to meine laufenden
  - add extra template for category change
  - allow for deleting 'my part enrolments'

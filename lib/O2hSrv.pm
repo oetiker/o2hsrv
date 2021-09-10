@@ -190,7 +190,7 @@ sub startup ($self) {
     });
     for my $l (keys %$trx) {
         for my $k (keys %{$trx->{$l}}) {
-            $tr->{$l}{$k} = $trx->{$l}{$k};  
+            $tr->{$l}{$k} = $trx->{$l}{$k};
         }
     }
 
@@ -546,3 +546,25 @@ CREATE VIEW partview AS
     LEFT JOIN sponview ON spon_part = part.part_id
     LEFT JOIN grop ON part_grop = grop_id
     WHERE part_cancellation_ts IS NULL;
+
+-- 16 up
+
+ALTER TABLE part ADD part_lapcount DOUBLE;
+
+DROP VIEW partdistview;
+CREATE VIEW partdistview AS
+    SELECT part_id,
+        CASE
+            WHEN part_distance_km > 0.0
+            THEN part_distance_km
+            WHEN part_lapcount > 0
+            THEN evnt_lap_km * part_lapcount
+            WHEN trackview_distance_km > 0.0
+            THEN trackview_distance_km
+            ELSE 0.0
+        END AS partdistview_distance_km,
+        trackview.*
+    FROM part
+    JOIN evnt ON part_evnt = evnt_id
+    LEFT JOIN trackview
+        ON track_tracktok = part_tracktok AND track_evnt = part_evnt;

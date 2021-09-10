@@ -61,3 +61,6 @@ PLUGIN:
   - Parts:
       module: Part
       tab-name: Meine Laufenden
+  - LapCount:
+      module: LapCount
+      tab-name: Runden Zählung

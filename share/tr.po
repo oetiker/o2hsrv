@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-08-27 14:58+0200\n"
+"POT-Creation-Date: 2021-09-10 14:35+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -21,22 +21,22 @@ msgstr ""
 msgid "Wrong password!"
 msgstr "Hatalı şifre!"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:424
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:501
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:427
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:504
 msgid "Access Denied"
 msgstr "Erişim reddedildi"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:429
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:508
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:432
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:511
 msgid "Plugin Name missing"
 msgstr "Plugin-Name eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:435
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:438
 msgid "Upload Missing"
 msgstr "Upload eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:444
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:518
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:447
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:521
 msgid "Data Decoding Problem %1"
 msgstr "Veri Çözme Sorunu %1"
 
@@ -48,7 +48,7 @@ msgstr ""
 msgid "sorry, don't know the field you are talking about"
 msgstr "Seçilen alan bilinmiyor"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:132
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
 msgid "Export %1"
 msgstr ""
 
@@ -550,6 +550,21 @@ msgstr "Kaydedildi"
 msgid "Your changes have been saved."
 msgstr "Değişiklikleri kaydet."
 
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:51
+msgid "Lap Editor"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:53
+msgid ""
+"<p>Format: StartNummer:Runden</p><p>Space oder Newline zur Trennung der "
+"Einträge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update "
+"zu forcieren (SNR:LAPS<b>!</b>).</p>"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:97
+msgid "Sync"
+msgstr ""
+
 #: lib/O2hSrv/GuiPlugin/Part.pm:48
 msgid "search words ..."
 msgstr "ara ..."
@@ -621,31 +636,39 @@ msgid "Shirt Address"
 msgstr "Tişört teslimat adresi"
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:204
+msgid "Enroller"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:211
+msgid "LapCount"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:218
 msgid "Pubish"
 msgstr "Yayınla"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:232 lib/O2hSrv/GuiPlugin/Part.pm:237
+#: lib/O2hSrv/GuiPlugin/Part.pm:246 lib/O2hSrv/GuiPlugin/Part.pm:251
 msgid "New Participant"
 msgstr "Yeni"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:250 lib/O2hSrv/GuiPlugin/Part.pm:255
+#: lib/O2hSrv/GuiPlugin/Part.pm:264 lib/O2hSrv/GuiPlugin/Part.pm:269
 msgid "Edit Participant"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:271
+#: lib/O2hSrv/GuiPlugin/Part.pm:285
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:274
+#: lib/O2hSrv/GuiPlugin/Part.pm:288
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:299
+#: lib/O2hSrv/GuiPlugin/Part.pm:313
 msgid "Failed to remove participant"
 msgstr "Kayıt silinemedi"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:309 lib/O2hSrv/GuiPlugin/Part.pm:314
+#: lib/O2hSrv/GuiPlugin/Part.pm:323 lib/O2hSrv/GuiPlugin/Part.pm:328
 msgid "Edit Sponsorlist"
 msgstr "Sponsor listesi"
 
@@ -1205,14 +1228,14 @@ msgstr "%1 e-posta gönderilemedi"
 msgid "%d.%m.%Y"
 msgstr ""
 
+#~ msgid "Relay"
+#~ msgstr "Bayrak koşusu"
+
+#~ msgid "Lap length too short"
+#~ msgstr "Tur uzunluğu çok kısa"
+
 #~ msgid ""
 #~ "Do you really want to delete the selected Participant. This will only "
 #~ "work if there are no other entries refering to that participant. Maybe "
 #~ "edit the Cancellation Date instead."
 #~ msgstr "Seçilen kaydı gerçekten silmek istiyor musunuz."
-
-#~ msgid "Lap length too short"
-#~ msgstr "Tur uzunluğu çok kısa"
-
-#~ msgid "Relay"
-#~ msgstr "Bayrak koşusu"

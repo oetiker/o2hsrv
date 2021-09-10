@@ -318,7 +318,7 @@ SELECT transport_id AS id, transport_name AS name, transport_desc AS desc, inuse
 FROM transport 
  LEFT JOIN (SELECT part_transport, COUNT(*) AS inuse FROM part WHERE part_evnt = ? GROUP BY part_transport)
   ON transport_id = part_transport
-WHERE transport_evnt = ?
+WHERE transport_evnt = ? AND transport_order < 999
 ORDER BY transport_order
 SQL_END
         meta => $db->query(<<"SQL_END",$ev)->hash,

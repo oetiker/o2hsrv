@@ -22,7 +22,7 @@ msgid "PartForm T-Shirt Order Note"
 msgstr ""
 "<div style='float: right; width: 40%;height: 130px;'><img src='h2c/ts-1.png' "
 "style='width: 50%;'><img src='h2c/ts-2.png' style='width: 50%;'></div>"
-"<div>Wenn du das Horyzon 2h-Challenge T-Shirt bestellen willst, fülle bitte die unten stehenden Felder aus. Du erhältst von uns eine Rechnung und eine Bestätigungsmail, sobald du das T-Shirt bestellt hast. Wenn du das Shirt bis und mit 6. Mai 2021 bestellst, kannst du es an der Horyzon 2h-Challenge tragen. Später eingegangene Bestellungen, können nicht bis 4. Juni 2021 geliefert werden. Die Notation xWyL steht für die Breite und Länge des T-Shirts in cm."
+"<div>Wenn du das Horyzon 2h-Challenge T-Shirt bestellen willst, fülle bitte die unten stehenden Felder aus. Du erhältst von uns eine Rechnung und eine Bestätigungsmail, sobald du das T-Shirt bestellt hast. Wenn du das Shirt bis und mit 13. Mai 2022 bestellst, kannst du es an der Horyzon 2h-Challenge tragen. Später eingegangene Bestellungen, können nicht bis 17. Juni 2022 geliefert werden. Die Notation xWyL steht für die Breite und Länge des T-Shirts in cm."
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:457
 msgid "Keep me informed about future events."

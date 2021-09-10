@@ -2,22 +2,22 @@
 msgid "Wrong password!"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:424
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:501
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:427
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:504
 msgid "Access Denied"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:429
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:508
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:432
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:511
 msgid "Plugin Name missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:435
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:438
 msgid "Upload Missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:444
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:518
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:447
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:521
 msgid "Data Decoding Problem %1"
 msgstr ""
 
@@ -29,7 +29,7 @@ msgstr ""
 msgid "sorry, don't know the field you are talking about"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:132
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
 msgid "Export %1"
 msgstr ""
 
@@ -527,6 +527,21 @@ msgstr ""
 msgid "Your changes have been saved."
 msgstr ""
 
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:51
+msgid "Lap Editor"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:53
+msgid ""
+"<p>Format: StartNummer:Runden</p><p>Space oder Newline zur Trennung der "
+"Eintrge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update "
+"zu forcieren (SNR:LAPS<b>!</b>).</p>"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:97
+msgid "Sync"
+msgstr ""
+
 #: lib/O2hSrv/GuiPlugin/Part.pm:48
 msgid "search words ..."
 msgstr ""
@@ -596,30 +611,38 @@ msgid "Shirt Address"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:204
+msgid "Enroller"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:211
+msgid "LapCount"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:218
 msgid "Pubish"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:232 lib/O2hSrv/GuiPlugin/Part.pm:237
+#: lib/O2hSrv/GuiPlugin/Part.pm:246 lib/O2hSrv/GuiPlugin/Part.pm:251
 msgid "New Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:250 lib/O2hSrv/GuiPlugin/Part.pm:255
+#: lib/O2hSrv/GuiPlugin/Part.pm:264 lib/O2hSrv/GuiPlugin/Part.pm:269
 msgid "Edit Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:271
+#: lib/O2hSrv/GuiPlugin/Part.pm:285
 msgid "Delete Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:274
+#: lib/O2hSrv/GuiPlugin/Part.pm:288
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:299
+#: lib/O2hSrv/GuiPlugin/Part.pm:313
 msgid "Failed to remove participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:309 lib/O2hSrv/GuiPlugin/Part.pm:314
+#: lib/O2hSrv/GuiPlugin/Part.pm:323 lib/O2hSrv/GuiPlugin/Part.pm:328
 msgid "Edit Sponsorlist"
 msgstr ""
 
