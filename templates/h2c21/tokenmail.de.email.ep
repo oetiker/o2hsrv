@@ -1,0 +1,27 @@
+Subject: E-Mail-Adressbestätigung
+----
+Hallo <%= $email %>
+
+Der PIN zur Bestätigung Ihrer E-Mail-Adresse ist: <%= $token %>
+
+Sie können auch direkt über diesen Link weiterfahren:
+
+  %= $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';cleanup=1'
+
+Herzliche Grüsse
+Horyzon Team
+----
+<!doctype html>
+<html>
+<body>
+<p>Hallo <%= $email %></p>
+<p>Der PIN zur Bestätigung Ihrer E-Mail-Adresse ist: <b><a href="<%= 
+    $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=de;cleanup=1' 
+%>"><code><%= $token %></code></a></b></p>
+
+<p>
+<p>Herzliche Grüsse<br/>
+Horyzon Team</p>
+
+</body>
+</html>

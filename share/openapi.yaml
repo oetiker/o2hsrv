@@ -48,6 +48,57 @@ paths:
                 type: string
         default:
           $ref: '#/components/responses/ErrorResponse'
+  /resultSummary:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: resultSummary
+      summary: |
+        the numbers and names for after the run is done
+      responses:
+        200:
+          description: Result Summary
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /scardPdf:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: scardPdf
+      summary: |
+        Stempelkarten
+      responses:
+        200:
+          description: Stempelkarten
+          content:
+            appliaction/pdf:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /snrPdf:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: snrPdf
+      summary: |
+        Startnummern
+      responses:
+        200:
+          description: Startnummern
+          content:
+            appliaction/pdf:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
   /trackTokDump/{tag}:
     get:
       x-mojo-to:
@@ -124,8 +175,6 @@ paths:
                         transport_desc:
                           type: string
                           nullable: true
-                        link:
-                          type: string
                         spon_ok:
                           type: boolean
                   transport:
@@ -286,6 +335,68 @@ paths:
             text/plain:
               schema:
                 type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /findPart:
+    post:
+      x-mojo-to:
+        controller: Report
+        action: findPart
+      summary: find participant
+      parameters:
+        - in: header
+          name: Origin
+          schema:
+            type: string
+            pattern: https?://.+
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                search:
+                  type: string
+              type: object
+              required:
+                - search
+              additionalProperties: false
+      responses:
+        200:
+          description: findings
+          content:
+            appliaction/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    snr:
+                      type: string
+                      nullable: true
+                    given:
+                      type: string
+                    family:
+                      type: string
+                    transport:
+                      nullable: true
+                      type: string
+                    group:
+                      nullable: true
+                      type: string
+                    km:
+                      nullable: true
+                      type: string
+                    chf:
+                      nullable: true
+                      type: string
+                    fix:
+                      nullable: true
+                      type: string
+                    pkm:
+                      nullable: true
+                      type: string
+                additionalProperties: false
         default:
           $ref: '#/components/responses/ErrorResponse'
 

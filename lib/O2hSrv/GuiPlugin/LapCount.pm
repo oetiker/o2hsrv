@@ -50,7 +50,7 @@ has formCfg => sub ($self) {
         {
             label => trm('Lap Editor'),
             widget => 'header',
-            note => trm('<p>Format: StartNummer:Runden</p><p>Space oder Newline zur Trennung der Einträge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update zu forcieren (SNR:LAPS<b>!</b>).</p>')
+            note => trm('<p>Format: StartNummer-Runden</p><p>Space oder Newline zur Trennung der Einträge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update zu forcieren (SNR-LAPS<b>!</b>).</p>')
         },
         {
             key => 'laps',
@@ -58,7 +58,7 @@ has formCfg => sub ($self) {
             widget => 'textArea',
             set => {
                 height => 800,
-                placeholder => "1:15 2:22 33:12 123:3\n55:23\n56:44\n123:33",
+                placeholder => "1-15 2-22 33-12 123-3\n55-23\n56-44\n123-33",
             }
         },
     ];
@@ -70,7 +70,7 @@ has actionCfg => sub ($self) {
         my @laps = split /\s+/, shift->{laps};
         my $evntId = $self->app->evntId;
         for my $lap (@laps) {
-            if ($lap =~ /^(\d+):(\d+)(!?)$/){
+            if ($lap =~ /^(\d+)-(\d+)(!?)$/){
                 my $snr = $1;
                 my $cnt = $2;
                 my $frc = $3;
@@ -106,7 +106,7 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     my $data ='';
     my $evntId = $self->app->evntId;
     for my $lap (split /\s+/, $currentForm->{currentFormData}{laps} // ''){
-        if ($lap =~ /^[^\d]*(\d+):(\d+)!?$/){
+        if ($lap =~ /^[^\d]*(\d+)-(\d+)!?$/){
             my $snr = $1;
             my $cnt = $2;
             my $match = $self->db->select('part',undef,{
@@ -116,13 +116,13 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
             if ($match){
                 my $laps = $match->{part_lapcount};
                 if ($laps == $cnt){
-                    $data .= "✓-$snr:$cnt\n";
+                    $data .= "✓-$snr-$cnt\n";
                     next;
                 }
-                $data .= "✗-$snr:$cnt\n";
+                $data .= "✗-$snr-$cnt\n";
                 next;
             }
-            $data .= "?-$snr:$cnt\n";
+            $data .= "?-$snr-$cnt\n";
             next;
         }
         $data .= "$lap\n";

@@ -1,0 +1,38 @@
+Subject: Facture de sponsoring <%= $ivId %> -- <%= $evnt %> (Rappel)
+----
+Bonjour <%= $name %>
+
+Il y a quelques semaines, nous vous avons envoyé la facture <%= $ivId %> pour votre parrainage à la <%= $evnt %>. Malheureusement, nous n'avons pas encore été en mesure d'afficher un paiement correspondant dans notre système.
+
+Cela pourrait être dû à un certain nombre de raisons. Vous pouvez avoir remis l'argent directement ou l'avoir déposé avec un autre bulletin de versement. Si oui, veuillez ignorer ce courrier.
+
+Sinon, nous avons joint à nouveau le bulletin de versement.
+
+Meilleures salutations
+
+Team <%= $evnt %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body {
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<p>Bonjour <%= $name %></p>
+
+<p>Il y a quelques semaines, nous vous avons envoyé la facture <%= $ivId %> pour votre parrainage à la <%= $evnt %>. Malheureusement, nous n'avons pas encore été en mesure d'afficher un paiement correspondant dans notre système.</p>
+
+<p>Cela pourrait être dû à un certain nombre de raisons. Vous pouvez avoir remis l'argent directement ou l'avoir déposé avec un autre bulletin de versement. Si oui, veuillez ignorer ce courrier.</p>
+
+<p>Sinon, nous avons joint à nouveau le bulletin de versement.</p>
+
+<p>Meilleures salutations<br/>
+Team <%= $evnt %></p>
+</body>
+</html>

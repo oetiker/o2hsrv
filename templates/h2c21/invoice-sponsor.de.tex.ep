@@ -1,0 +1,103 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[
+        frame=top,
+        icon=swiss-cross,
+        billinginfo=false,
+        separate=symbol,
+        sep-iban=4,
+        sep-reference=-5,
+]{qrbill}
+\usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\TPHorizModule}{1mm}
+\TPVertModule=\TPHorizModule
+\qrbillsetdata{
+  Version=0200,
+  creditor={Stiftung Horyzon\\\\4600 Olten\\CH},
+  Amount=<%= sprintf("%0.2f",$amount) %>,
+  Account=CH1830000001603246305,
+  Message=Sponsoring <%= $evnt %>,
+  ReferenceType=QRR,
+  Reference=<%= $ref %>,
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2ex}
+\begin{document}
+\qrbillfont
+Stiftung Horyzon\\\
+4600 Olten\\\
+info@horyzon.ch
+
+\vspace{2ex}
+\hspace*{0.6\textwidth}\begin{minipage}{0.4\textwidth}
+\begin{flushleft}
+<%= $address %>
+\end{flushleft}
+\end{minipage}
+
+\vspace{2ex}
+Olten, <%= $date %>
+
+\vspace{2ex}
+{\Large Sponsor-Rechnung <%= $ivId %>}
+
+\vspace{2ex}
+Sie haben 
+% if (@$parts == 1) {
+einen Sponsoringbeitrag
+% } else {
+Sponsoringbeiträge
+% }
+bei der <%= $evnt %> zugesagt.\\\
+Informationen zu den unterstützten Projekten finden Sie auf <%= $evnt_url %>.
+
+\vspace{2ex}
+\hspace*{1cm}\begin{tabular}{@{}l@{\quad}rcr@{}}
+% for my $p (@$parts) {
+<%= $p->{part_name} %> (<%= $p->{part_id} %>)
+& 
+  % if ($p->{pkm_chf} > 0) {
+  <%= sprintf("%.2f",$p->{distance_km}) %>\,km
+  $\times$ <%= sprintf("%.2f",$p->{pkm_chf}) %>\,CHF/km
+  % }
+  % if ($p->{pkm_chf} and $p->{fix_chf}) {
+  $+$  <%= sprintf("%.2f",$p->{fix_chf}) %>\,CHF
+  % }
+  &
+  % if ($p->{pkm_chf}) {
+  $=$    
+  % }
+  &
+  <%= sprintf("%.2f",$p->{distance_km}*$p->{pkm_chf}+$p->{fix_chf}) %>\,CHF
+  % if ($p->{grop_name}) {
+    \\\multicolumn{4}{@{}l@{}}{\footnotesize 1/3 f\"ur <%= $p->{grop_name} %>}
+  % }
+  \\\addlinespace
+
+% }
+\cmidrule{4-4}
+&&&<%= sprintf("%.2f",$amount) %>\,CHF\\ \cmidrule[1pt]{4-4}
+\end{tabular}
+
+\vspace{3ex}
+Herzlichen Dank f\"ur die Unterst\"utzung.
+
+Zahlungsziel <%= $payGoal %>
+
+\vspace{3ex}
+\begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
+\end{footnotesize}
+
+% if (@$parts > 5) {
+\vspace{3ex}
+Den Einahlungsschein finden Sie auf der nächsten Seite.
+\newpage
+% }
+
+\begin{textblock}{210}[0,0](0,192)
+\QRbill
+\end{textblock}
+\end{document}

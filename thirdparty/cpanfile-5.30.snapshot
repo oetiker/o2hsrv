@@ -1661,6 +1661,16 @@ DISTRIBUTIONS
       Test::Harness 0
       Test::More 0.71
       perl 5.006001
+  Text-CSV_XS-1.46
+    pathname: H/HM/HMBRAND/Text-CSV_XS-1.46.tgz
+    provides:
+      Text::CSV_XS 1.46
+    requirements:
+      Config 0
+      ExtUtils::MakeMaker 0
+      IO::Handle 0
+      Test::More 0
+      XSLoader 0
   Text-Unidecode-1.30
     pathname: S/SB/SBURKE/Text-Unidecode-1.30.tar.gz
     provides:

@@ -1,0 +1,77 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[
+        frame=top,
+        icon=swiss-cross,
+        billinginfo=false,
+        separate=symbol,
+        sep-iban=4,
+        sep-reference=-5,
+]{qrbill}
+\usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\TPHorizModule}{1mm}
+\TPVertModule=\TPHorizModule
+\qrbillsetdata{
+  Version=0200,
+  creditor={Stiftung Horyzon\\\\4600 Olten\\CH},
+% my $porto = 0;
+  Amount=<%= sprintf("%0.2f",$shirt_price + $porto) %>,
+  Account=CH1830000001603246305,
+  Message=<%= $shirt_name %>,
+  ReferenceType=QRR,
+  Reference=<%= $ref %>,
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2ex}
+\begin{document}
+\qrbillfont
+Stiftung Horyzon\\\\
+4600 Olten\\\\
+info@horyzon.ch
+
+\vspace{2ex}
+\hspace*{0.6\textwidth}\begin{minipage}{0.3\textwidth}
+<%= $part_given.' '.$part_family %>\\\\
+<%= $part_email//'' %>
+\end{minipage}
+
+\vspace{4ex}
+Olten, <%= $invo_create_ts %>
+
+\vspace{2ex}
+{\Large Rechnung <%= $invo_id %>}
+
+\vspace{4ex}
+Merci pour votre commande. 
+
+\vspace{3ex}
+\hspace*{2cm}\begin{tabular}{@{}l@{\quad}r@{}}
+<%= $shirt_name %>&<%= sprintf("%.2f",$shirt_price) %> CHF\\\
+% if ($part_shirt_address) {
+\addlinespace
+Frais de port et d'emballage&5.00 CHF\\\
+% }
+\cmidrule{2-2}
+&<%= sprintf("%.2f",$shirt_price + $porto) %> CHF\\ \cmidrule[1pt]{2-2}
+\end{tabular}
+
+\vspace{3ex}
+
+
+\textbf{Le t-shirt sera imprimé dès que nous aurons reçu votre paiement.}
+
+% if ($part_shirt_address) {
+Nous enverrons le T-shirt à :
+
+<%= $part_shirt_address %>
+% } else {
+Nous vous informerons lorsque le t-shirt aura été expédié.
+% }
+
+\begin{textblock}{210}[0,0](0,192)
+\QRbill
+\end{textblock}
+\end{document}

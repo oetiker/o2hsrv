@@ -568,3 +568,34 @@ CREATE VIEW partdistview AS
     JOIN evnt ON part_evnt = evnt_id
     LEFT JOIN trackview
         ON track_tracktok = part_tracktok AND track_evnt = part_evnt;
+
+-- 20 up
+
+DROP VIEW partview;
+CREATE VIEW partview AS
+    SELECT part.*,grop.*,sponview.*,transport.*,
+      partdistview_distance_km AS partview_distance_km,
+      sponview_expected_chf AS partview_spon_chf
+    FROM part
+    JOIN partdistview ON partdistview.part_id = part.part_id
+    LEFT JOIN sponview ON spon_part = part.part_id
+    LEFT JOIN grop ON part_grop = grop_id
+    LEFT JOIN transport ON part_transport = transport_id
+    WHERE part_cancellation_ts IS NULL;
+
+-- 23 up
+
+DROP VIEW partview;
+CREATE VIEW partview AS
+    SELECT part.*,grop.*,sponview.*,transport.*,sex_name,
+      partdistview_distance_km AS partview_distance_km,
+      sponview_expected_chf AS partview_spon_chf,
+      CAST(part_yearofbirth AS REAL) >= CAST(evnt_kid_year AS REAL) AS partview_isakid
+    FROM part
+    JOIN partdistview ON partdistview.part_id = part.part_id
+    JOIN sex ON part_sex = sex_id
+    JOIN evnt ON part_evnt = evnt_id
+    LEFT JOIN sponview ON spon_part = part.part_id
+    LEFT JOIN grop ON part_grop = grop_id
+    LEFT JOIN transport ON part_transport = transport_id
+    WHERE part_cancellation_ts IS NULL;

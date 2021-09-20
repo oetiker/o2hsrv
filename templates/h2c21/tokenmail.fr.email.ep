@@ -1,0 +1,26 @@
+Subject: Confirmation de l'adresse électronique
+----
+Bonjour <%= $email %>
+
+Le code PIN pour confirmer votre adresse électronique est : <%= $token %>
+
+Vous pouvez également continuer directement via ce lien:
+
+  %= $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';cleanup=1'
+
+Meilleures salutations
+L'équipe Horyzon
+----
+<!doctype html>
+<html>
+<body>
+<p>Bonjour <%= $email %></p>
+<p>Le code PIN pour confirmer votre adresse électronique est : <b><a href="<%= 
+    $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=fr;cleanup=1' 
+%>"><code><%= $token %></code></a></b></p>
+
+<p>Meilleures salutations<br/>
+L'équipe Horyzon</p>
+
+</body>
+</html>

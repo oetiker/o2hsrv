@@ -1,0 +1,34 @@
+Subject: Facture #<%= $invo_id %> payée
+----
+<%= $evnt_name %>
+
+Bonjour <%= $enroller_given // $part_given // $spon_name %>
+
+Nous avons reçu le paiement de <%= $camt54_dbtr %> de <%= $camt54_amount.''.$camt54_currency %> pour payer la facture #<%= $invo_id %>.
+
+Merci beaucoup !
+Team <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { 
+    max-width: 60ex;
+}
+</style>
+</head>
+<body>
+<h1>Confirmation de paiement facture #<%= $invo_id %></h1>
+<h2><%= $evnt_name %></h2>
+
+<p>Bonjour <%= $enroller_given // $part_given // $spon_name %></p>
+
+<p>Nous avons reçu le paiement de <%= $camt54_dbtr %> de <%= $camt54_amount.''.$camt54_currency %> pour payer la facture #<%= $invo_id %>.</p>
+
+<p>Merci beaucoup!<br/>
+Team <%= $evnt_name %></p>
+</body>
+</html>

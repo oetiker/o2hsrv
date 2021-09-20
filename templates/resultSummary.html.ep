@@ -1,0 +1,135 @@
+% layout 'wide';
+% title 'Result Summary';
+
+% my $render_head = sub {
+<div class="uk-overflow-auto">
+  <table class="uk-table uk-table-justify uk-table-small uk-table-striped">
+    <thead>
+        <tr>
+            <th class="uk-table-shrink">Rang</th>
+            <th class="uk-width-large">Name</th>
+            <th class="uk-width-medium">Distanz</th>
+            <th class="uk-width-small">Geld</th>
+            <th class="uk-table-expand">Gruppe</th>
+        </tr>
+    </thead>
+    <tbody>
+% };
+
+% my $render_row = sub {
+%     my $r = shift;
+        <tr>
+            <td><%= $r->{rank} %></td>
+            <td><%= $r->{part_given}.' '
+                .$r->{part_family}.' ('.$r->{part_yearofbirth}.')' %></td>
+            <td><%= sprintf("%.1f km ($r->{transport_name})",$r->{partview_distance_km}) %></td>
+            <td><%= sprintf("%.0f CHF",$r->{sponview_expected_chf}) %></td>
+            <td><%= $r->{grop_name} %></td>
+        </tr>
+% };
+
+% my $render_foot = sub {
+    </tbody>
+  </table>
+</div>
+% };
+
+<h1>Resultate</h1>
+<h2>Distanz Kinder</h2>
+% my $trig;
+% for my $row (@$distance_kid) {
+%   if (not defined $trig or $row->{transport_name} ne $trig) {
+%      $render_foot->() if defined $trig; 
+%      $trig = $row->{transport_name};
+<h3><%= $trig %></h3>
+%      $render_head->();
+%   }
+%   $render_row->($row);
+% }
+% $render_foot->();
+
+<h2>Distanz Erwachsene</h2>
+% $trig = undef;
+% for my $row (@$distance_adult) {
+%   my $new_trig = "$row->{transport_name} – $row->{sex_name}";
+%   if (not defined $trig or $new_trig ne $trig) {
+%      $render_foot->() if defined $trig; 
+%      $trig = $new_trig;
+<h3><%= $trig %></h3>
+%      $render_head->();
+%   }
+%   $render_row->($row);
+% }
+% $render_foot->();
+
+<h2>Geld</h2>
+% $trig = undef;
+% for my $row (@$money) {
+%   my $new_trig = $row->{partview_isakid} ? "Kinder" : "Erwachsene";
+%   if (not defined $trig or $new_trig ne $trig) {
+%      $render_foot->() if defined $trig; 
+%      $trig = $new_trig;
+<h3><%= $trig %></h3>
+%      $render_head->();
+%   }
+%   $render_row->($row);
+% }
+% $render_foot->();
+
+<h2>Ältesten</h2>
+% $trig = undef;
+% for my $row (@$oldest) {
+%   my $new_trig = $row->{sex_name};
+%   if (not defined $trig or $new_trig ne $trig) {
+%      $render_foot->() if defined $trig; 
+%      $trig = $new_trig;
+<h3><%= $trig %></h3>
+%      $render_head->();
+%   }
+%   $render_row->($row);
+% }
+% $render_foot->();
+
+<h2>Jüngsten</h2>
+% $render_head->();
+% for my $row (@$youngest) {
+%   $render_row->($row);
+% }
+% $render_foot->();
+
+<h2>Gesamtresultate</h2>
+
+<div class="uk-overflow-auto">
+  <table class="uk-table uk-table-justify uk-table-small uk-table-striped">
+    <tbody>
+        <tr>
+            <td class="uk-width-small">Angemeldet</td>
+            <td><%= $summary->{parts} %></td>
+        </tr>
+        <tr>
+            <td>Teilgenommen</td>
+            <td><%= $summary->{completed} %></td>
+        </tr>
+        <tr>
+            <td>Total Km</td>
+            <td><%= $summary->{totalkm} %></td>
+        </tr>
+        <tr>
+            <td>Gruppen CHF</td>
+            <td><%= $summary->{totalgropchf} %></td>
+        </tr>
+        <tr>
+            <td>Local CHF</td>
+            <td><%= $summary->{totallocalchf} %></td>
+        </tr>
+        <tr>
+            <td>International CHF</td>
+            <td><%= $summary->{totalintlchf} %></td>
+        </tr>
+        <tr>
+            <td>Total CHF</td>
+            <td><%= $summary->{totalchf} %></td>
+        </tr>
+    </tbody>
+ </table>
+</div>        

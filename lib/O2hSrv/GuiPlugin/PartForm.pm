@@ -539,10 +539,12 @@ has formCfg => sub ($self) {
                 %visibility 
             },
             validator => sub ($value,$fieldName,$form) {
+                $value =~ s/\s*km\s*$//i;
+                $value =~ s/,/./;
                 if (not $value =~ s/^\s*(\d+(?:\.\d+)?)\s*$/$1/){
                     return trm("Invalid Number");
                 }
-                if ($value > 44) {
+                if ($value > 120) {
                     return trm("You should try running a marathon!");
                 }
                 $_[0] = $value;

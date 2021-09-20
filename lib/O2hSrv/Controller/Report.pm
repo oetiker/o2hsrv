@@ -4,6 +4,8 @@ use Mojo::Base 'Mojolicious::Controller',-signatures;
 use Mojo::Util qw(dumper b64_encode sha1_bytes);
 #use O2hSrv::GuiPlugin::SponsorForm;
 use Time::Piece;
+use Text::CSV_XS qw(csv);
+use O2hSrv::Model::Scard;
 
 sub db ($c) {
     $c->app->database->sql->db;
@@ -102,24 +104,52 @@ SQL_END
     );
 }
 
+sub findPart ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    my $db = $c->db;
+    my @search = split /\s+/,$c->req->json->{search};
+    $db->query('PRAGMA case_sensitive_like=OFF');
+    my @query = [ part_evnt => $ev ];
+    for my $s (@search){
+        push @query, [
+            part_snr => $s,
+            part_given => { -like => '%'.$s.'%' },
+            part_family => { -like => '%'.$s.'%'},
+        ];
+    }
+    my $data = $db->select('partview',[
+        [ part_snr => 'snr'],
+        [ part_given => 'given'],
+        [ part_family => 'family'],
+        [ transport_name => 'transport'],
+        [ \"printf('%.1f',partview_distance_km)" => 'km'],
+        [ \"printf('%.1f',partview_spon_chf)" => 'chf'],
+        [ spon_fix => 'fix'],
+        [ spon_pkm => 'pkm'],
+        [ grop_name => 'grop'],
+    ],{
+        -and => \@query
+    }, {
+        order_by => 'snr',
+        limit => 10,
+    })->hashes->to_array;
+    $c->render(openapi => $data);
+}
+
 sub partList ($c) {
     $c->openapi->valid_input or return;
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(part_id part_given part_family part_email part_publish part_create_ts part_mailinglist part_enroller partview_distance_km partview_spon_chf);
-    my $cols = join(",",@cols);
-    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
-SELECT part_id, part_given, part_family, part_email, part_publish, strftime('%Y-%m-%d %H:%M:%S',part_create_ts,'unixepoch') AS part_create_ts, part_mailinglist, part_enroller, partview_distance_km, partview_spon_chf from partview where part_evnt = ? order by part_id;
+    my $data = $db->query(<<"SQL_END",$ev);
+SELECT part_id, part_given, part_family, part_snr,part_email, part_publish, strftime('%Y-%m-%d %H:%M:%S',part_create_ts,'unixepoch') AS part_create_ts, part_mailinglist, part_enroller, partview_distance_km, partview_spon_chf, transport_name from partview where part_evnt = ? order by part_id;
 SQL_END
-    my $all = '';
-    for my $row (@$data){
-       if (not $all) {
-         $all = join("\t", @cols)."\n";
-       }
-       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
-    }
-    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    csv(in => $data->arrays->to_array,
+        headers => $data->columns,
+        out => \my $all);
+    $c->res->headers->header('Content-Type','text/csv; charset=utf-8');
+    $c->res->headers->header('Content-Disposition','attachment; filename=part-list.csv');
     $c->render(text => $all);
 }
 
@@ -128,33 +158,49 @@ sub sponList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my @cols = qw(spon_invo spon_name spon_postaladdress spon_email spon_mailinglist invo_create_ts invo_amount camt54_amount camt54_booking_ts);
-    my $cols = join(",",@cols);
     my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
-SELECT distinct $cols 
+SELECT distinct spon_invo, spon_name, spon_postaladdress, spon_email, spon_mailinglist,
+strftime('%Y-%m-%d %H:%M:%S',invo_create_ts,'unixepoch') AS invo_create_ts,
+invo_amount,
+camt54_amount,
+strftime('%Y-%m-%d %H:%M:%S',camt54_booking_ts,'unixepoch') AS camt54_booking_ts
    from spon
    join part on spon_part = part_id
    left join invo on invo_id = spon_invo
    left join camt54 on camt54_invo = spon_invo
    where part_evnt = ? AND part_cancellation_ts is NULL order by spon_invo;
 SQL_END
-    for my $row (@$data) {
-       for my $key (%$row) {
-           if ($key =~ /_ts$/) {
-               $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
-           }
-           $row->{$key} =~ s/\r?\n/\\n/g;
-       }
-    }
-    my $all = '';
-    for my $row (@$data){
-       if (not $all) {
-         $all = join("\t", @cols)."\n";
-       }
-       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
-    }
-    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    csv(in => $data->arrays->to_array,
+        headers => $data->columns,
+        out => \my $all);
+    $c->res->headers->header('Content-Type','text/csv; charset=utf-8');
+    $c->res->headers->header('Content-Disposition','attachment; filename=spon-list.csv');
     $c->render(text => $all);
+}
+
+sub snrPdf ($c) {
+    my $pdf = O2hSrv::Model::Scard->new(
+        app => $c->app,
+        template => 'snr',
+        log => $c->log,
+        db => $c->db,
+    );
+    $c->res->headers->content_type('application/pdf');
+    my $asset = Mojo::Asset::Memory->new;
+    $asset->add_chunk($pdf->getPdf);
+    $c->reply->asset($asset); 
+}
+sub scardPdf ($c) {
+    my $pdf = O2hSrv::Model::Scard->new(
+        app => $c->app,
+        template => 'scard',
+        log => $c->log,
+        db => $c->db,
+    );
+    $c->res->headers->content_type('application/pdf');
+    my $asset = Mojo::Asset::Memory->new;
+    $asset->add_chunk($pdf->getPdf);
+    $c->reply->asset($asset); 
 }
 
 sub gropList ($c) {
@@ -207,7 +253,7 @@ sub webResults ($c) {
     my $now = time;
     $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
     $c->openapi->cors_exchange->openapi->valid_input or return;
-    if ($webResultsCache{ts} + 60 > $now) {
+    if ($webResultsCache{ts} + 300 > $now) {
         return $c->render(openapi=>$webResultsCache{data})
     };
 
@@ -242,12 +288,11 @@ SELECT part_given || ' ' || part_family AS name,
         '${bu}' || part_id AS link
 FROM partview
 JOIN evnt ON part_evnt = evnt_id
-LEFT JOIN transport ON part_transport = transport_id
 LEFT JOIN trackview ON part_tracktok = track_tracktok AND part_evnt = track_evnt
 WHERE part_evnt = CAST(? AS INTEGER)
 AND part_publish
 AND CAST(dist AS REAL) > 0.1
-ORDER BY CAST(dist AS REAL) DESC
+ORDER BY CAST(chf AS REAL) DESC
 SQL_END
     })
 }
@@ -257,7 +302,7 @@ sub webData ($c) {
     my $now = time;
     $c->stash(openapi_cors_allowed_origins => [qr{^https://.+}]);
     $c->openapi->cors_exchange->openapi->valid_input or return;
-    if ($webDataCache{ts} + 60 > $now) {
+    if ($webDataCache{ts} + 300 > $now) {
         return $c->render(openapi=>$webDataCache{data})
     }
     my $ev = $c->app->evntId;
@@ -277,7 +322,7 @@ SELECT
     transport_id as transport_id,
     transport_desc as transport_desc,
     transport_name as transport_name
-FROM partview LEFT JOIN transport ON part_transport = transport_id
+FROM partview
 WHERE
     part_publish = 1
     AND part_evnt = ?
@@ -341,6 +386,177 @@ JOIN evnt ON part_evnt = evnt_id
 WHERE part_evnt = ?
 SQL_END
     });
+}
+
+sub resultSummary ($c) {
+    my $ev = $c->app->evntId;
+    my $db = $c->db;
+    my $distance_kid = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    part_yearofbirth,
+    partview_distance_km,
+    transport_name,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        PARTITION BY 
+            transport_name
+        ORDER BY partview_distance_km DESC
+    ) as RANK
+  FROM partview 
+  WHERE
+    part_evnt = ?
+    AND partview_isakid = 1
+    AND transport_order < 99
+    AND partview_distance_km > 0
+) 
+WHERE
+  rank <= 3 
+ORDER BY transport_name
+SQL_END
+    my $distance_adult = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    partview_isakid,
+    sex_name,
+    part_sex,
+    part_yearofbirth,
+    partview_distance_km,
+    transport_name,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        PARTITION BY 
+            transport_name,
+            part_sex
+        ORDER BY partview_distance_km DESC
+    ) as RANK
+  FROM partview 
+  WHERE
+    part_evnt = ? 
+    AND transport_order < 99
+    AND partview_isakid = 0
+    AND partview_distance_km > 0
+) 
+WHERE
+  rank <= 3 
+ORDER BY transport_name, part_sex DESC
+SQL_END
+
+    my $money = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    sex_name,
+    partview_isakid,
+    part_yearofbirth,
+    partview_distance_km,
+    partview_isakid,
+    transport_name,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        PARTITION BY 
+            partview_isakid
+        ORDER BY sponview_expected_chf DESC
+    ) as RANK
+  FROM partview 
+  WHERE
+    part_evnt = ? 
+    AND transport_order < 99
+    AND partview_distance_km > 0
+) 
+WHERE
+  rank <=  12
+ORDER BY partview_isakid DESC
+SQL_END
+    my $oldest = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    sex_name,
+    partview_isakid,
+    part_yearofbirth,
+    partview_distance_km,
+    transport_name,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        PARTITION BY
+            part_sex
+        ORDER BY part_yearofbirth ASC
+    ) as RANK
+  FROM partview 
+  WHERE
+    part_evnt = ? 
+    AND transport_order < 99
+    AND partview_distance_km  > 0
+) 
+WHERE
+  rank = 1
+SQL_END
+    my $youngest = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    sex_name,
+    partview_isakid,
+    part_yearofbirth,
+    partview_distance_km,
+    transport_name,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        ORDER BY part_yearofbirth DESC
+    ) as RANK
+  FROM partview 
+  WHERE
+    part_evnt = ? 
+    AND transport_order < 99
+    AND partview_distance_km > 0
+) 
+WHERE
+  rank = 1
+SQL_END
+        my $summary = $db->query(<<"SQL_END",$ev)->hash;
+SELECT
+    COUNT(*) AS parts,
+    SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
+    printf('%.0f',SUM(partview_distance_km)) AS totalkm,
+    printf('%.0f',SUM(partview_spon_chf)) AS totalchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN evnt_grop_percentage/100.0*partview_spon_chf ELSE 0 END)) AS totalgropchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * evnt_localproject_percentage/100.0)) AS totallocalchf,
+    printf('%.0f',SUM(CASE WHEN grop_money THEN (1.0-evnt_grop_percentage/100.0)*partview_spon_chf ELSE partview_spon_chf END * (1.0-evnt_localproject_percentage/100.0))) AS totalintlchf
+FROM partview
+JOIN evnt ON part_evnt = evnt_id
+WHERE part_evnt = ?
+SQL_END
+    $c->stash(
+        distance_kid => $distance_kid,
+        distance_adult => $distance_adult,
+        money => $money,
+        oldest => $oldest,
+        youngest => $youngest,
+        summary => $summary,
+        now => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return  $c->render(
+        status => 200,
+        template => 'resultSummary'
+    );
 }
 
 

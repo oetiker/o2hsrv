@@ -1,0 +1,39 @@
+\documentclass[a5paper,12pt]{article}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[hmargin=1.5cm,vmargin=2cm]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}
+\fontspec{LiberationSans}
+\setmainfont{LiberationSans}
+\usepackage{tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2ex}
+\pagestyle{empty}
+\begin{document}
+% for my $snr (@$parts) {
+\section*{<%= $snr->{evnt_name} %>}
+
+\subsection*{
+%= $snr->{part_snr}
+%= $snr->{part_given}
+%= $snr->{part_family}
+}
+
+\vspace*{1cm}
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\draw[step=2cm,color=gray] (0,0) grid (10,10);
+% my $rnd = 1;
+% for (my $y=9;$y>0;$y -= 2) {
+%   for (my $x=1;$x<10;$x+= 2) {
+\node[align=left] at (<%= $x-0.5 %>,<%= $y+0.7 %>) 
+    {\tiny <%= $rnd * $snr->{evnt_lap_km} %>\,km};
+\node at (<%= $x %>,<%= $y-0.7 %>) 
+    {\small <%= $snr->{part_snr}.'-'.($rnd++) %>};
+%   }
+% } 
+\end{tikzpicture}}
+\newpage
+% }
+\end{document}

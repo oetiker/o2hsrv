@@ -1,0 +1,35 @@
+\documentclass[a5paper,landscape,12pt]{article}
+\usepackage[absolute,overlay]{textpos}
+\usepackage[hmargin=1cm,vmargin=1cm]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}
+\fontspec{LiberationSans}
+\setmainfont{LiberationSans}
+\usepackage{tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2ex}
+\pagestyle{empty}
+\begin{document}
+% for my $snr (@$parts) {
+%   if (not $snr->{grop_name}) {
+\vspace*{0cm}
+%   }
+\begin{centering}
+\resizebox{0.6\textwidth}{!}{<%= $snr->{evnt_name} %>}
+
+\vspace{1cm}
+
+\resizebox{!}{0.32\textwidth}{\textbf{<%= $snr->{part_snr} %>}}
+
+\vspace{1cm}
+\resizebox{0.5\textwidth}{!}{<%= $snr->{part_given} . " " . $snr->{part_family} %>}
+
+% if ($snr->{grop_name}) {
+\vspace{0.5cm}
+\resizebox{!}{0.5cm}{<%= $snr->{grop_name} %>}
+
+% }
+\end{centering}
+\newpage
+% }
+\end{document}

@@ -1,0 +1,16 @@
+% layout 'default';
+% title 'Sponsoring-Anfrage';
+    <div class="uk-text-lead uk-text-bold">Demande de sponsoring</div>
+    <div class="uk-text-meta uk-margin-bottom"><%= $evnt_name %></div>
+    <p>
+    <b><%= $part_name %></b> rejoint <%= $evnt_date %> à <%= $evnt_name %> et vous a-t-on enregistré dans <%= $part_sex == 1 ? 'sa' : 'son' %> sponsor list.
+    </p>
+    <p>
+    Cela ne semble pas être dans votre intérêt. Nous avons donc marqué l'entrée comme <b>rejeté</b>.
+    </p>
+%= form_for 'yes' => begin
+        <div class="uk-margin">
+            <button class="uk-button uk-button-primary uk-width-1-1"><span uk-icon="icon: pencil"></span>Modifier le sponsoring</button>
+        </div>
+%= end
+

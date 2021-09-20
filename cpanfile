@@ -17,3 +17,4 @@ requires 'Net::SFTP::Foreign';
 requires 'SQL::Abstract::Pg';
 requires 'MIME::Base64';
 requires 'Authen::SASL';
+requires 'Text::CSV_XS';

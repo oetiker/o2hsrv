@@ -1,0 +1,77 @@
+Subject: Sponsor-Anfrage von <%= $part_name %> pour <%= $evnt_name %>
+Reply-To: <%= $part_email // $enro_email %>
+----
+Bonjour <%= $spon_name // '' %>
+
+% if ($spon_fix or $spon_pkm) {
+    
+<%= $part_name %> viens de vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :
+
+% if ($spon_fix) {
+    <%= $spon_fix %> CHF fix
+% }
+
+% if ($spon_pkm) {
+    <%= $spon_pkm %> CHF par kilomètre
+% }
+
+% if ($transport_name) {
+Moyen de transport: <%= $transport_name %>
+% }
+
+Veuillez ouvrir le lien suivant pour confirmer votre contribution et la modifier si nécessaire.
+
+% } else {
+
+Cliquez sur le lien ci-dessous pour entrer leur contribution de parrainage pour <%= $part_name %> :
+% }
+  <%= "${url}/yes" %>
+
+Si le sponsoring ne vous convient pas, veuillez également nous le faire savoir en cliquant sur le lien suivant:
+
+  <%= "${url}/no" %>
+
+Si vous ne faites rien, nous supposerons que le sponsoring n'a pas été convenu avec vous et vous n'entendrez plus de nous.
+
+Meilleures salutations
+Team <%= $evnt_name %>
+----
+<!doctype html>
+<html>
+<body>
+<p>Bonjour <%= $spon_name // '' %></p>
+
+% if ($spon_fix or $spon_pkm) {
+<p><%= $part_name %> viens de vous a ajouté comme sponsor pour le <%= $evnt_name %>. Avec le montant suivant :</p>
+
+<ul>
+% if ($spon_fix) {
+    <li><%= $spon_fix %>&thinsp;CHF qui sont indépendants de la distance traversée.</li>
+% }
+
+% if ($spon_pkm) {
+    <li><%= $spon_pkm %>&thinsp;CHF par kilomètre</li>
+% }
+</ul>
+
+% if ($transport_name) {
+<p>Moyen de transport: <%= $transport_name %></p>
+% }
+
+<p>Veuillez <a href='<%= "$url/yes" %>'>ouvrir votre entrée</a> pour confirmer et ajuster votre sponsoring si nécessaire.</p>
+
+% } else {
+
+<p>Veuillez <a href='<%= "$url/yes" %>'>ouvrir votre entrée</a> pour saisir votre contribution de sponsoring.</p>
+
+% }
+<p>Si le sponsoring n'est pas dans votre intérêt, veuillez également nous le faire savoir en <a href='<%= "$url/no" %>'>cliquant ici</a>.</p>
+
+<p>Si vous ne faites rien, nous supposerons que le parrainage n'a pas été convenu avec vous et vous n'entendrez plus de nous.</p>
+
+
+<p>Meilleures salutations<br/>
+Team <%= $evnt_name %></p>
+
+</body>
+</html>

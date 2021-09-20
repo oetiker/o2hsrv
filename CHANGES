@@ -1,4 +1,17 @@
+0.3.0 2021-09-18 17:25:19 +0200 Tobias Oetiker <tobi@oetiker.ch>
+
+ -
+
+0.3.0 2021-09-18 15:19:15 +0200 Tobias Oetiker <tobi@oetiker.ch>
+
+ -
+
 0.3.0 2021-07-18 19:15:33 +0200 Tobias Oetiker <tobi@oetiker.ch>
+ - added snrPdf
+ - added scardPdf
+ - added resultSummary report
+ - added findPart support
+ - add h2c 2022 
  - add lap counting support
  - add export to meine laufenden
  - add extra template for category change

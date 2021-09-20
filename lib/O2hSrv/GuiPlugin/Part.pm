@@ -144,7 +144,14 @@ has tableCfg => sub {
             type => 'string',
             width => '2*',
             key => 'part_distance_km',
-            sortable => false,
+            sortable => true,
+        },
+        {
+            label => trm('Lap Count'),
+            type => 'string',
+            width => '2*',
+            key => 'part_lapcount',
+            sortable => true,
         },
         {
             label => trm('CHF'),
@@ -175,7 +182,7 @@ has tableCfg => sub {
             type => 'string',
             width => '2*',
             key => 'grop_name',
-            sortable => false,
+            sortable => true,
         },
         # {
         #     label => trm('Relay'),
@@ -451,11 +458,9 @@ sub getTableData ($self,$args,$options={}){
         p.part_create_ts,
         p.part_cancellation_ts
     FROM partview AS p
-    JOIN sex ON p.part_sex = sex_id
     LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok AND trackview.track_evnt = p.part_evnt
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
     LEFT JOIN shirt ON p.part_shirt = shirt_id
-    LEFT JOIN transport ON p.part_transport = transport_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id
     $where
     LIMIT ? OFFSET ?
@@ -511,3 +516,8 @@ S<Tobias Oetiker E<lt>tobi@oetiker.chE<gt>>
  2020-07-20 oetiker 0.0 first version
 
 =cut
+
+ insert into spon (spon_part,spon_email,spon_name,spon_pkm,spon_created_ts,spon_confirmed_ts) select part_id,'donor@example.org','Donor Name',5,1631965888,1631965888 FROM part WHERE part_grop = 43 AND part_evnt = 7;
+
+
+ "donor name" <donor@example.org>; 
