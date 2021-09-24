@@ -125,8 +125,6 @@ has shirtList => sub ($self) {
 };
 
 has shirtAddr => sub ($self) {
-    my $form = $self->formData;
-    return false unless $form->{part_shirt};
     return $self->db->select('evnt','evnt_shirtaddr',{
         evnt_id => $self->evntId
     })->hash->{evnt_shirtaddr} ? true : false;

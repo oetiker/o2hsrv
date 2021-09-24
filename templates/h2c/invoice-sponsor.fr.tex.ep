@@ -11,6 +11,7 @@
 \usepackage[hmargin=2.5cm,vmargin=2cm]{geometry}
 \usepackage[ngerman]{babel}
 \usepackage{booktabs}
+\usepackage{longtable}
 \pagestyle{empty}
 \setlength{\TPHorizModule}{1mm}
 \TPVertModule=\TPHorizModule
@@ -55,12 +56,12 @@ pour le <%= $evnt %>.\\\
 Des informations sur les projets soutenus peuvent être trouvées à l'adresse suivante <%= $evnt_url %>.
 
 \vspace{2ex}
-\hspace*{1cm}\begin{tabular}{@{}l@{\quad}rcr@{}}
+\hspace*{1cm}\begin{longtable}{@{}l@{\quad}rcr@{}}
 % for my $p (@$parts) {
 <%= $p->{part_name} %> (<%= $p->{part_id} %>)
 & 
   % if ($p->{pkm_chf} > 0) {
-  <%= sprintf("%.2f",$p->{distance_km}) %>\,km
+  <%= sprintf("%.2f",$p->{distance_km}||0) %>\,km
   $\times$ <%= sprintf("%.2f",$p->{pkm_chf}) %>\,CHF/km
   % }
   % if ($p->{pkm_chf} and $p->{fix_chf}) {
@@ -71,8 +72,8 @@ Des informations sur les projets soutenus peuvent être trouvées à l'adresse s
   $=$    
   % }
   &
-  <%= sprintf("%.2f",$p->{distance_km}*$p->{pkm_chf}+$p->{fix_chf}) %>\,CHF
-  % if ($p->{grop_name}) {
+  <%= sprintf("%.2f",($p->{distance_km}||0)*$p->{pkm_chf}+$p->{fix_chf}) %>\,CHF
+  % if ($p->{grop_money}) {
     \\\multicolumn{4}{@{}l@{}}{\footnotesize 1/3 f\"ur <%= $p->{grop_name} %>}
   % }
   \\\addlinespace
@@ -80,7 +81,7 @@ Des informations sur les projets soutenus peuvent être trouvées à l'adresse s
 % }
 \cmidrule{4-4}
 &&&<%= sprintf("%.2f",$amount) %>\,CHF\\ \cmidrule[1pt]{4-4}
-\end{tabular}
+\end{longtable}
 
 \vspace{3ex}
 Un grand merci pour le soutien

@@ -86,12 +86,13 @@ sub run ($self,@args) {
                     $opt{'filter-sponsor'} 
                         ? ( spon_email => $opt{'filter-sponsor'}) : (),
                     -bool => \['evnt_start_last_ts + evnt_duration_s  < CAST(? AS INTEGER)',time],
-                    -bool => 'spon_confirmed_ts > 0',
+                    -bool => \'spon_confirmed_ts > 0',
                     -or => [
-                        -bool => 'spon_fix > 0',
-                        -bool => 'spon_pkm > 0'
+                        -bool => \'spon_fix > 0',
+                        -bool => \'spon_pkm > 0'
                     ],
-                 ]        spon_invo => undef
+                 ],
+                 spon_invo => undef
          }
          ,{
              order_by => [qw(spon_email)]

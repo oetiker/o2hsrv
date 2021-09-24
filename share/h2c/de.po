@@ -106,3 +106,7 @@ msgstr "Teenager 146/152 42W62L (20 CHF)"
 #: lib/O2hSrv.pm:32
 msgid "Teen 158/164 46W67L"
 msgstr "Teenager 158/164 46W67L (20 CHF)"
+
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:613
+msgid "Lauf T-Shirt Order"
+msgstr "T-Shirt"

@@ -10,7 +10,7 @@ Liebe Grüsse
 Tobi Oetiker
 OK <%= $evnt %>
 
-PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt überinstimmen, werden Sie noch weitere Rechnungen erhalten.
+PS: Falls Sie mehrere Personen gesponsert haben, aber Ihre Angaben zu Name und Adresse nicht exakt überinstimmen, werden Sie noch weitere Rechnungen erhalten.
 ----
 <!doctype html>
 <html>
@@ -34,6 +34,6 @@ body {
 Tobi Oetiker
 OK <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
 
-<p>PS: Falls Sie mehrere Personen gesponsort haben, aber Ihre Angaben zu Name und Adresse nicht exakt überinstimmen, werden Sie noch weitere Rechnungen erhalten.</p>
+<p>PS: Falls Sie mehrere Personen gesponsert haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.</p>
 </body>
 </html>

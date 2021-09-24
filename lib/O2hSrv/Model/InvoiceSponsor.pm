@@ -18,10 +18,11 @@ has args => sub ($self) {
 SELECT DISTINCT b.*,
     COALESCE(1.0*b.spon_pkm,0.0) AS pkm_chf,
     COALESCE(1.0*b.spon_fix,0.0) AS fix_chf,
-    partview_distance_km AS distance_km,
+    COALESCE(1.0*partview_distance_km,0.0) AS distance_km,
     partview.part_given || ' ' || partview.part_family AS part_name,
     partview.part_id,
     grop_name,
+    grop_money,
     evnt_name,
     evnt_tag,
     evnt_url
@@ -53,8 +54,8 @@ SQL_END
     my $sum = 0;
     #$self->log->debug("data:".dumper $ivdata);
     for my $rec (@$ivdata) {
-        $sum += $rec->{fix_chf};
-        $sum += $rec->{distance_km} * $rec->{pkm_chf};
+        $sum += ($rec->{fix_chf}||0);
+        $sum += ($rec->{distance_km}||0) * ($rec->{pkm_chf}||0);
     }
     return unless $sum > 0;
     $sum = int($sum*20+0.5)/20.0;
