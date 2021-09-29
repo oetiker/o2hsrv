@@ -54,6 +54,10 @@ sub run  ($self, @args)  {
 
 sub ingest ($self,$camtFile) {
     $self->log->debug("Ingesting $camtFile");
+    if ($self->cfg->{camtskiprx} and $camtFile =~ $self->cfg->{camtskiprx}) {
+        $self->log->debug("Skipping $camtFile (matching camtskiprx)");
+        return;
+    }
     my $recs = O2hSrv::Model::Camt54->new(input=>$camtFile)->transactions;
     my $db = $self->app->database->sql->db;
     my $tx = $db->begin;

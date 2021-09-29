@@ -89,6 +89,9 @@ has config => sub ($self) {
     $s->{properties}{camtroot} = {
         type => 'string'
     };
+    $s->{properties}{camtskiprx} = {
+        type => 'string'
+    };
     # merge event specific translations
     
     unshift @{$config->pluginPath}, __PACKAGE__.'::GuiPlugin';
