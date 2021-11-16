@@ -71,6 +71,7 @@ sub run ($self,@args) {
              group_by => [qw(spon_invo)]
          })->hashes
         ->map( sub {
+          $self->log->debug("Sending Invoice for $_->{spon_id}");
           $self->sendInvoice($_->{spon_id},$_,
             $action eq 'reminder' ? ('spon-reminder'):());  
         });

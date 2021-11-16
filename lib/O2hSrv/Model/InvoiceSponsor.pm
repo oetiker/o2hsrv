@@ -86,6 +86,12 @@ SQL_END
         $invo_create_ts = $self->db->select('invo','invo_create_ts',{
             invo_id => $invo_id
         })->hash->{invo_create_ts};
+        # make sure the sum is up to date
+        $self->db->update('invo',{
+            invo_amount => $sum
+        },{
+            invo_id => $invo_id
+        });
     }
 
     my $iv1 = $ivdata->[0];

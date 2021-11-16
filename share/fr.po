@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-09-28 07:55+0200\n"
+"POT-Creation-Date: 2021-10-10 13:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1234,30 +1234,30 @@ msgstr ""
 msgid "Failed to send mail to %1"
 msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:110
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:113
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:116
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:119
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid ""
-#~ "Do you really want to delete the selected Participant. This will only "
-#~ "work if there are no other entries refering to that participant. Maybe "
-#~ "edit the Cancellation Date instead."
-#~ msgstr "Souhaitez-vous vraiment supprimer la candidature sélectionnée ?"
+#~ msgid "Set New Password"
+#~ msgstr "Définir le mot de passe"
 
-#~ msgid "Lap length too short"
-#~ msgstr "Longueur de tour trop courte"
-
-#~ msgid "Relay"
-#~ msgstr "Relais"
+#~ msgid "Create New Account"
+#~ msgstr "Sauvegarder l'enregistrement"
 
 #~ msgid "Neues Konto erstellen"
 #~ msgstr ""
 #~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
 #~ "b>"
 
-#~ msgid "Create New Account"
-#~ msgstr "Sauvegarder l'enregistrement"
+#~ msgid "Relay"
+#~ msgstr "Relais"
 
-#~ msgid "Set New Password"
-#~ msgstr "Définir le mot de passe"
+#~ msgid "Lap length too short"
+#~ msgstr "Longueur de tour trop courte"
+
+#~ msgid ""
+#~ "Do you really want to delete the selected Participant. This will only "
+#~ "work if there are no other entries refering to that participant. Maybe "
+#~ "edit the Cancellation Date instead."
+#~ msgstr "Souhaitez-vous vraiment supprimer la candidature sélectionnée ?"

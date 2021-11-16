@@ -1187,7 +1187,7 @@ msgstr ""
 msgid "Failed to send mail to %1"
 msgstr ""
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:110
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:113
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:116
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:119
 msgid "%d.%m.%Y"
 msgstr ""

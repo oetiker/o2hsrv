@@ -2,11 +2,19 @@ Subject: Sponsoring Rechnung <%= $ivId %> -- <%= $evnt %> (Erinnerung)
 ----
 Guten Tag <%= $name %>
 
-Vor ein paar Wochen haben wir Ihnen die Rechnung <%= $ivId %> für Ihr Sponsoring beim <%= $evnt %> zugestellt. Leider konnten wir bisher in unserem System keine entsprechende Zahlung verbuchen.
+Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %> für Ihr
+Sponsoring beim <%= $evnt %> zugestellt.  Leider konnten wir bisher in
+unserem System keine entsprechende Zahlung verbuchen.
 
-Das kann verschiedene Gründe haben. Eventuell haben Sie das Geld direkt übergeben oder mit einem andern Einzahlungsschein eingezahlt. Wenn Ja, dann ignorieren Sie bitte diese Mail.
+Das kann verschiedene Gründe haben.  Eventuell haben Sie das Geld direkt
+übergeben oder mit einem andern Einzahlungsschein eingezahlt.  Wenn Ja, dann
+ignorieren Sie bitte diese E-Mail.
 
 Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.
+
+Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen und
+die Gelder auszahlen. Einzahlungen die später eintreffen werden dem
+Spendenkonto des nächsten Laufs gutgeschrieben.
 
 Liebe Grüsse
 OK <%= $evnt %>
@@ -25,11 +33,19 @@ body {
 <body>
 <p>Guten Tag <%= $name %></p>
 
-<p>Vor ein paar Wochen haben wir Ihnen die Rechnung <%= $ivId %> für Ihr Sponsoring beim <%= $evnt %> zugestellt. Leider konnten wir bisher in unserem System keine entsprechende Zahlung verbuchen.</p>
+<p>Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %> für Ihr
+Sponsoring beim <%= $evnt %> zugestellt.  Leider konnten wir bisher in
+unserem System keine entsprechende Zahlung verbuchen.</p>
 
-<p>Das kann verschiedene Gründe haben. Eventuell haben Sie das Geld direkt übergeben oder mit einem andern Einzahlungsschein eingezahlt. Wenn Ja, dann ignorieren Sie bitte diese Mail.</p>
+<p>Das kann verschiedene Gründe haben.  Eventuell haben Sie das Geld direkt
+übergeben oder mit einem andern Einzahlungsschein eingezahlt.  Wenn Ja, dann
+ignorieren Sie bitte diese E-Mail.</p>
 
 <p>Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.</p>
+
+<p>Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen und
+die Gelder auszahlen. Einzahlungen die später eintreffen werden dem
+Spendenkonto des nächsten Laufs gutgeschrieben.</p>
 
 <p>Liebe Grüsse<br/>
 OK <%= $evnt %></p>

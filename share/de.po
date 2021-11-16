@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-09-24 16:48+0200\n"
+"POT-Creation-Date: 2021-10-10 13:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -905,9 +905,10 @@ msgid ""
 "If you already lined up people sponsoring you by distance, modifying your "
 "means of transport will invalidate all the relevant confirmations."
 msgstr ""
-"Hier kannst du deine Kategorie wählen. Achtung! Falls du deine Kategorie später änderst, "
-"erhalten alle deine Sponsor*innen die einen Betrag pro Kilometer "
-"zugesagt haben, eine Auffoderung diese Zusage nochmals zu bestätigen."
+"Hier kannst du deine Kategorie wählen. Achtung! Falls du deine Kategorie "
+"später änderst, erhalten alle deine Sponsor*innen die einen Betrag pro "
+"Kilometer zugesagt haben, eine Auffoderung diese Zusage nochmals zu "
+"bestätigen."
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:596
 msgid "Select your Transport"
@@ -1245,7 +1246,7 @@ msgstr ""
 msgid "Failed to send mail to %1"
 msgstr "Mail an %1 konnte nicht gesendet werden."
 
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:110
-#: lib/O2hSrv/Model/InvoiceSponsor.pm:113
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:116
+#: lib/O2hSrv/Model/InvoiceSponsor.pm:119
 msgid "%d.%m.%Y"
 msgstr ""
