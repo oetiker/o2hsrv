@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/qooxdoo/qooxdoo-compiler/master/source/resource/qx/tool/schema/compile-1-0-0.json",
+  "$schema": "https://qooxdoo.org/schema/compile-1-0-0.json",
   "targets": [
     {
       "type": "source",
@@ -8,14 +8,14 @@
         "include": "qx.*"
       },
       "babelOptions": {
-        "targets": "Chrome >= 76, Firefox >= 68, edge >= 18"
+        "targets": "Chrome >= 100, Firefox >= 100, edge >= 100"
       }
     },
     {
       "type": "build",
       "outputPath": "compiled/build",
       "babelOptions": {
-        "targets": "Chrome >= 76, Firefox >= 68, edge >= 18"
+        "targets": "Chrome >= 100, Firefox >= 100, edge >= 100"
       }
     }
   ],

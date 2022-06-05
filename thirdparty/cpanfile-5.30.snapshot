@@ -51,17 +51,16 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 6.42
       Test::More 0
       perl 5.005
-  CPAN-Uploader-0.103015
-    pathname: R/RJ/RJBS/CPAN-Uploader-0.103015.tar.gz
+  CPAN-Uploader-0.103016
+    pathname: R/RJ/RJBS/CPAN-Uploader-0.103016.tar.gz
     provides:
-      CPAN::Uploader 0.103015
+      CPAN::Uploader 0.103016
     requirements:
       Carp 0
       Data::Dumper 0
       Digest::MD5 0
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       File::Basename 0
-      File::HomeDir 0
       File::Spec 0
       Getopt::Long::Descriptive 0.084
       HTTP::Request::Common 0
@@ -69,17 +68,19 @@ DISTRIBUTIONS
       LWP::Protocol::https 1
       LWP::UserAgent 0
       Term::ReadKey 0
+      perl 5.012
       strict 0
       warnings 0
-  CallBackery-0.39.0
-    pathname: O/OE/OETIKER/CallBackery-0.39.0.tar.gz
+  CallBackery-0.42.1
+    pathname: O/OE/OETIKER/CallBackery-0.42.1.tar.gz
     provides:
-      CallBackery 0.039000
+      CallBackery 0.042001
       CallBackery::Config undef
       CallBackery::Controller::RpcService undef
       CallBackery::Database undef
       CallBackery::Exception undef
       CallBackery::GuiPlugin::Abstract undef
+      CallBackery::GuiPlugin::AbstractAction undef
       CallBackery::GuiPlugin::AbstractCardlist undef
       CallBackery::GuiPlugin::AbstractForm undef
       CallBackery::GuiPlugin::AbstractHtml undef
@@ -95,14 +96,15 @@ DISTRIBUTIONS
       Config::Grammar 1.13
       Excel::Writer::XLSX 0
       ExtUtils::MakeMaker 0
-      Future::AsyncAwait 0.45
-      JSON::Validator 0
+      Future::AsyncAwait 0.54
+      JSON::Validator 5.03
       Locale::PO 0.27
       Mojolicious 9.12
       Mojolicious::Plugin::Qooxdoo v1.0.13
-      Syntax::Keyword::Try 0
+      Syntax::Keyword::Try 0.25
       Text::CSV 0
-      YAML::XS 0
+      XS::Parse::Keyword 0.21
+      YAML::XS 0.83
       perl 5.022000
   Canary-Stability-2013
     pathname: M/ML/MLEHMANN/Canary-Stability-2013.tar.gz
@@ -142,10 +144,10 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       base 1.01
-  Class-Data-Inheritable-0.08
-    pathname: T/TM/TMTM/Class-Data-Inheritable-0.08.tar.gz
+  Class-Data-Inheritable-0.09
+    pathname: R/RS/RSHERER/Class-Data-Inheritable-0.09.tar.gz
     provides:
-      Class::Data::Inheritable 0.08
+      Class::Data::Inheritable 0.09
     requirements:
       ExtUtils::MakeMaker 0
   Class-Method-Modifiers-2.13
@@ -179,10 +181,10 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       base 0
       strict 0
-  Crypt-Ed25519-1.04
-    pathname: M/ML/MLEHMANN/Crypt-Ed25519-1.04.tar.gz
+  Crypt-Ed25519-1.05
+    pathname: M/ML/MLEHMANN/Crypt-Ed25519-1.05.tar.gz
     provides:
-      Crypt::Ed25519 1.04
+      Crypt::Ed25519 1.05
     requirements:
       Canary::Stability 0
       ExtUtils::MakeMaker 6.52
@@ -197,14 +199,14 @@ DISTRIBUTIONS
       Module::Build 0
       Test::More 0
       perl 5.006
-  DBD-SQLite-1.66
-    pathname: I/IS/ISHIGAKI/DBD-SQLite-1.66.tar.gz
+  DBD-SQLite-1.70
+    pathname: I/IS/ISHIGAKI/DBD-SQLite-1.70.tar.gz
     provides:
-      DBD::SQLite 1.66
+      DBD::SQLite 1.70
       DBD::SQLite::Constants undef
       DBD::SQLite::GetInfo undef
-      DBD::SQLite::VirtualTable 1.66
-      DBD::SQLite::VirtualTable::Cursor 1.66
+      DBD::SQLite::VirtualTable 1.70
+      DBD::SQLite::VirtualTable::Cursor 1.70
       DBD::SQLite::VirtualTable::FileContent undef
       DBD::SQLite::VirtualTable::FileContent::Cursor undef
       DBD::SQLite::VirtualTable::PerlData undef
@@ -318,12 +320,12 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 6.48
       Test::Simple 0.90
       perl 5.008001
-  Data-OptList-0.110
-    pathname: R/RJ/RJBS/Data-OptList-0.110.tar.gz
+  Data-OptList-0.112
+    pathname: R/RJ/RJBS/Data-OptList-0.112.tar.gz
     provides:
-      Data::OptList 0.110
+      Data::OptList 0.112
     requirements:
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       List::Util 0
       Params::Util 0
       Sub::Install 0.921
@@ -353,20 +355,20 @@ DISTRIBUTIONS
       Digest::SHA 1
       ExtUtils::MakeMaker 0
       perl 5.004
-  Email-Abstract-3.008
-    pathname: R/RJ/RJBS/Email-Abstract-3.008.tar.gz
+  Email-Abstract-3.009
+    pathname: R/RJ/RJBS/Email-Abstract-3.009.tar.gz
     provides:
-      Email::Abstract 3.008
-      Email::Abstract::EmailMIME 3.008
-      Email::Abstract::EmailSimple 3.008
-      Email::Abstract::MIMEEntity 3.008
-      Email::Abstract::MailInternet 3.008
-      Email::Abstract::MailMessage 3.008
-      Email::Abstract::Plugin 3.008
+      Email::Abstract 3.009
+      Email::Abstract::EmailMIME 3.009
+      Email::Abstract::EmailSimple 3.009
+      Email::Abstract::MIMEEntity 3.009
+      Email::Abstract::MailInternet 3.009
+      Email::Abstract::MailMessage 3.009
+      Email::Abstract::Plugin 3.009
     requirements:
       Carp 0
       Email::Simple 1.998
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       MRO::Compat 0
       Module::Pluggable 1.5
       Scalar::Util 0
@@ -406,15 +408,15 @@ DISTRIBUTIONS
       Time::Local 0
       strict 0
       warnings 0
-  Email-MIME-1.949
-    pathname: R/RJ/RJBS/Email-MIME-1.949.tar.gz
+  Email-MIME-1.952
+    pathname: R/RJ/RJBS/Email-MIME-1.952.tar.gz
     provides:
-      Email::MIME 1.949
-      Email::MIME::Creator 1.949
-      Email::MIME::Encode 1.949
-      Email::MIME::Header 1.949
-      Email::MIME::Header::AddressList 1.949
-      Email::MIME::Modifier 1.949
+      Email::MIME 1.952
+      Email::MIME::Creator 1.952
+      Email::MIME::Encode 1.952
+      Email::MIME::Header 1.952
+      Email::MIME::Header::AddressList 1.952
+      Email::MIME::Modifier 1.952
     requirements:
       Carp 0
       Email::Address::XS 0
@@ -425,7 +427,7 @@ DISTRIBUTIONS
       Email::Simple::Creator 0
       Email::Simple::Header 0
       Encode 1.9801
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       MIME::Base64 0
       MIME::Types 1.13
       Module::Runtime 0
@@ -467,39 +469,39 @@ DISTRIBUTIONS
       overload 0
       strict 0
       warnings 0
-  Email-Sender-1.300035
-    pathname: R/RJ/RJBS/Email-Sender-1.300035.tar.gz
+  Email-Sender-2.500
+    pathname: R/RJ/RJBS/Email-Sender-2.500.tar.gz
     provides:
-      Email::Sender 1.300035
-      Email::Sender::Failure 1.300035
-      Email::Sender::Failure::Multi 1.300035
-      Email::Sender::Failure::Permanent 1.300035
-      Email::Sender::Failure::Temporary 1.300035
-      Email::Sender::Manual 1.300035
-      Email::Sender::Manual::QuickStart 1.300035
-      Email::Sender::Role::CommonSending 1.300035
-      Email::Sender::Role::HasMessage 1.300035
-      Email::Sender::Simple 1.300035
-      Email::Sender::Success 1.300035
-      Email::Sender::Success::Partial 1.300035
-      Email::Sender::Transport 1.300035
-      Email::Sender::Transport::DevNull 1.300035
-      Email::Sender::Transport::Failable 1.300035
-      Email::Sender::Transport::Maildir 1.300035
-      Email::Sender::Transport::Mbox 1.300035
-      Email::Sender::Transport::Print 1.300035
-      Email::Sender::Transport::SMTP 1.300035
-      Email::Sender::Transport::SMTP::Persistent 1.300035
-      Email::Sender::Transport::Sendmail 1.300035
-      Email::Sender::Transport::Test 1.300035
-      Email::Sender::Transport::Wrapper 1.300035
-      Email::Sender::Util 1.300035
+      Email::Sender 2.500
+      Email::Sender::Failure 2.500
+      Email::Sender::Failure::Multi 2.500
+      Email::Sender::Failure::Permanent 2.500
+      Email::Sender::Failure::Temporary 2.500
+      Email::Sender::Manual 2.500
+      Email::Sender::Manual::QuickStart 2.500
+      Email::Sender::Role::CommonSending 2.500
+      Email::Sender::Role::HasMessage 2.500
+      Email::Sender::Simple 2.500
+      Email::Sender::Success 2.500
+      Email::Sender::Success::Partial 2.500
+      Email::Sender::Transport 2.500
+      Email::Sender::Transport::DevNull 2.500
+      Email::Sender::Transport::Failable 2.500
+      Email::Sender::Transport::Maildir 2.500
+      Email::Sender::Transport::Mbox 2.500
+      Email::Sender::Transport::Print 2.500
+      Email::Sender::Transport::SMTP 2.500
+      Email::Sender::Transport::SMTP::Persistent 2.500
+      Email::Sender::Transport::Sendmail 2.500
+      Email::Sender::Transport::Test 2.500
+      Email::Sender::Transport::Wrapper 2.500
+      Email::Sender::Util 2.500
     requirements:
       Carp 0
       Email::Abstract 3.006
       Email::Address 0
       Email::Simple 1.998
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       Fcntl 0
       File::Basename 0
       File::Path 2.06
@@ -519,6 +521,7 @@ DISTRIBUTIONS
       Sys::Hostname 0
       Throwable::Error 0.200003
       Try::Tiny 0
+      perl 5.012
       strict 0
       utf8 0
       warnings 0
@@ -601,6 +604,13 @@ DISTRIBUTIONS
       perl 5.008001
       strict 0
       warnings 0
+  ExtUtils-CChecker-0.11
+    pathname: P/PE/PEVANS/ExtUtils-CChecker-0.11.tar.gz
+    provides:
+      ExtUtils::CChecker 0.11
+    requirements:
+      ExtUtils::CBuilder 0
+      Module::Build 0.4004
   ExtUtils-Config-0.008
     pathname: L/LE/LEONT/ExtUtils-Config-0.008.tar.gz
     provides:
@@ -640,46 +650,19 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  File-HomeDir-1.006
-    pathname: R/RE/REHSACK/File-HomeDir-1.006.tar.gz
+  File-Listing-6.15
+    pathname: P/PL/PLICEASE/File-Listing-6.15.tar.gz
     provides:
-      File::HomeDir 1.006
-      File::HomeDir::Darwin 1.006
-      File::HomeDir::Darwin::Carbon 1.006
-      File::HomeDir::Darwin::Cocoa 1.006
-      File::HomeDir::Driver 1.006
-      File::HomeDir::FreeDesktop 1.006
-      File::HomeDir::MacOS9 1.006
-      File::HomeDir::Test 1.006
-      File::HomeDir::Unix 1.006
-      File::HomeDir::Windows 1.006
+      File::Listing 6.15
+      File::Listing::apache 6.15
+      File::Listing::dosftp 6.15
+      File::Listing::netware 6.15
+      File::Listing::unix 6.15
+      File::Listing::vms 6.15
     requirements:
-      Carp 0
-      Cwd 3.12
-      ExtUtils::MakeMaker 0
-      File::Basename 0
-      File::Path 2.01
-      File::Spec 3.12
-      File::Temp 0.19
-      File::Which 0.05
-      POSIX 0
-      perl 5.008003
-  File-Listing-6.14
-    pathname: P/PL/PLICEASE/File-Listing-6.14.tar.gz
-    provides:
-      File::Listing 6.14
-      File::Listing::apache 6.14
-      File::Listing::dosftp 6.14
-      File::Listing::netware 6.14
-      File::Listing::unix 6.14
-      File::Listing::vms 6.14
-    requirements:
-      Carp 0
-      Exporter 0
+      Exporter 5.57
       ExtUtils::MakeMaker 0
       HTTP::Date 0
-      Time::Local 0
-      base 0
       perl 5.006
   File-Slurp-9999.32
     pathname: C/CA/CAPOEIRAB/File-Slurp-9999.32.tar.gz
@@ -699,14 +682,6 @@ DISTRIBUTIONS
       POSIX 0
       strict 0
       warnings 0
-  File-Which-1.27
-    pathname: P/PL/PLICEASE/File-Which-1.27.tar.gz
-    provides:
-      File::Which 1.27
-    requirements:
-      ExtUtils::MakeMaker 0
-      base 0
-      perl 5.006
   File-pushd-1.016
     pathname: D/DA/DAGOLDEN/File-pushd-1.016.tar.gz
     provides:
@@ -723,43 +698,43 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Future-0.47
-    pathname: P/PE/PEVANS/Future-0.47.tar.gz
+  Future-0.48
+    pathname: P/PE/PEVANS/Future-0.48.tar.gz
     provides:
-      Future 0.47
-      Future::Exception 0.47
-      Future::Mutex 0.47
-      Future::Queue 0.47
-      Future::Utils 0.47
-      Test::Future 0.47
-      Test::Future::Deferred 0.47
+      Future 0.48
+      Future::Exception 0.48
+      Future::Mutex 0.48
+      Future::Queue 0.48
+      Future::Utils 0.48
+      Test::Future 0.48
+      Test::Future::Deferred 0.48
     requirements:
       Carp 1.25
       Module::Build 0.4004
       Test::Builder::Module 0
       Time::HiRes 0
       perl 5.010
-  Future-AsyncAwait-0.51
-    pathname: P/PE/PEVANS/Future-AsyncAwait-0.51.tar.gz
+  Future-AsyncAwait-0.58
+    pathname: P/PE/PEVANS/Future-AsyncAwait-0.58.tar.gz
     provides:
-      Future::AsyncAwait 0.51
-      Future::AsyncAwait::Awaitable 0.51
-      Test::Future::AsyncAwait::Awaitable 0.51
+      Future::AsyncAwait 0.58
+      Future::AsyncAwait::Awaitable 0.58
+      Test::Future::AsyncAwait::Awaitable 0.58
     requirements:
       ExtUtils::CBuilder 0
-      Future 0.43
+      Future 0.48
       Module::Build 0.4004
-      XS::Parse::Keyword 0.05
-      XS::Parse::Keyword::Builder 0.05
-      XS::Parse::Sublike 0.10
-      XS::Parse::Sublike::Builder 0.10
+      XS::Parse::Keyword 0.13
+      XS::Parse::Keyword::Builder 0.13
+      XS::Parse::Sublike 0.14
+      XS::Parse::Sublike::Builder 0.14
       perl 5.016
-  Getopt-Long-Descriptive-0.109
-    pathname: R/RJ/RJBS/Getopt-Long-Descriptive-0.109.tar.gz
+  Getopt-Long-Descriptive-0.110
+    pathname: R/RJ/RJBS/Getopt-Long-Descriptive-0.110.tar.gz
     provides:
-      Getopt::Long::Descriptive 0.109
-      Getopt::Long::Descriptive::Opts 0.109
-      Getopt::Long::Descriptive::Usage 0.109
+      Getopt::Long::Descriptive 0.110
+      Getopt::Long::Descriptive::Opts 0.110
+      Getopt::Long::Descriptive::Usage 0.110
     requirements:
       Carp 0
       ExtUtils::MakeMaker 6.78
@@ -771,19 +746,19 @@ DISTRIBUTIONS
       Sub::Exporter 0.972
       Sub::Exporter::Util 0
       overload 0
-      perl 5.010001
+      perl 5.012
       strict 0
       warnings 0
-  HTML-Parser-3.76
-    pathname: O/OA/OALDERS/HTML-Parser-3.76.tar.gz
+  HTML-Parser-3.78
+    pathname: O/OA/OALDERS/HTML-Parser-3.78.tar.gz
     provides:
-      HTML::Entities 3.76
-      HTML::Filter 3.76
-      HTML::HeadParser 3.76
-      HTML::LinkExtor 3.76
-      HTML::Parser 3.76
-      HTML::PullParser 3.76
-      HTML::TokeParser 3.76
+      HTML::Entities 3.78
+      HTML::Filter 3.78
+      HTML::HeadParser 3.78
+      HTML::LinkExtor 3.78
+      HTML::Parser 3.78
+      HTML::PullParser 3.78
+      HTML::TokeParser 3.78
     requirements:
       Carp 0
       Exporter 0
@@ -827,19 +802,19 @@ DISTRIBUTIONS
       Time::Zone 0
       perl 5.006002
       strict 0
-  HTTP-Message-6.32
-    pathname: O/OA/OALDERS/HTTP-Message-6.32.tar.gz
+  HTTP-Message-6.36
+    pathname: O/OA/OALDERS/HTTP-Message-6.36.tar.gz
     provides:
-      HTTP::Config 6.32
-      HTTP::Headers 6.32
-      HTTP::Headers::Auth 6.32
-      HTTP::Headers::ETag 6.32
-      HTTP::Headers::Util 6.32
-      HTTP::Message 6.32
-      HTTP::Request 6.32
-      HTTP::Request::Common 6.32
-      HTTP::Response 6.32
-      HTTP::Status 6.32
+      HTTP::Config 6.36
+      HTTP::Headers 6.36
+      HTTP::Headers::Auth 6.36
+      HTTP::Headers::ETag 6.36
+      HTTP::Headers::Util 6.36
+      HTTP::Message 6.36
+      HTTP::Request 6.36
+      HTTP::Request::Common 6.36
+      HTTP::Response 6.36
+      HTTP::Status 6.36
     requirements:
       Carp 0
       Compress::Raw::Zlib 0
@@ -899,31 +874,30 @@ DISTRIBUTIONS
       Exporter 5.57
       ExtUtils::MakeMaker 0
       perl 5.008
-  IO-Socket-SSL-2.071
-    pathname: S/SU/SULLR/IO-Socket-SSL-2.071.tar.gz
+  IO-Socket-SSL-2.074
+    pathname: S/SU/SULLR/IO-Socket-SSL-2.074.tar.gz
     provides:
-      IO::Socket::SSL 2.071
+      IO::Socket::SSL 2.074
       IO::Socket::SSL::Intercept 2.056
-      IO::Socket::SSL::OCSP_Cache 2.071
-      IO::Socket::SSL::OCSP_Resolver 2.071
+      IO::Socket::SSL::OCSP_Cache 2.074
+      IO::Socket::SSL::OCSP_Resolver 2.074
       IO::Socket::SSL::PublicSuffix undef
-      IO::Socket::SSL::SSL_Context 2.071
-      IO::Socket::SSL::SSL_HANDLE 2.071
-      IO::Socket::SSL::Session_Cache 2.071
-      IO::Socket::SSL::Utils 2.014
+      IO::Socket::SSL::SSL_Context 2.074
+      IO::Socket::SSL::SSL_HANDLE 2.074
+      IO::Socket::SSL::Session_Cache 2.074
+      IO::Socket::SSL::Utils 2.015
     requirements:
       ExtUtils::MakeMaker 0
       Mozilla::CA 0
       Net::SSLeay 1.46
       Scalar::Util 0
-  JSON-Validator-4.17
-    pathname: J/JH/JHTHORSEN/JSON-Validator-4.17.tar.gz
+  JSON-Validator-5.08
+    pathname: J/JH/JHTHORSEN/JSON-Validator-5.08.tar.gz
     provides:
-      JSON::Validator 4.17
+      JSON::Validator 5.08
       JSON::Validator::Error undef
       JSON::Validator::Formats undef
       JSON::Validator::Joi undef
-      JSON::Validator::Ref undef
       JSON::Validator::Schema undef
       JSON::Validator::Schema::Draft201909 undef
       JSON::Validator::Schema::Draft4 undef
@@ -932,6 +906,7 @@ DISTRIBUTIONS
       JSON::Validator::Schema::OpenAPIv2 undef
       JSON::Validator::Schema::OpenAPIv3 undef
       JSON::Validator::Store undef
+      JSON::Validator::URI undef
       JSON::Validator::Util undef
     requirements:
       ExtUtils::MakeMaker 0
@@ -1009,59 +984,44 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       File::Slurp 0
       Test::More 0
-  Log-Any-1.709
-    pathname: P/PR/PREACTION/Log-Any-1.709.tar.gz
+  Log-Any-1.710
+    pathname: P/PR/PREACTION/Log-Any-1.710.tar.gz
     provides:
-      Log::Any 1.709
-      Log::Any::Adapter 1.709
-      Log::Any::Adapter::Base 1.709
-      Log::Any::Adapter::Capture 1.709
-      Log::Any::Adapter::File 1.709
-      Log::Any::Adapter::Multiplex 1.709
-      Log::Any::Adapter::Null 1.709
-      Log::Any::Adapter::Stderr 1.709
-      Log::Any::Adapter::Stdout 1.709
-      Log::Any::Adapter::Syslog 1.709
-      Log::Any::Adapter::Test 1.709
-      Log::Any::Adapter::Util 1.709
-      Log::Any::Manager 1.709
-      Log::Any::Proxy 1.709
-      Log::Any::Proxy::Null 1.709
-      Log::Any::Proxy::Test 1.709
-      Log::Any::Test 1.709
+      Log::Any 1.710
+      Log::Any::Adapter 1.710
+      Log::Any::Adapter::Base 1.710
+      Log::Any::Adapter::Capture 1.710
+      Log::Any::Adapter::File 1.710
+      Log::Any::Adapter::Multiplex 1.710
+      Log::Any::Adapter::Null 1.710
+      Log::Any::Adapter::Stderr 1.710
+      Log::Any::Adapter::Stdout 1.710
+      Log::Any::Adapter::Syslog 1.710
+      Log::Any::Adapter::Test 1.710
+      Log::Any::Adapter::Util 1.710
+      Log::Any::Manager 1.710
+      Log::Any::Proxy 1.710
+      Log::Any::Proxy::Null 1.710
+      Log::Any::Proxy::Test 1.710
+      Log::Any::Test 1.710
     requirements:
-      B 0
-      Carp 0
-      Data::Dumper 0
-      Exporter 0
       ExtUtils::MakeMaker 0
-      Fcntl 0
-      File::Basename 0
-      FindBin 0
-      IO::File 0
-      List::Util 0
-      Storable 0
-      Sys::Syslog 0
-      Test::Builder 0
-      constant 0
-      strict 0
-      warnings 0
-  MIME-Types-2.21
-    pathname: M/MA/MARKOV/MIME-Types-2.21.tar.gz
+  MIME-Types-2.22
+    pathname: M/MA/MARKOV/MIME-Types-2.22.tar.gz
     provides:
-      MIME::Type 2.21
-      MIME::Types 2.21
-      MojoX::MIME::Types 2.21
+      MIME::Type 2.22
+      MIME::Types 2.22
+      MojoX::MIME::Types 2.22
     requirements:
       ExtUtils::MakeMaker 0
       File::Basename 0
       File::Spec 0
       List::Util 0
       Test::More 0.47
-  MRO-Compat-0.13
-    pathname: H/HA/HAARG/MRO-Compat-0.13.tar.gz
+  MRO-Compat-0.15
+    pathname: H/HA/HAARG/MRO-Compat-0.15.tar.gz
     provides:
-      MRO::Compat 0.13
+      MRO::Compat 0.15
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.006
@@ -1173,18 +1133,18 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  Mojo-SQLite-3.006
-    pathname: D/DB/DBOOK/Mojo-SQLite-3.006.tar.gz
+  Mojo-SQLite-3.009
+    pathname: D/DB/DBOOK/Mojo-SQLite-3.009.tar.gz
     provides:
-      Mojo::SQLite 3.006
-      Mojo::SQLite::Database 3.006
-      Mojo::SQLite::Migrations 3.006
-      Mojo::SQLite::PubSub 3.006
-      Mojo::SQLite::Results 3.006
-      Mojo::SQLite::Transaction 3.006
+      Mojo::SQLite 3.009
+      Mojo::SQLite::Database 3.009
+      Mojo::SQLite::Migrations 3.009
+      Mojo::SQLite::PubSub 3.009
+      Mojo::SQLite::Results 3.009
+      Mojo::SQLite::Transaction 3.009
     requirements:
       Carp 0
-      DBD::SQLite 1.64
+      DBD::SQLite 1.68
       DBI 1.627
       File::Spec::Functions 0
       File::Temp 0
@@ -1196,8 +1156,8 @@ DISTRIBUTIONS
       URI::db 0.15
       URI::file 4.21
       perl 5.010001
-  Mojolicious-9.19
-    pathname: S/SR/SRI/Mojolicious-9.19.tar.gz
+  Mojolicious-9.26
+    pathname: S/SR/SRI/Mojolicious-9.26.tar.gz
     provides:
       Mojo undef
       Mojo::Asset undef
@@ -1265,7 +1225,7 @@ DISTRIBUTIONS
       Mojo::UserAgent::Transactor undef
       Mojo::Util undef
       Mojo::WebSocket undef
-      Mojolicious 9.19
+      Mojolicious 9.26
       Mojolicious::Command undef
       Mojolicious::Command::Author::cpanify undef
       Mojolicious::Command::Author::generate undef
@@ -1314,17 +1274,17 @@ DISTRIBUTIONS
       IO::Socket::IP 0.37
       Sub::Util 1.41
       perl 5.016
-  Mojolicious-Plugin-OpenAPI-4.03
-    pathname: J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-4.03.tar.gz
+  Mojolicious-Plugin-OpenAPI-5.05
+    pathname: J/JH/JHTHORSEN/Mojolicious-Plugin-OpenAPI-5.05.tar.gz
     provides:
-      Mojolicious::Plugin::OpenAPI 4.03
+      Mojolicious::Plugin::OpenAPI 5.05
       Mojolicious::Plugin::OpenAPI::Cors undef
       Mojolicious::Plugin::OpenAPI::Parameters undef
       Mojolicious::Plugin::OpenAPI::Security undef
       Mojolicious::Plugin::OpenAPI::SpecRenderer undef
     requirements:
       ExtUtils::MakeMaker 0
-      JSON::Validator 4.17
+      JSON::Validator 5.08
       Mojolicious 9.00
   Mojolicious-Plugin-Qooxdoo-1.0.13
     pathname: O/OE/OETIKER/Mojolicious-Plugin-Qooxdoo-1.0.13.tar.gz
@@ -1371,21 +1331,20 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       Module::Runtime 0.014
-  Mozilla-CA-20200520
-    pathname: A/AB/ABH/Mozilla-CA-20200520.tar.gz
+  Mozilla-CA-20211001
+    pathname: A/AB/ABH/Mozilla-CA-20211001.tar.gz
     provides:
-      Mozilla::CA 20200520
+      Mozilla::CA 20211001
     requirements:
       ExtUtils::MakeMaker 0
-      Test 0
       perl 5.006
-  Net-HTTP-6.21
-    pathname: O/OA/OALDERS/Net-HTTP-6.21.tar.gz
+  Net-HTTP-6.22
+    pathname: O/OA/OALDERS/Net-HTTP-6.22.tar.gz
     provides:
-      Net::HTTP 6.21
-      Net::HTTP::Methods 6.21
-      Net::HTTP::NB 6.21
-      Net::HTTPS 6.21
+      Net::HTTP 6.22
+      Net::HTTP::Methods 6.22
+      Net::HTTP::NB 6.22
+      Net::HTTPS 6.22
     requirements:
       Carp 0
       Compress::Raw::Zlib 0
@@ -1420,14 +1379,18 @@ DISTRIBUTIONS
       Test::More 0
       Time::HiRes 0
       perl 5.006
-  Net-SSLeay-1.90
-    pathname: C/CH/CHRISN/Net-SSLeay-1.90.tar.gz
+  Net-SSLeay-1.92
+    pathname: C/CH/CHRISN/Net-SSLeay-1.92.tar.gz
     provides:
-      Net::SSLeay 1.90
-      Net::SSLeay::Handle 1.90
+      Net::SSLeay 1.92
+      Net::SSLeay::Handle 1.92
     requirements:
+      English 0
       ExtUtils::MakeMaker 0
+      File::Spec::Functions 0
       MIME::Base64 0
+      Text::Wrap 0
+      constant 0
       perl 5.008001
   Params-Util-1.102
     pathname: R/RE/REHSACK/Params-Util-1.102.tar.gz
@@ -1528,10 +1491,10 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       SQL::Abstract 2.0
       perl 5.016
-  String-Random-0.31
-    pathname: S/SH/SHLOMIF/String-Random-0.31.tar.gz
+  String-Random-0.32
+    pathname: S/SH/SHLOMIF/String-Random-0.32.tar.gz
     provides:
-      String::Random 0.31
+      String::Random 0.32
     requirements:
       Carp 0
       Exporter 0
@@ -1540,17 +1503,18 @@ DISTRIBUTIONS
       perl 5.006_001
       strict 0
       warnings 0
-  Sub-Exporter-0.987
-    pathname: R/RJ/RJBS/Sub-Exporter-0.987.tar.gz
+  Sub-Exporter-0.988
+    pathname: R/RJ/RJBS/Sub-Exporter-0.988.tar.gz
     provides:
-      Sub::Exporter 0.987
-      Sub::Exporter::Util 0.987
+      Sub::Exporter 0.988
+      Sub::Exporter::Util 0.988
     requirements:
       Carp 0
       Data::OptList 0.100
-      ExtUtils::MakeMaker 6.30
+      ExtUtils::MakeMaker 6.78
       Params::Util 0.14
       Sub::Install 0.92
+      perl 5.008000
       strict 0
       warnings 0
   Sub-Install-0.928
@@ -1573,11 +1537,11 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       Scalar::Util 0
       perl 5.006
-  Syntax-Keyword-Try-0.25
-    pathname: P/PE/PEVANS/Syntax-Keyword-Try-0.25.tar.gz
+  Syntax-Keyword-Try-0.27
+    pathname: P/PE/PEVANS/Syntax-Keyword-Try-0.27.tar.gz
     provides:
-      Syntax::Keyword::Try 0.25
-      Syntax::Keyword::Try::Deparse 0.25
+      Syntax::Keyword::Try 0.27
+      Syntax::Keyword::Try::Deparse 0.27
     requirements:
       ExtUtils::CBuilder 0
       Module::Build 0.4004
@@ -1649,22 +1613,22 @@ DISTRIBUTIONS
       List::Util 1.09
       Scalar::Util 1.09
       Test::Builder 0
-  Text-CSV-2.00
-    pathname: I/IS/ISHIGAKI/Text-CSV-2.00.tar.gz
+  Text-CSV-2.01
+    pathname: I/IS/ISHIGAKI/Text-CSV-2.01.tar.gz
     provides:
-      Text::CSV 2.00
-      Text::CSV::ErrorDiag 2.00
-      Text::CSV_PP 2.00
+      Text::CSV 2.01
+      Text::CSV::ErrorDiag 2.01
+      Text::CSV_PP 2.01
     requirements:
       ExtUtils::MakeMaker 0
       IO::Handle 0
       Test::Harness 0
       Test::More 0.71
       perl 5.006001
-  Text-CSV_XS-1.46
-    pathname: H/HM/HMBRAND/Text-CSV_XS-1.46.tgz
+  Text-CSV_XS-1.48
+    pathname: H/HM/HMBRAND/Text-CSV_XS-1.48.tgz
     provides:
-      Text::CSV_XS 1.46
+      Text::CSV_XS 1.48
     requirements:
       Config 0
       ExtUtils::MakeMaker 0
@@ -1678,16 +1642,16 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.008
-  Throwable-0.200013
-    pathname: R/RJ/RJBS/Throwable-0.200013.tar.gz
+  Throwable-1.000
+    pathname: R/RJ/RJBS/Throwable-1.000.tar.gz
     provides:
-      StackTrace::Auto 0.200013
-      Throwable 0.200013
-      Throwable::Error 0.200013
+      StackTrace::Auto 1.000
+      Throwable 1.000
+      Throwable::Error 1.000
     requirements:
       Carp 0
       Devel::StackTrace 1.32
-      ExtUtils::MakeMaker 0
+      ExtUtils::MakeMaker 6.78
       Module::Runtime 0.002
       Moo 1.000001
       Moo::Role 0
@@ -1739,10 +1703,10 @@ DISTRIBUTIONS
       TimeDate 1.21
     requirements:
       ExtUtils::MakeMaker 0
-  Try-Tiny-0.30
-    pathname: E/ET/ETHER/Try-Tiny-0.30.tar.gz
+  Try-Tiny-0.31
+    pathname: E/ET/ETHER/Try-Tiny-0.31.tar.gz
     provides:
-      Try::Tiny 0.30
+      Try::Tiny 0.31
     requirements:
       Carp 0
       Exporter 5.57
@@ -1751,53 +1715,53 @@ DISTRIBUTIONS
       perl 5.006
       strict 0
       warnings 0
-  URI-5.09
-    pathname: O/OA/OALDERS/URI-5.09.tar.gz
+  URI-5.10
+    pathname: O/OA/OALDERS/URI-5.10.tar.gz
     provides:
-      URI 5.09
-      URI::Escape 5.09
-      URI::Heuristic 5.09
-      URI::IRI 5.09
-      URI::QueryParam 5.09
-      URI::Split 5.09
-      URI::URL 5.09
-      URI::WithBase 5.09
-      URI::data 5.09
-      URI::file 5.09
-      URI::file::Base 5.09
-      URI::file::FAT 5.09
-      URI::file::Mac 5.09
-      URI::file::OS2 5.09
-      URI::file::QNX 5.09
-      URI::file::Unix 5.09
-      URI::file::Win32 5.09
-      URI::ftp 5.09
-      URI::gopher 5.09
-      URI::http 5.09
-      URI::https 5.09
-      URI::ldap 5.09
-      URI::ldapi 5.09
-      URI::ldaps 5.09
-      URI::mailto 5.09
-      URI::mms 5.09
-      URI::news 5.09
-      URI::nntp 5.09
-      URI::nntps 5.09
-      URI::pop 5.09
-      URI::rlogin 5.09
-      URI::rsync 5.09
-      URI::rtsp 5.09
-      URI::rtspu 5.09
-      URI::sftp 5.09
-      URI::sip 5.09
-      URI::sips 5.09
-      URI::snews 5.09
-      URI::ssh 5.09
-      URI::telnet 5.09
-      URI::tn3270 5.09
-      URI::urn 5.09
-      URI::urn::isbn 5.09
-      URI::urn::oid 5.09
+      URI 5.10
+      URI::Escape 5.10
+      URI::Heuristic 5.10
+      URI::IRI 5.10
+      URI::QueryParam 5.10
+      URI::Split 5.10
+      URI::URL 5.10
+      URI::WithBase 5.10
+      URI::data 5.10
+      URI::file 5.10
+      URI::file::Base 5.10
+      URI::file::FAT 5.10
+      URI::file::Mac 5.10
+      URI::file::OS2 5.10
+      URI::file::QNX 5.10
+      URI::file::Unix 5.10
+      URI::file::Win32 5.10
+      URI::ftp 5.10
+      URI::gopher 5.10
+      URI::http 5.10
+      URI::https 5.10
+      URI::ldap 5.10
+      URI::ldapi 5.10
+      URI::ldaps 5.10
+      URI::mailto 5.10
+      URI::mms 5.10
+      URI::news 5.10
+      URI::nntp 5.10
+      URI::nntps 5.10
+      URI::pop 5.10
+      URI::rlogin 5.10
+      URI::rsync 5.10
+      URI::rtsp 5.10
+      URI::rtspu 5.10
+      URI::sftp 5.10
+      URI::sip 5.10
+      URI::sips 5.10
+      URI::snews 5.10
+      URI::ssh 5.10
+      URI::telnet 5.10
+      URI::tn3270 5.10
+      URI::urn 5.10
+      URI::urn::isbn 5.10
+      URI::urn::oid 5.10
     requirements:
       Carp 0
       Cwd 0
@@ -1887,20 +1851,24 @@ DISTRIBUTIONS
       Fcntl 0
       URI 1.10
       perl 5.008001
-  XS-Parse-Keyword-0.06
-    pathname: P/PE/PEVANS/XS-Parse-Keyword-0.06.tar.gz
+  XS-Parse-Keyword-0.23
+    pathname: P/PE/PEVANS/XS-Parse-Keyword-0.23.tar.gz
     provides:
-      XS::Parse::Keyword 0.06
-      XS::Parse::Keyword::Builder 0.06
+      XS::Parse::Infix 0.23
+      XS::Parse::Infix::Builder 0.23
+      XS::Parse::Keyword 0.23
+      XS::Parse::Keyword::Builder 0.23
     requirements:
       ExtUtils::CBuilder 0
+      ExtUtils::CChecker 0.11
+      ExtUtils::ParseXS 3.16
       Module::Build 0.4004
       perl 5.014
-  XS-Parse-Sublike-0.11
-    pathname: P/PE/PEVANS/XS-Parse-Sublike-0.11.tar.gz
+  XS-Parse-Sublike-0.16
+    pathname: P/PE/PEVANS/XS-Parse-Sublike-0.16.tar.gz
     provides:
-      XS::Parse::Sublike 0.11
-      XS::Parse::Sublike::Builder 0.11
+      XS::Parse::Sublike 0.16
+      XS::Parse::Sublike::Builder 0.16
     requirements:
       ExtUtils::CBuilder 0
       Module::Build 0.4004
@@ -1914,33 +1882,32 @@ DISTRIBUTIONS
     requirements:
       ExtUtils::MakeMaker 0
       perl 5.008001
-  libwww-perl-6.54
-    pathname: O/OA/OALDERS/libwww-perl-6.54.tar.gz
+  libwww-perl-6.66
+    pathname: O/OA/OALDERS/libwww-perl-6.66.tar.gz
     provides:
-      LWP 6.54
-      LWP::Authen::Basic 6.54
-      LWP::Authen::Digest 6.54
-      LWP::Authen::Ntlm 6.54
-      LWP::ConnCache 6.54
-      LWP::Debug 6.54
-      LWP::Debug::TraceHTTP 6.54
-      LWP::DebugFile 6.54
-      LWP::MemberMixin 6.54
-      LWP::Protocol 6.54
-      LWP::Protocol::cpan 6.54
-      LWP::Protocol::data 6.54
-      LWP::Protocol::file 6.54
-      LWP::Protocol::ftp 6.54
-      LWP::Protocol::gopher 6.54
-      LWP::Protocol::http 6.54
-      LWP::Protocol::loopback 6.54
-      LWP::Protocol::mailto 6.54
-      LWP::Protocol::nntp 6.54
-      LWP::Protocol::nogo 6.54
-      LWP::RobotUA 6.54
-      LWP::Simple 6.54
-      LWP::UserAgent 6.54
-      libwww::perl undef
+      LWP 6.66
+      LWP::Authen::Basic 6.66
+      LWP::Authen::Digest 6.66
+      LWP::Authen::Ntlm 6.66
+      LWP::ConnCache 6.66
+      LWP::Debug 6.66
+      LWP::Debug::TraceHTTP 6.66
+      LWP::DebugFile 6.66
+      LWP::MemberMixin 6.66
+      LWP::Protocol 6.66
+      LWP::Protocol::cpan 6.66
+      LWP::Protocol::data 6.66
+      LWP::Protocol::file 6.66
+      LWP::Protocol::ftp 6.66
+      LWP::Protocol::gopher 6.66
+      LWP::Protocol::http 6.66
+      LWP::Protocol::loopback 6.66
+      LWP::Protocol::mailto 6.66
+      LWP::Protocol::nntp 6.66
+      LWP::Protocol::nogo 6.66
+      LWP::RobotUA 6.66
+      LWP::Simple 6.66
+      LWP::UserAgent 6.66
     requirements:
       CPAN::Meta::Requirements 2.120620
       Digest::MD5 0
@@ -1949,6 +1916,7 @@ DISTRIBUTIONS
       ExtUtils::MakeMaker 0
       File::Copy 0
       File::Listing 6
+      File::Temp 0
       Getopt::Long 0
       HTML::Entities 0
       HTML::HeadParser 0
@@ -1971,7 +1939,7 @@ DISTRIBUTIONS
       URI 1.10
       URI::Escape 0
       WWW::RobotRules 6
-      base 0
+      parent 0.217
       perl 5.008001
       strict 0
       warnings 0

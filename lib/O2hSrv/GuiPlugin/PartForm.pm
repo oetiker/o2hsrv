@@ -268,6 +268,7 @@ has tokenFormCfg => sub ($self) {
                 key => 'email',
                 label => trm('Email Address'),
                 widget => 'text',
+                urlFormKey => 'set_email',
                 triggerFormReset => true,
                 validator => $emailCheck,
                 autocomplete => 'username',
@@ -286,6 +287,7 @@ has tokenFormCfg => sub ($self) {
             },
             {
                 key => 'token',
+                urlFormKey => 'set_token',
                 label => trm('Validation Token'),
                 widget => 'text',
                 triggerFormReset => true,

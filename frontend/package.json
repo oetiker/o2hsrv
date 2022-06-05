@@ -1,9 +1,6 @@
 {
   "dependencies": {
-    "@qooxdoo/compiler": "^1.0.0",
+    "@qooxdoo/framework": "^7.0.0",
     "npm": "^7.4.0"
-  },
-  "volta": {
-    "node": "14.16.1"
   }
 }

@@ -158,7 +158,7 @@ sub sponList ($c) {
     my $ev = $c->app->evntId;
     return $c->render(text => "iiks") unless $c->param("pass") eq 'asdfh';
     my $db = $c->db;
-    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+    my $data = $db->query(<<"SQL_END",$ev);
 SELECT distinct spon_invo, spon_name, spon_postaladdress, spon_email, spon_mailinglist,
 strftime('%Y-%m-%d %H:%M:%S',invo_create_ts,'unixepoch') AS invo_create_ts,
 invo_amount,
@@ -210,18 +210,20 @@ sub gropList ($c) {
     my $db = $c->db;
     my @cols = qw(name contact iban address expected received);
     my $cols = join(",",@cols);
-    my $data = $db->query(<<"SQL_END",$ev)->hashes->to_array;
-SELECT distinct $cols 
+    my $data = $db->query(<<"SQL_END",$ev);
+SELECT distinct
     grop_name AS name,
-    gb.part_first || ' ' || gb.part_last || ' <' || gb.part_email || '>' AS contact,
+    gb.part_given || ' ' || gb.part_family || ' <' || gb.part_email || '>' AS contact,
     grop_act_iban AS iban,
     grop_act_address AS address,
     CASE WHEN grop_money THEN printf('%.0f',expected_chf) ELSE NULL END AS expected,
-    CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received,
+    CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received
 FROM
     grop
 JOIN part AS gb ON grop_boss = gb.part_id
 JOIN (SELECT
+      count(*) as parts,
+      part_grop,
         SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
         SUM(sponview_received_chf) * ( evnt.evnt_grop_percentage / 100.0) AS received_chf
     FROM partview JOIN evnt ON part_evnt = evnt_id
@@ -231,20 +233,11 @@ JOIN (SELECT
 WHERE parts > 1 AND gb.part_cancellation_ts is NULL
 ORDER BY grop_name
 SQL_END
-    for my $row (@$data) {
-       for my $key (%$row) {
-           next unless $key =~ /_ts$/;
-           $row->{$key} = localtime($row->{$key})->strftime("%Y-%m-%d") if $row->{$key};
-       }
-    }
-    my $all = '';
-    for my $row (@$data){
-       if (not $all) {
-         $all = join("\t", @cols)."\n";
-       }
-       $all .= join("\t", map {$row->{$_}//""} @cols)."\n";
-    }
-    $c->res->headers->header('Content-Type','text/plain; charset=utf-8');
+    csv(in => $data->arrays->to_array,
+        headers => $data->columns,
+        out => \my $all);
+    $c->res->headers->header('Content-Type','text/csv; charset=utf-8');
+    $c->res->headers->header('Content-Disposition','attachment; filename=grop-list.csv');
     $c->render(text => $all);
 }
 

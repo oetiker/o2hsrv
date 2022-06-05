@@ -10,4 +10,4 @@ cat CHANGES >> CHANGES.new && mv CHANGES.new CHANGES
 $EDITOR CHANGES
 #./bootstrap
 make dist
-cat $T-$V.tar.gz | ssh o2h@freddie 'tar zxf -;cd '$T'-'$V';./configure --prefix=$HOME/opt/'$T';make install;$HOME/start-o2hsrv.sh'
+cat $T-$V.tar.gz | ssh o2h@freddielx 'tar zxf -;cd '$T'-'$V';./configure --prefix=$HOME/opt/'$T';make install;$HOME/start-o2hsrv.sh'
