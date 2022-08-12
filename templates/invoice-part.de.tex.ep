@@ -66,7 +66,7 @@ Startgeld&<%= sprintf("%.2f",$evnt_fee) %> CHF\\\
 \vspace{3ex}
 
 % if ($iv_shirt) {
-\textbf{Das T-Shirt erst gedruckt, wenn Deine Zahlung bei uns eingetroffen ist.}
+\textbf{Das T-Shirt wird erst gedruckt, wenn Deine Zahlung bei uns eingetroffen ist.}
 
 Wir benachrichtigen dich, wenn das
 T-Shirt im Cafe Grogg zum Abholen bereit ist.

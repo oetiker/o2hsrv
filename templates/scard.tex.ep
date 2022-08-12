@@ -13,11 +13,7 @@
 % for my $snr (@$parts) {
 \section*{<%= $snr->{evnt_name} %>}
 
-\subsection*{
-%= $snr->{part_snr}
-%= $snr->{part_given}
-%= $snr->{part_family}
-}
+\subsection*{<%= "$snr->{part_snr} $snr->{part_given} $snr->{part_family}" %>}
 
 \vspace*{1cm}
 
@@ -30,7 +26,7 @@
 \node[align=left] at (<%= $x-0.5 %>,<%= $y+0.7 %>) 
     {\tiny <%= $rnd * $snr->{evnt_lap_km} %>\,km};
 \node at (<%= $x %>,<%= $y-0.7 %>) 
-    {\small <%= $snr->{part_snr}.'-'.($rnd++) %>};
+    {\small <%= ($snr->{part_snr} ? $snr->{part_snr}.'-' : '').($rnd++) %>};
 %   }
 % } 
 \end{tikzpicture}}

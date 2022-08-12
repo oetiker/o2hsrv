@@ -248,7 +248,7 @@ has tokenFormCfg => sub ($self) {
                 {
                     widget => 'header',
                     label => trm('Step 2 - Set new Password'),
-                    key => 'step2',
+                    key => 'step2a',
                     note => trm('Enter your new password below.'),
                     set => {
                         visibility => $tokenOk ? 'visible' : 'excluded'
@@ -257,7 +257,7 @@ has tokenFormCfg => sub ($self) {
             ) : ({
                     widget => 'header',
                     label => trm('Step 2 - Complete the Enrolment Form'),
-                    key => 'step2',
+                    key => 'step2b',
                     note => trm('Now you can fill in your enrolment information.'),
                     set => {
                         visibility => $tokenOk ? 'visible' : 'excluded'

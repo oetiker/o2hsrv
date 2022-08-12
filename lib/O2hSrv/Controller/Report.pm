@@ -191,11 +191,13 @@ sub snrPdf ($c) {
     $c->reply->asset($asset); 
 }
 sub scardPdf ($c) {
+    $c->openapi->valid_input or return;
     my $pdf = O2hSrv::Model::Scard->new(
         app => $c->app,
         template => 'scard',
         log => $c->log,
         db => $c->db,
+        lapkm => $c->param('lapkm')        
     );
     $c->res->headers->content_type('application/pdf');
     my $asset = Mojo::Asset::Memory->new;

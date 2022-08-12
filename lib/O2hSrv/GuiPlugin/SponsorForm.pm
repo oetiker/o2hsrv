@@ -126,7 +126,7 @@ has formCfg => sub {
         {
             widget => 'header',
             label => trm('Sponsor Contact EMail'),
-            key => 'step1',
+            key => 'step1a',
             note => trm('When you save this form, we will send email to your sponsor, asking for confirmation of the sponsorship. There will be a link in the email message the sponsor can click to confirm the sponsorship. If your sponsor has no email or you want to collect the sponsorship money in person. Act as a proxy and enter your own email address here.'),
         },
         {
@@ -140,7 +140,7 @@ has formCfg => sub {
         {
             widget => 'header',
             label => trm('Custom Address for Invoice'),
-            key => 'step1',
+            key => 'step1b',
             note => trm('After the event, we will send an invoice to your Sponsor. We will be sending the invoice by eMail, normally it will just have the name of your sponsor printed on. But as some companies require an exact address you can use this field to specify it.'),
         },
         {

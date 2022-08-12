@@ -72,6 +72,11 @@ paths:
         action: scardPdf
       summary: |
         Stempelkarten
+      parameters:
+        - in: query
+          name: lapkm
+          schema:
+            type: number            
       responses:
         200:
           description: Stempelkarten
