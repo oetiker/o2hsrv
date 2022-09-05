@@ -32,6 +32,38 @@ SQL_END
     );
 }
 
+sub gropCat ($c) {
+    my $ev = $c->app->evntId;
+    my $grops = $c->db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT grop_name AS grop,
+       gb.part_given || ' ' || gb.part_family || '<br/>' || gb.part_email AS boss, 
+       SUM(parts) AS parts,
+       GROUP_CONCAT(tp.transport,'<br/>') AS transport
+FROM grop
+JOIN part AS gb ON grop_boss = gb.part_id
+JOIN evnt ON grop_evnt = evnt_id
+JOIN ( 
+     SELECT COUNT(part_id) || ' - ' || transport_name AS transport, 
+            COUNT(part_id) AS parts, 
+            part_grop
+     FROM part JOIN transport ON part_transport = transport_id
+     GROUP BY part_grop, part_transport
+     ORDER BY transport_name )
+     AS tp ON tp.part_grop = grop_id    
+WHERE grop_evnt = ?
+GROUP BY grop_id
+ORDER BY grop_name;
+SQL_END
+    $c->stash(
+        grops => $grops,
+        now => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return  $c->render(
+        status=>200,
+        template => 'gropCat',
+    );
+}
+
 sub shirtListPlus ($c) {
     my $ev = $c->app->evntId;
     my $shirts = $c->db->query(<<"SQL_END",$ev)->hashes->to_array;

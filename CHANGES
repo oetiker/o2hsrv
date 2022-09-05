@@ -1,25 +1,27 @@
-0.3.1 2022-08-12 15:58:30 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-05 08:21:31 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -
 
-0.3.1 2022-08-12 15:43:21 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-05 08:20:43 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -
 
-0.3.1 2022-08-12 15:42:04 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-05 08:18:57 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -
 
-0.3.1 2022-08-12 15:40:07 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-05 08:13:07 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -
 
-0.3.1 2022-08-12 15:36:48 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-05 08:08:51 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
  -
 
-0.3.1 2022-08-12 15:34:18 +0200 Tobias Oetiker <tobi@oetiker.ch>
+0.3.1 2022-09-03 18:03:17 +0200 Tobias Oetiker <tobi@oetiker.ch>
 
+ - https://www.o2h.ch/o2h/REST/v1/gropCat
+ - fix sie in sponsor email
  - configurable stempelkarte
  - fix duplicate steps
  - fix more 2022 text

@@ -1,0 +1,12 @@
+% layout 'wide';
+% title 'Group Transports';
+<h1>Group Transports</h1>
+<table class="uk-table uk-table-striped">
+% for my $grop (@$grops) {
+    <tr>
+%   for my $key (qw(grop boss parts transport)) {
+	<td><%== $grop->{$key} %></td>
+%   }
+    </tr>
+% }
+</table>

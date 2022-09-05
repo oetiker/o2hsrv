@@ -21,7 +21,7 @@ SQL_END
                   evnt_name => $rec->{evnt_name},
                   evnt_lap_km => $self->lapkm,
                   part_snr => '',
-                  part_given => 'Startnummer:',
+                  part_given => "Name:",
                   part_family => ''
              }
           ]

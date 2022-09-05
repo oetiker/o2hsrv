@@ -1,6 +1,6 @@
 \documentclass[a5paper,12pt]{article}
 \usepackage[absolute,overlay]{textpos}
-\usepackage[hmargin=1.5cm,vmargin=2cm]{geometry}
+\usepackage[hmargin=0.8cm,vmargin=1.5cm]{geometry}
 \usepackage[ngerman]{babel}
 \usepackage{fontspec}
 \fontspec{LiberationSans}
@@ -12,10 +12,10 @@
 \begin{document}
 % for my $snr (@$parts) {
 \section*{<%= $snr->{evnt_name} %>}
+{\large <%= ($snr->{part_snr} ? "$snr->{part_snr} -- " : "")."$snr->{part_given} $snr->{part_family}" %>}
 
-\subsection*{<%= "$snr->{part_snr} $snr->{part_given} $snr->{part_family}" %>}
-
-\vspace*{1cm}
+\small Jedes Mal wenn du beim Start/Ziel vorbei kommst gibt es einen Stempel. Am Ende des Laufs gibst
+du die Karte ab, und wir übertragen deine Laufdistanz in den Computer.
 
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}

@@ -15,7 +15,7 @@ das Lauf-OK
 <html>
 <body>
 <p>Hallo <%= $email %></p>
-<p>Bitte bestätigen sie Ihre Email Adresse indem sie auf den Link klicken: <b><a href="<%= 
+<p>Bitte bestätigen Sie Ihre Email Adresse, indem Sie auf den Link klicken: <b><a href="<%= 
     $url.'/#set_email='.$email.';set_token='.$token.';app='.$app.';lang=de;cleanup=1' 
 %>"><code><%= $token %></code></a></b></p>
 

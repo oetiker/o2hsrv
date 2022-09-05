@@ -48,6 +48,22 @@ paths:
                 type: string
         default:
           $ref: '#/components/responses/ErrorResponse'
+  /gropCat:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: gropCat
+      summary: |
+        get list of transports per group
+      responses:
+        200:
+          description: group cat report
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
   /resultSummary:
     get:
       x-mojo-to:
