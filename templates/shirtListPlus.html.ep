@@ -4,7 +4,7 @@
 <div class="uk-overflow-auto">
 <table class="uk-table uk-table-justify uk-table-small uk-table-striped">
   <thead>
-    <tr><td>Id</td>
+    <tr><td>SNR</td>
 	<th>Participant</th>
 	<th>Paid</th>
 	<th>Pay Date</th>
@@ -15,8 +15,8 @@
     </tr>
   </thead>
   <tbody>
-% for my $l (@$shirts) {
-    <tr><td><%= $l->{part_id} %></td>
+% for my $l (sort { $a->{part_snr} <=> $b->{part_snr}} @$shirts) {
+    <tr><td><%= $l->{part_snr} %></td>
 	<td><%= $l->{part_given} %> <%= $l->{part_family} %></td>
 	<td><%= $l->{camt54_amount} %></td>
 	<td><%= $l->{camt54_create_ts} %></td>

@@ -80,6 +80,7 @@ paths:
                 type: string
         default:
           $ref: '#/components/responses/ErrorResponse'
+ 
 
   /scardPdf:
     get:
@@ -308,6 +309,34 @@ paths:
           description: information about the participants
           content:
             text/plain:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /partView/{order}:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: partView
+      summary: |
+        participent list
+      parameters:
+        - name: order
+          in: path
+          required: true
+          description: order
+          schema:
+            type: string
+            enum:
+              - part_family
+              - "part_family,part_given"
+              - part_snr
+      responses:
+        200:
+          description: Part List
+          content:
+            text/html:
               schema:
                 type: string
         default:

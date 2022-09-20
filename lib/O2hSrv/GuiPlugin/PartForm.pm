@@ -760,7 +760,6 @@ has actionCfg => sub {
             label => trm('Edit Sponsor List'),
             action => 'popup',
             key => 'sponsor',
-            name => 'SponsorList',
             popupTitle => trm('Sponsor Table'),
             cancelLable => trm('Close'),
             set => {

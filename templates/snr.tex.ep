@@ -22,10 +22,9 @@
 \resizebox{!}{0.32\textwidth}{\textbf{<%= $snr->{part_snr} %>}}
 
 \vspace{1cm}
-\resizebox{0.5\textwidth}{!}{<%= $snr->{part_given} . " " . $snr->{part_family} %>}
+\resizebox{!}{1cm}{<%= $snr->{part_given} . " " . $snr->{part_family} %>}
 
 % if ($snr->{grop_name}) {
-\vspace{0.5cm}
 \resizebox{!}{0.5cm}{<%= $snr->{grop_name} %>}
 
 % }

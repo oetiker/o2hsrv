@@ -68,6 +68,7 @@ sub shirtListPlus ($c) {
     my $ev = $c->app->evntId;
     my $shirts = $c->db->query(<<"SQL_END",$ev)->hashes->to_array;
 SELECT pp.part_id,
+       pp.part_snr,
        pp.part_given,
        pp.part_family,
        pp.part_email,
@@ -168,6 +169,44 @@ sub findPart ($c) {
     })->hashes->to_array;
     $c->render(openapi => $data);
 }
+
+sub partView ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    my $db = $c->db;
+    my $order = $c->param('order');
+    my $partview = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * ,shirt.*,
+       evnt.*,
+       CASE WHEN part_invo = part_finv THEN 0+iv.invo_amount
+       ELSE COALESCE(0+iv.invo_amount,0) + COALESCE(0+if.invo_amount,0)
+       END AS invo_amount,
+       CASE WHEN part_invo = part_finv THEN 0+cv.camt54_amount
+       ELSE COALESCE(0+cv.camt54_amount,0) + COALESCE(0+cf.camt54_amount,0)
+       END AS camt54_amount
+FROM partview
+LEFT JOIN shirt ON part_shirt = shirt_id
+LEFT JOIN ( SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
+    FROM camt54 GROUP BY camt54_invo ) AS cv ON cv.camt54_invo = part_invo
+LEFT JOIN ( SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
+    FROM camt54 GROUP BY camt54_invo ) AS cf ON cf.camt54_invo = part_finv
+LEFT JOIN invo AS iv ON iv.invo_id = part_invo
+LEFT JOIN invo AS if ON if.invo_id = part_finv
+JOIN evnt ON part_evnt = evnt_id
+WHERE
+    part_evnt = ?
+ORDER BY $order
+SQL_END
+    $c->stash(
+        partview => $partview,
+        now => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return  $c->render(
+        status => 200,
+        template => 'partView'
+    );
+}
+
 
 sub partList ($c) {
     $c->openapi->valid_input or return;

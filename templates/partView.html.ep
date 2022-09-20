@@ -1,0 +1,51 @@
+% layout 'wide';
+% title 'PartList';
+% use Time::Piece;
+% use Mojo::ByteStream qw(b);
+% my $render_head = sub {
+<div class="uk-overflow-auto">
+  <table class="uk-table uk-table-justify uk-table-small uk-table-striped">
+    <thead>
+        <tr>
+            <th class="uk-table-shrink">SNR</th>
+            <th class="uk-width-large">Name</th>
+            <th class="uk-width-medium">Kategorie</th>
+            <th class="uk-width-large">Gruppe</th> 
+            <th class="uk-width-large">Shirt</th>
+            <th class="uk-table-shrink">OFFEN</th>
+        </tr>
+    </thead>
+    <tbody>
+% };
+
+% my $render_row = sub {
+%     my $r = shift;
+        <tr>
+            <td><%= $r->{part_snr} %></td>
+            <td><%= $r->{part_given} %> 
+                <b><%= $r->{part_family} %></b>
+                <%= '('.$r->{part_yearofbirth}.')' %></td>
+% if ($r->{transport_scard}) {
+            <td><b><%= $r->{transport_name} %></b></td>
+% } else {
+            <td><%= $r->{transport_name} %></td>
+% }
+            <td><%= $r->{grop_name} %></td>
+            <td><%= $r->{shirt_name} ? $r->{shirt_name}." ($r->{shirt_price})" : "" %></td>
+            <td><b><%= ($r->{invo_amount} and not $r->{camt54_amount}) ? $r->{invo_amount} ." CHF":"" %></b></td>
+        </tr>
+% };
+
+% my $render_foot = sub {
+    </tbody>
+  </table>
+</div>
+% };
+
+<h1>Teilnehmende</h1>
+%  $render_head->();
+% for my $row (@$partview) {
+%   $render_row->($row);
+% }
+% $render_foot->();
+   
