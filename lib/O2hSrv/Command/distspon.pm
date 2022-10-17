@@ -4,6 +4,7 @@ use Mojo::Base 'Mojolicious::Command', -signatures;
 use Getopt::Long qw(GetOptionsFromArray :config no_auto_abbrev no_ignore_case);
 use Pod::Usage;
 use Mojo::File;
+use Mojo::Util qw(decode);
 use O2hSrv::Model::Email;
 
 has description => "mass sponsoring\n";
@@ -56,10 +57,10 @@ sub run {
         });
     }
     my $email = $args[2] // '';
-    my $name = $args[3] //  '';
+    my $name = decode('utf8',$args[3] //  '');
     my $fix = $args[4] // 0;
     my $pkm = $args[5] // 0;
-    my $postaladdress = $args[6] // ''; $postaladdress =~ s/\\n/\n/g;
+    my $postaladdress = decode('utf8',$args[6] // ''); $postaladdress =~ s/\\n/\n/g;
 
     my $evnt_name = $db->select('evnt',undef, { evnt_id => $evnt })->hash->{evnt_name};
     my $transports = $db->select('transport',undef, {
@@ -89,6 +90,13 @@ EOF
         part_transport => [ -in => \@transport ],
     })->hashes;
     for my $part (@$parts) {
+        if ($db->select('spon',undef, {
+            spon_email => $email,
+            spon_part => $part->{part_id},
+        } )->hash) {
+            $self->log->info("skipping $part->{part_id} already got them");
+            next;
+        }
         my $tx = $db->begin;
         my $spon_id = $db->insert('spon',{
             spon_name => $name,
@@ -115,6 +123,10 @@ EOF
                 args => $spon
             });
         }
+        else {
+            $self->log->info("No mail to part $spon->{part_id}");
+        }
+        $tx->commit;
     }
 }
 

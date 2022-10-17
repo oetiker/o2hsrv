@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-09-16 19:14+0200\n"
+"POT-Creation-Date: 2022-09-20 19:01+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -110,7 +110,7 @@ msgstr "Yönetici hesabı oluştur"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:833 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:204
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
@@ -307,37 +307,37 @@ msgstr ""
 msgid "Add Event"
 msgstr "Etkinlik ekle"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:167
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:166
 msgid "New Event"
 msgstr "Etkinliği kaydet"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:180 lib/O2hSrv/GuiPlugin/Evnt.pm:186
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:179 lib/O2hSrv/GuiPlugin/Evnt.pm:184
 msgid "Edit Event"
 msgstr "Etkinliği düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:202
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:200
 msgid "Delete Event"
 msgstr "Etkinliği sil"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:205
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:203
 msgid ""
 "Do you really want to delete the selected Event. This will only work if "
 "there are no other entries referring to that Event."
 msgstr "Seçilen etkinliği gerçekten silmek istiyor musunuz."
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:229
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:227
 msgid "Edit Shirt Table"
 msgstr "Tişört tablosunu düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:234
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:231
 msgid "Shirt Table"
 msgstr "Tişört tablosu"
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:247
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:244
 msgid "Edit Transport Table"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Evnt.pm:252
+#: lib/O2hSrv/GuiPlugin/Evnt.pm:248
 msgid "Transport Table"
 msgstr ""
 
@@ -423,7 +423,7 @@ msgid "At which age to pay fee"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:816
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:190
 msgid "Failed to update record"
 msgstr "Kayıt güncelleştirilemedi"
@@ -461,8 +461,8 @@ msgstr "Ekle"
 msgid "New Group"
 msgstr "Yeni grup"
 
-#: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:107
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:212 lib/O2hSrv/GuiPlugin/Transport.pm:120
+#: lib/O2hSrv/GuiPlugin/Group.pm:145 lib/O2hSrv/GuiPlugin/Shirt.pm:106
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:211 lib/O2hSrv/GuiPlugin/Transport.pm:119
 msgid "Edit"
 msgstr "düzenle"
 
@@ -651,28 +651,28 @@ msgstr ""
 msgid "Pubish"
 msgstr "Yayınla"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:253 lib/O2hSrv/GuiPlugin/Part.pm:258
+#: lib/O2hSrv/GuiPlugin/Part.pm:253 lib/O2hSrv/GuiPlugin/Part.pm:257
 msgid "New Participant"
 msgstr "Yeni"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:271 lib/O2hSrv/GuiPlugin/Part.pm:276
+#: lib/O2hSrv/GuiPlugin/Part.pm:270 lib/O2hSrv/GuiPlugin/Part.pm:274
 msgid "Edit Participant"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:292
+#: lib/O2hSrv/GuiPlugin/Part.pm:290
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:295
+#: lib/O2hSrv/GuiPlugin/Part.pm:293
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:320
+#: lib/O2hSrv/GuiPlugin/Part.pm:318
 msgid "Failed to remove participant"
 msgstr "Kayıt silinemedi"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:330 lib/O2hSrv/GuiPlugin/Part.pm:335
+#: lib/O2hSrv/GuiPlugin/Part.pm:328 lib/O2hSrv/GuiPlugin/Part.pm:332
 msgid "Edit Sponsorlist"
 msgstr "Sponsor listesi"
 
@@ -941,39 +941,39 @@ msgstr ""
 msgid "Edit Sponsor List"
 msgstr "Sponsor listesini düzenle"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
 msgid "Sponsor Table"
 msgstr "Sponsor listesi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:765
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
 msgid "Close"
 msgstr "Kapat"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:778
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
 msgid "Request Token"
 msgstr "PIN Gönder"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
 msgid "Token sent"
 msgstr "PIN gönderildi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:795
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
 msgid "The token has been sent to your Mailbox."
 msgstr "PIN, e-posta adresinize gönderildi."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:800
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:799
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:805
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:804
 msgid "%1 is required"
 msgstr "%1 gerekli"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:823
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:822
 msgid "Failed to update password for %1"
 msgstr "%1 için şifreniz güncelleşmedi"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:834
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:833
 msgid "Enroll Participant"
 msgstr "Kaydet"
 
@@ -981,19 +981,19 @@ msgstr "Kaydet"
 msgid "Price"
 msgstr "Ücret"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:94
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:93
 msgid "New Shirt"
 msgstr "Yeni tişört"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:112
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:110
 msgid "Edit Shirt"
 msgstr "Tişörtü düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:128 lib/O2hSrv/GuiPlugin/Transport.pm:141
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:126 lib/O2hSrv/GuiPlugin/Transport.pm:139
 msgid "Remove"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Shirt.pm:131
+#: lib/O2hSrv/GuiPlugin/Shirt.pm:129
 msgid ""
 "Do you really want to delete the selected Shirt? This will only work if "
 "there are no other entries referring to that Shirt."
@@ -1057,28 +1057,28 @@ msgstr "faturalandirma"
 msgid "Paid"
 msgstr "ödendi"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:199
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:198
 msgid "New Sponsor"
 msgstr "Yeni Sponsor"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:217
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:215
 msgid "Edit Sponsor"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:233
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:231
 msgid "Remove Sponsor"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:236
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:234
 msgid "Do you really want to delete the selected Sponsor?"
 msgstr "Seçilen sponsoru gerçekten silmek istiyor musunuz?"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:250 lib/O2hSrv/GuiPlugin/Sponsor.pm:286
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:307 lib/O2hSrv/GuiPlugin/Sponsor.pm:324
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:248 lib/O2hSrv/GuiPlugin/Sponsor.pm:284
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:305 lib/O2hSrv/GuiPlugin/Sponsor.pm:322
 msgid "access denied"
 msgstr "erişim reddedildi"
 
-#: lib/O2hSrv/GuiPlugin/Sponsor.pm:265
+#: lib/O2hSrv/GuiPlugin/Sponsor.pm:263
 msgid "Failed delete sponsor"
 msgstr "Sponsor silinemedi"
 
@@ -1205,15 +1205,15 @@ msgstr ""
 msgid "Stempelkarte"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:107
+#: lib/O2hSrv/GuiPlugin/Transport.pm:106
 msgid "New Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:125
+#: lib/O2hSrv/GuiPlugin/Transport.pm:123
 msgid "Edit Transport"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Transport.pm:144
+#: lib/O2hSrv/GuiPlugin/Transport.pm:142
 msgid ""
 "Do you really want to delete the selected Transport? This will only work if "
 "there are no other entries referring to that Transport."

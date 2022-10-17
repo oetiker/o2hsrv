@@ -9,6 +9,7 @@ use O2hSrv::Model::Camt54;
 use O2hSrv::Model::Email;
 use File::Basename;
 use Net::SFTP::Foreign;
+use Syntax::Keyword::Try;
 
 has description => "ingest camt.054 files";
 has usage       => <<"EOF";
@@ -63,8 +64,12 @@ sub ingest ($self,$camtFile) {
     my $tx = $db->begin;
     for my $rec (@$recs) {
         if ($db->select('invo',undef,{invo_id => $rec->{camt54_invo}})->hash){
-            $db->insert('camt54',$rec);
-            next;
+            try {
+                $db->insert('camt54',$rec);            
+                next;
+            } catch ($error) {
+                $self->log->error("failed to insert $error (see inbox for details)");
+            }
         }
         # dump instead
         Mojo::File->new($camtFile.'.'.$rec->{camt54_ref})->spurt(dumper $rec);

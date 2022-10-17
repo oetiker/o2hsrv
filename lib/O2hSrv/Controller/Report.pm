@@ -410,7 +410,7 @@ FROM
     grop
 JOIN (SELECT
         part_grop,
-        COUNT(*) AS parts,
+        SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) || '/' || COUNT(*) AS parts,
         CASE WHEN SUM(CASE WHEN part_publish THEN 1 ELSE 0 END) > 0 THEN 'yes' ELSE NULL END AS pub_part,
         SUM(spon_fix) AS spon_fix,
         SUM(spon_pkm) AS spon_pkm,

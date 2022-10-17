@@ -89,7 +89,7 @@ Herzlichen Dank f\"ur die Unterst\"utzung.
 Zahlungsziel <%= $payGoal %>
 
 \vspace{3ex}
-\begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung auch ausgedruckt werden.
+\begin{footnotesize}PS: Die QR-Rechnung kann auch ganz normal durch Eintippen der IBAN-Nummer und der Referenznummer bezahlt werden. Zum Zahlen am Post- oder Bankschalter kann die Rechnung ausgedruckt werden.
 \end{footnotesize}
 
 % if (@$parts > 5) {
