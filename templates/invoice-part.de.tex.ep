@@ -68,8 +68,7 @@ Startgeld&<%= sprintf("%.2f",$evnt_fee) %> CHF\\\
 % if ($iv_shirt) {
 \textbf{Das T-Shirt wird erst gedruckt, wenn Deine Zahlung bei uns eingetroffen ist.}
 
-Wir benachrichtigen dich, wenn das
-T-Shirt im Cafe Grogg zum Abholen bereit ist.
+Du kannst dein T-Shirt am Lauftag bei der Startnummernausgabe neben der Stadtkirche beziehen.
 % }
 
 \begin{textblock}{210}[0,0](0,192)

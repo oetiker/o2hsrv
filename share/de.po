@@ -927,10 +927,9 @@ msgstr "T-Shirt und Startgeld "
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:614
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
-"Startgeld von 10 Franken zahlen nur Leute mit Jahrgang 2006 und älter. Wenn "
+"Startgeld von 10 Franken zahlen nur Leute mit Jahrgang 2007 und älter. Wenn "
 "du das Lauf-T-Shirt bestellen willst, wähle die gewünschte Grösse aus der "
-"Liste. Du erhältst von uns eine Rechnung und eine E-Mail, sobald das Shirt "
-"im Cafe Grogg zum Abholen bereit ist. Shirts die bis zum 22. August 2022 "
+"Liste. Du erhältst von uns eine Rechnung und eine E-Mail, das T-Shirt kannst du am Lauftag bei der Startnummernausgabe beziehen. Shirts die bis zum 21. August 2023 "
 "bestellt werden, werden wir noch vor dem Lauf produzieren. Die Notation "
 "<em>xWyL</em> steht für die Breite und Länge des Shirts in cm."
 

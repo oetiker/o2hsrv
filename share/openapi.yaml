@@ -253,8 +253,10 @@ paths:
                     properties:
                       parts:
                         type: string
+                        nullable: true
                       completed:
                         type: string
+                        nullable: true
                       fix:
                         type: string
                         nullable: true

@@ -1,19 +1,35 @@
-Subject: Sponsoring Rechnung <%= $ivId %> -- <%= $evnt %> (Erinnerung)
+Subject: <%= $evnt %> Endspurt
 ----
 Guten Tag <%= $name %>
 
-Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %> für Ihr
-Sponsoring beim <%= $evnt %> zugestellt.  Leider konnten wir bisher in
-unserem System keine entsprechende Zahlung verbuchen.
+Beim Oltner 2-Stunden-Lauf 2022 wurden Sponsorgelder von 90725 Franken
+zugesagt.  Bis jetzt eingezahlt sind 85330 Franken.  Es fehlen also noch
+5395 Franken.
 
-Das kann verschiedene Gründe haben.  Eventuell haben Sie das Geld direkt
-übergeben oder mit einem andern Einzahlungsschein eingezahlt.  Wenn Ja, dann
-ignorieren Sie bitte diese E-Mail.
+Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %>
+für Ihr Sponsoring zugestellt. In unserem Onlinesystem ist
+keine Zahlung für diese Rechnung verzeichnet.
 
-Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.
+Das kann verschiedene Gründe haben:
 
-Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen und
-die Gelder auszahlen. Einzahlungen die später eintreffen werden dem
+* Sie haben von uns mehrere Rechnungen erhalten und gleich alle Beträge mit
+  einem Einzahlungsschein bezahlt.
+
+* Sie haben die Rechnung an unsere alte Postkonto-Nummer bezahlt.
+
+* Sie haben die Rechnung doppelt erhalten und logischerweise nur
+  eine davon bezahlt.
+
+In diesen Fällen ist alles ok, Ihr Geld ist korrekt in unserer Buchhaltung
+erfasst, nur nicht in der elektronischen Zahlungsverfolgung. Sorry für die
+Verwirrung.
+
+Sollte Ihre Zahlung wirklich noch nicht erfolgt sein, dann würden wir
+uns natürlich sehr freuen, wenn Sie diese nachholen könnten.
+Wir haben den Einzahlungsschein an diese Mail anghängt.
+
+Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen
+und die Gelder auszahlen.  Einzahlungen, die später eintreffen, werden dem
 Spendenkonto des nächsten Laufs gutgeschrieben.
 
 Liebe Grüsse
@@ -33,18 +49,36 @@ body {
 <body>
 <p>Guten Tag <%= $name %></p>
 
-<p>Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %> für Ihr
-Sponsoring beim <%= $evnt %> zugestellt.  Leider konnten wir bisher in
-unserem System keine entsprechende Zahlung verbuchen.</p>
+<p>Beim Oltner 2-Stunden-Lauf 2022 wurden Sponsorgelder von 90725 Franken
+zugesagt.  Bis jetzt eingezahlt sind 85330 Franken.  Es fehlen also noch
+5395 Franken.</p>
 
-<p>Das kann verschiedene Gründe haben.  Eventuell haben Sie das Geld direkt
-übergeben oder mit einem andern Einzahlungsschein eingezahlt.  Wenn Ja, dann
-ignorieren Sie bitte diese E-Mail.</p>
+<p>Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %>
+für Ihr Sponsoring zugestellt. In unserem Onlinesystem ist
+keine Zahlung für diese Rechnung verzeichnet.</p>
 
-<p>Ansonsten haben wir hier den Einzahlungsschein nochmals beigelegt.</p>
+<p>Das kann verschiedene Gründe haben:</p>
 
-<p>Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen und
-die Gelder auszahlen. Einzahlungen die später eintreffen werden dem
+<ul>
+<li>Sie haben von uns mehrere Rechnungen erhalten und gleich alle Beträge mit
+  eiem Einzahlungsschein bezahlt.</li>
+
+<li>Sie haben die Rechnung an unsere alte Postkonto-Nummer bezahlt.</li>
+
+<li>Sie haben die Rechnung doppelt erhalten und logischerweise nur
+  eine davon bezahlt.</li>
+</ul>
+
+<p>In diesen Fällen ist alles ok, Ihr Geld ist korrekt in unserer Buchhaltung
+erfasst, nur nicht in der elektronischen Zahlungsverfolgung. Sorry für die
+Verwirrung.</p>
+
+<p>Sollte Ihre Zahlung wirklich noch nicht erfolgt sein, dann würden wir
+uns natürlich sehr freuen, wenn Sie diese nachholen könnten.
+Wir haben den Einzahlungsschein an diese Mail anghängt.</p>
+
+<p>Wir werden die Buchhaltung für den <%= $evnt %> vor Weihnachten abschliessen
+und die Gelder auszahlen.  Einzahlungen, die später eintreffen, werden dem
 Spendenkonto des nächsten Laufs gutgeschrieben.</p>
 
 <p>Liebe Grüsse<br/>

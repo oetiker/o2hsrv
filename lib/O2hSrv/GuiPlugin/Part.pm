@@ -469,7 +469,11 @@ SQL_END
     my $adm = $self->user->may('admin');
     my $partId = $self->user->partId;
     for my $row (@$data) {
-        my $ok = ( $adm or $row->{part_enroller} == $partId or $row->{part_id} == $partId)
+        my $ok = ( $adm 
+            or $row->{part_enroller} == $partId 
+            or $row->{part_id} == $partId
+            or $row->{grop_boss} == $partId
+        )
             ? true : false;
         $row->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}
         . '/' . $row->{part_id};

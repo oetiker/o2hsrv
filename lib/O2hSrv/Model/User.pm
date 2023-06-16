@@ -49,10 +49,13 @@ sub mayIEditPart ($self,$partId) {
     return 1 if $self->may('admin');
     return 0 if not $self->partId or not $partId;
     return 1 if $partId == $self->partId;
-    my $enroller = $self->mojoSqlDb->select('part','part_enroller',{
+    return $self->mojoSqlDb->select('part','count(*) as count',{
         part_id => $partId
-    })->hash->{part_enroller} or return 0;
-    return $self->partId == $enroller;
+        -or => {
+            part_enroller => $self->partId,
+            part_grop => $self->myGrop
+        }
+    })->hash->{count} == 1;
 }
 
 has myGrop => sub ($self) {
