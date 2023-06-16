@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@qooxdoo/framework": "^7.0.0",
-    "npm": "^7.4.0"
+    "@qooxdoo/framework": "^7.2.1",
+    "npm": "^7.20.6"
   }
 }
