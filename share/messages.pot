@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: o2hsrv 0.3.1\n"
+"Project-Id-Version: o2hsrv 0.4.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-03 11:44+0200\n"
+"POT-Creation-Date: 2023-09-16 15:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,7 +138,7 @@ msgstr ""
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 #: lib/O2hSrv/GuiPlugin/GroupForm.pm:214 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/EvntForm.pm:291
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:204
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 msgid "Save Changes"
 msgstr ""
@@ -214,7 +214,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/GroupForm.pm:200 lib/O2hSrv/GuiPlugin/PartForm.pm:733
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:815 lib/O2hSrv/GuiPlugin/EvntForm.pm:278
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:190
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:195
 msgid "Failed to update record"
 msgstr ""
 
@@ -876,42 +876,50 @@ msgid "Shirt"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:203
-msgid "Shirt Address"
+msgid "Shirt Price"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:211
+#: lib/O2hSrv/GuiPlugin/Part.pm:210
+msgid "Fee Invoiced"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:217
+msgid "Fee Paid"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:233
 msgid "Enroller"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:218
+#: lib/O2hSrv/GuiPlugin/Part.pm:240
 msgid "LapCount"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:225
+#: lib/O2hSrv/GuiPlugin/Part.pm:247
 msgid "Pubish"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:253 lib/O2hSrv/GuiPlugin/Part.pm:257
+#: lib/O2hSrv/GuiPlugin/Part.pm:275 lib/O2hSrv/GuiPlugin/Part.pm:279
 msgid "New Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:270 lib/O2hSrv/GuiPlugin/Part.pm:274
+#: lib/O2hSrv/GuiPlugin/Part.pm:292 lib/O2hSrv/GuiPlugin/Part.pm:296
 msgid "Edit Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:290
+#: lib/O2hSrv/GuiPlugin/Part.pm:312
 msgid "Delete Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:293
+#: lib/O2hSrv/GuiPlugin/Part.pm:315
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:318
+#: lib/O2hSrv/GuiPlugin/Part.pm:340
 msgid "Failed to remove participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:328 lib/O2hSrv/GuiPlugin/Part.pm:332
+#: lib/O2hSrv/GuiPlugin/Part.pm:350 lib/O2hSrv/GuiPlugin/Part.pm:354
 msgid "Edit Sponsorlist"
 msgstr ""
 
@@ -973,11 +981,15 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:142
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:140
+msgid "bitter email in der form aaaa@bbb.ccc erfassen"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
 msgid "Custom Address for Invoice"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:144
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:149
 msgid ""
 "After the event, we will send an invoice to your Sponsor. We will be sending "
 "the invoice by eMail, normally it will just have the name of your sponsor "
@@ -985,11 +997,11 @@ msgid ""
 "field to specify it."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:148
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:153
 msgid "Address"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:157
 msgid ""
 "Dr. Peter Marx\n"
 "Director\n"
@@ -998,19 +1010,19 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:173
 msgid "Access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:174
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:179
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:205
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:212
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -1094,22 +1106,22 @@ msgstr ""
 msgid "%d.%m.%Y"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:427
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:504
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:426
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:503
 msgid "Access Denied"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:432
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:511
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:431
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:510
 msgid "Plugin Name missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:438
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:437
 msgid "Upload Missing"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:447
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:521
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:446
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:520
 msgid "Data Decoding Problem %1"
 msgstr ""
 
@@ -1161,7 +1173,7 @@ msgstr ""
 msgid "Add User"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:91
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
 msgid "sorry, don't know the field you are talking about"
 msgstr ""
 
@@ -1207,6 +1219,6 @@ msgstr ""
 msgid "Export %1"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:491
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:500
 msgid "Wrong password!"
 msgstr ""

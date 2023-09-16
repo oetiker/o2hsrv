@@ -1,6 +1,6 @@
 \section*{Stempelkarte}
 
-Jedes Mal wenn du beim Start/Ziel vorbei kommst gibt es einen Stempel. Am Ende des Laufs gibst Du die Karte ab, und wir übertragen Deine Laufdistanz in den Computer.
+Jedesmal, wenn du beim Start/Zil vorbeikommst, gibt es einen Stempel. Am Ende des Laufs gibst Du die Karte beim Stempeltisch ab, und wir übertragen Deine Laufdistanz in den Computer.
 
 \begin{tikzpicture}
 \draw[step=0.2\textwidth,black,thin] (0,0) grid (5,5);

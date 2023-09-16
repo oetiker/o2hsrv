@@ -78,28 +78,28 @@ has tableCfg => sub {
         {
             label => trm('SNR'),
             type => 'number',
-            width => '2*',
+            width => '1*',
             key => 'part_snr',
             sortable => true,
         },
         {
             label => trm('Name'),
             type => 'string',
-            width => '5*',
+            width => '4*',
             key => 'the_name',
             sortable => true,
         },
         {
             label => trm('Sex'),
             type => 'string',
-            width => '2*',
+            width => '1*',
             key => 'sex_name',
             sortable => true,
         },
         {
             label => trm('Year of Birth'),
             type => 'string',
-            width => '2*',
+            width => '1*',
             key => 'part_yearofbirth',
             sortable => true,
         },
@@ -200,12 +200,34 @@ has tableCfg => sub {
             sortable => false,
         },
         {
-            label => trm('Shirt Address'),
+            label => trm('Shirt Price'),
             type => 'string',
             width => '1*',
-            key => 'part_shirt_address',
+            key => 'shirt_price',
             sortable => false,
         },
+        {
+            label => trm('Fee Invoiced'),
+            type => 'string',
+            width => '1*',
+            key => 'fee_invo',
+            sortable => false,
+        },
+        {
+            label => trm('Fee Paid'),
+            type => 'string',
+            width => '1*',
+            key => 'fee_paid',
+            sortable => false,
+        },
+
+        #{
+        #    label => trm('Shirt Address'),
+        #    type => 'string',
+        #    width => '1*',
+        #    key => 'part_shirt_address',
+        #    sortable => false,
+        #},
         ) : (),
         {
             label => trm('Enroller'),
@@ -443,6 +465,9 @@ sub getTableData ($self,$args,$options={}){
         grop_name,
         p.part_relay,
         shirt_name,
+        shirt_price,
+        p.fee_invo,
+        p.fee_paid,
         transport_name,
         trackview_distance_km,
         p.part_shirt_address,
@@ -457,7 +482,6 @@ sub getTableData ($self,$args,$options={}){
     FROM partview AS p
     LEFT JOIN trackview ON trackview.track_tracktok = p.part_tracktok AND trackview.track_evnt = p.part_evnt
     LEFT JOIN tracktok ON p.part_tracktok = tracktok_id
-    LEFT JOIN shirt ON p.part_shirt = shirt_id
     LEFT JOIN part AS e ON p.part_enroller = e.part_id
     $where
     LIMIT ? OFFSET ?

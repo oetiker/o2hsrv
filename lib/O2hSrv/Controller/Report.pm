@@ -161,6 +161,9 @@ sub findPart ($c) {
         [ spon_fix => 'fix'],
         [ spon_pkm => 'pkm'],
         [ grop_name => 'grop'],
+        [ shirt_name =>'shirt'],
+        [ \"printf('OFFEN: %.2f CHF',fee_invo - fee_paid)" => 'fee'],
+        [ part_id => 'id'],
     ],{
         -and => \@query
     }, {

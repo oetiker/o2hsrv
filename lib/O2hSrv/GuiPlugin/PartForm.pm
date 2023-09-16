@@ -181,7 +181,7 @@ has tokenFormCfg => sub ($self) {
         my $email = lc($inemail//'');
         $email =~ s/^\s*(\S+)\s*$/$1/;
         $_[0] = $email;
-        if ($email and $email !~ /^[^@\s]+@[^@\s]+$/) {
+        if ($email and $email !~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/) {
             $self->log->debug("email <$email> is invalid");
             return trm("Invalid email address")
         }

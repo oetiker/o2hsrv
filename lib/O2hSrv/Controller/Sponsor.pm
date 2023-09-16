@@ -65,7 +65,7 @@ sub goEmail ($self) {
     #     if $v->csrf_protect->has_error('csrf_token');
     my $part = $self->part or return;
     my $email = $self->param('spon_email');
-    if (not $email or $email !~ m{\S+\@\S+}) {
+    if (not $email or $email !~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/) {
         $self->stash(
             spon_email => $email,
             spon_error => 'Gueltige eMail notwendig',

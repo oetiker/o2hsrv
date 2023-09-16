@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-03 11:44+0200\n"
+"POT-Creation-Date: 2023-09-16 15:01+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,26 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.4.2\n"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:491
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:500
 msgid "Wrong password!"
 msgstr "Hatalı şifre!"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:427
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:504
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:426
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:503
 msgid "Access Denied"
 msgstr "Erişim reddedildi"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:432
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:511
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:431
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:510
 msgid "Plugin Name missing"
 msgstr "Plugin-Name eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:438
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:437
 msgid "Upload Missing"
 msgstr "Upload eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:447
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:521
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:446
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:520
 msgid "Data Decoding Problem %1"
 msgstr "Veri Çözme Sorunu %1"
 
@@ -44,7 +44,7 @@ msgstr "Veri Çözme Sorunu %1"
 msgid "cardCfg must be defined in child plugin class"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:91
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
 msgid "sorry, don't know the field you are talking about"
 msgstr "Seçilen alan bilinmiyor"
 
@@ -111,7 +111,7 @@ msgstr "Yönetici hesabı oluştur"
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:204
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Değişiklikleri kaydet"
@@ -424,7 +424,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:190
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:195
 msgid "Failed to update record"
 msgstr "Kayıt güncelleştirilemedi"
 
@@ -635,44 +635,51 @@ msgid "Shirt"
 msgstr "Tişört"
 
 #: lib/O2hSrv/GuiPlugin/Part.pm:203
-#, fuzzy
-msgid "Shirt Address"
-msgstr "Tişört teslimat adresi"
+msgid "Shirt Price"
+msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:211
+#: lib/O2hSrv/GuiPlugin/Part.pm:210
+msgid "Fee Invoiced"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:217
+msgid "Fee Paid"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:233
 msgid "Enroller"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:218
+#: lib/O2hSrv/GuiPlugin/Part.pm:240
 msgid "LapCount"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:225
+#: lib/O2hSrv/GuiPlugin/Part.pm:247
 msgid "Pubish"
 msgstr "Yayınla"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:253 lib/O2hSrv/GuiPlugin/Part.pm:257
+#: lib/O2hSrv/GuiPlugin/Part.pm:275 lib/O2hSrv/GuiPlugin/Part.pm:279
 msgid "New Participant"
 msgstr "Yeni"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:270 lib/O2hSrv/GuiPlugin/Part.pm:274
+#: lib/O2hSrv/GuiPlugin/Part.pm:292 lib/O2hSrv/GuiPlugin/Part.pm:296
 msgid "Edit Participant"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:290
+#: lib/O2hSrv/GuiPlugin/Part.pm:312
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:293
+#: lib/O2hSrv/GuiPlugin/Part.pm:315
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:318
+#: lib/O2hSrv/GuiPlugin/Part.pm:340
 msgid "Failed to remove participant"
 msgstr "Kayıt silinemedi"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:328 lib/O2hSrv/GuiPlugin/Part.pm:332
+#: lib/O2hSrv/GuiPlugin/Part.pm:350 lib/O2hSrv/GuiPlugin/Part.pm:354
 msgid "Edit Sponsorlist"
 msgstr "Sponsor listesi"
 
@@ -1143,11 +1150,15 @@ msgstr ""
 msgid "Email"
 msgstr "E-Posta"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:142
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:140
+msgid "bitter email in der form aaaa@bbb.ccc erfassen"
+msgstr ""
+
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
 msgid "Custom Address for Invoice"
 msgstr "Fatura adresi"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:144
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:149
 msgid ""
 "After the event, we will send an invoice to your Sponsor. We will be sending "
 "the invoice by eMail, normally it will just have the name of your sponsor "
@@ -1157,11 +1168,11 @@ msgstr ""
 "Etkinlikten sonra sponsor'unuza e-posta yolunda fatura ulaşacak. Fatura'ya "
 "ek açıklamalar yapabilirsiniz."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:148
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:153
 msgid "Address"
 msgstr "Adres"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:152
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:157
 msgid ""
 "Dr. Peter Marx\n"
 "Director\n"
@@ -1170,19 +1181,19 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:168
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:173
 msgid "Access denied"
 msgstr "Erişim reddedildi"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:174
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:179
 msgid "The sponsor amount is missing."
 msgstr "Sponsorluk miktarı eksik."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:205
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
 msgid "Add Sponsor"
 msgstr "Sponsor'u Kaydet"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:207
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:212
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -1232,14 +1243,18 @@ msgstr "%1 e-posta gönderilemedi"
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Relay"
-#~ msgstr "Bayrak koşusu"
-
-#~ msgid "Lap length too short"
-#~ msgstr "Tur uzunluğu çok kısa"
+#, fuzzy
+#~ msgid "Shirt Address"
+#~ msgstr "Tişört teslimat adresi"
 
 #~ msgid ""
 #~ "Do you really want to delete the selected Participant. This will only "
 #~ "work if there are no other entries refering to that participant. Maybe "
 #~ "edit the Cancellation Date instead."
 #~ msgstr "Seçilen kaydı gerçekten silmek istiyor musunuz."
+
+#~ msgid "Lap length too short"
+#~ msgstr "Tur uzunluğu çok kısa"
+
+#~ msgid "Relay"
+#~ msgstr "Bayrak koşusu"

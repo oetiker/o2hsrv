@@ -11,8 +11,8 @@ has description => "mass sponsoring\n";
 has usage       => <<"EOF";
 usage: $0 remails <evnt> <t,r,a,n,s> <em\@ail> <Name>  <fix> <pkm> <postaladdress-with-bs-n>
 
-  --verbose
-  --no-action
+  ./o2hsrv.pl distspon x a,b,c marketing@pallas-kliniken.ch "Pallas Kliniken – Ihr Partner für gutes Sehen und gutes Aussehen" 0 1 'Pallas Kliniken\nLouis Giroud-Strasse 20/26\n4600 Olten' 
+
 EOF
 
 use vars qw(%opt);
@@ -36,7 +36,7 @@ sub run {
     my ($self, @args) = @_;
     my $app = $self->app;
     my $db = $app->database->sql->db;
-    GetOptionsFromArray \@args, \%opt,qw(help verbose no-action) or exit 1;
+    GetOptionsFromArray \@args, \%opt,qw(help) or exit 1;
     if ($opt{help})     { die $self->usage }
 
     my $evnt = $args[0];

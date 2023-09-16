@@ -136,6 +136,11 @@ has formCfg => sub {
             set => {
                 required => true,
             },
+            validator => sub ($value,$fieldName,$form) {
+                return trm("bitter email in der form aaaa\@bbb.ccc erfassen")
+                    unless $value =~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+                return "";            
+            }
         },
         {
             widget => 'header',
