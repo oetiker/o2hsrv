@@ -168,6 +168,14 @@ has formCfg => sub {
     ];
 };
 
+sub superTrim ($string) {
+    return unless defined $string;
+    $string =~ s/^\s+//;
+    $string =~ s/\s+$//;
+    $string =~ s/\s+/ /g;
+    return $string;
+}
+
 has actionCfg => sub {
     my $self = shift;
     my $handler = sub {
@@ -182,7 +190,7 @@ has actionCfg => sub {
             push @fields, qw(money act_iban act_address project);
         }
         my $fieldMap = { ( map { 
-            "grop_".$_ => $args->{"grop_".$_} 
+            "grop_".$_ => superTrim($args->{"grop_".$_}) 
             } @fields),
             grop_evnt => $self->app->evntId,
             grop_boss => $self->user->partId

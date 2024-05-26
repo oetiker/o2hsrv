@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-09 13:29+0100\n"
+"POT-Creation-Date: 2024-05-26 18:57+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,6 +47,10 @@ msgstr ""
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
 msgid "sorry, don't know the field you are talking about"
 msgstr "Le champ sélectionné est inconnu."
+
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:105
+msgid "The %1 field is required"
+msgstr ""
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
 msgid "Export %1"
@@ -110,9 +114,9 @@ msgid "Create Admin Account"
 msgstr "Créer un compte admin"
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:215
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:222
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:842 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:233
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Enregistrer les modifications"
@@ -424,9 +428,9 @@ msgstr ""
 msgid "At which age to pay fee"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:201
+#: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:208
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:741 lib/O2hSrv/GuiPlugin/PartForm.pm:825
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:219
 msgid "Failed to update record"
 msgstr "L'entrée n'a pas pu être mise à jour."
 
@@ -544,11 +548,11 @@ msgstr "Projet de groupe"
 msgid "What are you going to use the money for?"
 msgstr "À quoi servira l'argent ?"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:747
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:214 lib/O2hSrv/GuiPlugin/PartForm.pm:755
 msgid "Saved"
 msgstr "enregistrée"
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:748
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:215 lib/O2hSrv/GuiPlugin/PartForm.pm:756
 msgid "Your changes have been saved."
 msgstr "Les modifications sont enregistrées."
 
@@ -947,47 +951,47 @@ msgstr "Adresse de livraison"
 msgid "Please proved a shipping address."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:712
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:720
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:760
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:768
 msgid "Edit Sponsor List"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:771
 msgid "Sponsor Table"
 msgstr "Liste des sponsors"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:772
 msgid "Close"
 msgstr "Fermer"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:785
 msgid "Request Token"
 msgstr "Envoyer le code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:802
 msgid "Token sent"
 msgstr "Envoi du code PIN"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:803
 msgid "The token has been sent to your Mailbox."
 msgstr "Le code PIN a été envoyé à votre adresse électronique."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:799
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:808
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:804
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:814
 msgid "%1 is required"
 msgstr "%1 est nécessaire"
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:822
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:832
 msgid "Failed to update password for %1"
 msgstr "Le mot de passe pour %1 n'a pas pu être défini."
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:833
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:843
 msgid "Enroll Participant"
 msgstr "Sauvegarder l'enregistrement"
 
@@ -1189,19 +1193,19 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:173
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:181
 msgid "Access denied"
 msgstr "accès refusé"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:179
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:191
 msgid "The sponsor amount is missing."
 msgstr "Le montant du sponsor est manquant."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:216
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:234
 msgid "Add Sponsor"
 msgstr "Sauvegarder"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:218
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:236
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -1251,22 +1255,8 @@ msgstr "Le courrier destiné à %1 n'a pas pu être envoyé."
 msgid "%d.%m.%Y"
 msgstr ""
 
-#~ msgid "Set New Password"
-#~ msgstr "Définir le mot de passe"
-
-#~ msgid "Create New Account"
-#~ msgstr "Sauvegarder l'enregistrement"
-
-#~ msgid "Neues Konto erstellen"
-#~ msgstr ""
-#~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
-#~ "b>"
-
-#~ msgid "Relay"
-#~ msgstr "Relais"
-
-#~ msgid "Lap length too short"
-#~ msgstr "Longueur de tour trop courte"
+#~ msgid "Shirt Address"
+#~ msgstr "Adresse de livraison T-Shirt"
 
 #~ msgid ""
 #~ "Do you really want to delete the selected Participant. This will only "
@@ -1274,5 +1264,19 @@ msgstr ""
 #~ "edit the Cancellation Date instead."
 #~ msgstr "Souhaitez-vous vraiment supprimer la candidature sélectionnée ?"
 
-#~ msgid "Shirt Address"
-#~ msgstr "Adresse de livraison T-Shirt"
+#~ msgid "Lap length too short"
+#~ msgstr "Longueur de tour trop courte"
+
+#~ msgid "Relay"
+#~ msgstr "Relais"
+
+#~ msgid "Neues Konto erstellen"
+#~ msgstr ""
+#~ "<b style='font-size : 120%'>Pas encore de compte ? Inscrivez-vous ici ! </"
+#~ "b>"
+
+#~ msgid "Create New Account"
+#~ msgstr "Sauvegarder l'enregistrement"
+
+#~ msgid "Set New Password"
+#~ msgstr "Définir le mot de passe"

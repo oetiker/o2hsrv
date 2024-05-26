@@ -1,5 +1,5 @@
 requires 'Mojolicious';
-requires 'CallBackery', '>= 0.47.3';
+requires 'CallBackery', '>= 0.49.3';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';

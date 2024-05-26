@@ -18,6 +18,14 @@ sub sponForm ($self) {
     );
 }
 
+sub superTrim ($string) {
+    return unless defined $string;
+    $string =~ s/^\s+//;
+    $string =~ s/\s+$//;
+    $string =~ s/\s+/ /g;
+    return $string;
+}
+
 has part => sub ($self) {
     my $pi = $self->param('partId');
     my $ei = $self->app->evntId;
@@ -64,10 +72,8 @@ sub goEmail ($self) {
     # return $self->render(text => 'Bad CSRF token!', status => 403)
     #     if $v->csrf_protect->has_error('csrf_token');
     my $part = $self->part or return;
-    my $email = $self->param('spon_email');
-    $email =~ s/^\s+//;
-    $email =~ s/\s+$//;
-    if (not $email or $email !~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/) {
+    my $email = lc superTrim($self->param('spon_email'));
+    if (not $email or $email !~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-z0-9-]+(?:\.[a-z0-9-]+)*$/) {
         $self->stash(
             spon_email => $email,
             spon_error => 'Gueltige eMail notwendig',
@@ -104,12 +110,14 @@ sub update ($self) {
             "spon_".$_ => $self->param("spon_".$_)
         } qw(name pkm fix mailinglist postaladdress)
     };
-    for (qw(name postaladdress)) {
+    $data->{spon_name} = superTrim($data->{spon_name});
+    for (qw(postaladdress)) {
         $data->{"spon_".$_} =~ s/^\s+//g;
         $data->{"spon_".$_} =~ s/\s+$//g;
         $data->{"spon_".$_} =~ s/\s*\r?\n\s*/\n/g;
         $data->{"spon_".$_} =~ s/\n\n+/\n/g;
     }
+    
     $data->{spon_mailinglist} = $data->{spon_mailinglist} ? 1 : 0;
     
     for my $f (qw(pkm fix)){

@@ -671,6 +671,14 @@ has formCfg => sub ($self) {
     return $ret;
 };
 
+sub superTrim ($string) {
+    return unless defined $string;
+    $string =~ s/^\s+//;
+    $string =~ s/\s+$//;
+    $string =~ s/\s+/ /g;
+    return $string;
+}
+
 has actionCfg => sub {
     my $self = shift;
     my $type = $self->config->{type};
@@ -686,7 +694,7 @@ has actionCfg => sub {
             next if $entry->{key} !~ /^part_/;
             next if $entry->{set}{readOnly};
             next if ($entry->{set}{visibility} // '') eq 'excluded';
-            $data{$entry->{key}} = $args->{$entry->{key}};
+            $data{$entry->{key}} = superTrim($args->{$entry->{key}});
         }
         $data{part_id} = $args->{part_id} if $args->{part_id};
         #$self->log->debug('action data: '.dumper(\%data));
@@ -698,7 +706,7 @@ has actionCfg => sub {
                 $data{part_enroller} = $self->user->partId;
             }
             if ($type eq 'enroll') {
-                $data{part_email} = lc(delete $args->{email});
+                $data{part_email} = superTrim(lc(delete $args->{email}));
                 $data{part_email_validated_ts} = time;
                 $data{part_hash} = scrypt_hash($args->{pass1});  
             }
@@ -778,12 +786,13 @@ has actionCfg => sub {
             action => 'submit',
             key => 'sendToken',
             actionHandler => sub ($self,$args) {
+                $args->{email} = superTrim(lc($args->{email}));
                 $self->mailer->sendMail({
-                    to => lc($args->{email}),
+                    to => $args->{email},
                     template => $self->controller->lngTmpl('tokenmail',ext=>'email'),
                     args => {
-                        token => $self->getToken(lc($args->{email})),
-                        email => lc($args->{email}),
+                        token => $self->getToken($args->{email}),
+                        email => $args->{email},
                         app => $type eq 'pwreset' ? 'passwordreset' : 'registration',
                         url => $self->app->config->cfgHash->{BACKEND}{base_url}
                     }
@@ -800,6 +809,7 @@ has actionCfg => sub {
             action => 'submit',
             key => 'setPassword',
             actionHandler => sub ($self,$args) { 
+                $args->{email} = superTrim(lc($args->{email}));
                 for (qw(email token pass1 pass2)){
                     die mkerror(3893,trm('%1 is required',$_))
                         unless $args->{$_};
@@ -809,7 +819,7 @@ has actionCfg => sub {
                     $db->update('part',{
                         part_hash => scrypt_hash($args->{pass1})
                     },{
-                        part_email => lc($args->{email}),
+                        part_email => $args->{email},
                         part_evnt => $self->evntId,
                     });
                     die mkerror(3834,trm("Failed to update record"))
@@ -819,7 +829,7 @@ has actionCfg => sub {
                 if ($@) {
                     $self->log->error($@);
                     die mkerror(3884,
-                        trm("Failed to update password for %1",lc($args->{email})));
+                        trm("Failed to update password for %1",$args->{email}));
                 }
                 return {
                     action => 'dataSaved'

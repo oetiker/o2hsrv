@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: o2hsrv 0.4.0\n"
+"Project-Id-Version: o2hsrv 0.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-09 13:29+0100\n"
+"POT-Creation-Date: 2024-05-26 18:57+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -136,9 +136,9 @@ msgid "Stempelkarte"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:214 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/EvntForm.pm:291
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:215
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:222 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:842 lib/O2hSrv/GuiPlugin/EvntForm.pm:291
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:233
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 msgid "Save Changes"
 msgstr ""
@@ -212,17 +212,17 @@ msgstr ""
 msgid "What are you going to use the money for?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:200 lib/O2hSrv/GuiPlugin/PartForm.pm:733
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:815 lib/O2hSrv/GuiPlugin/EvntForm.pm:278
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:201
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:208 lib/O2hSrv/GuiPlugin/PartForm.pm:741
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:825 lib/O2hSrv/GuiPlugin/EvntForm.pm:278
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:219
 msgid "Failed to update record"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:206 lib/O2hSrv/GuiPlugin/PartForm.pm:747
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:214 lib/O2hSrv/GuiPlugin/PartForm.pm:755
 msgid "Saved"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/GroupForm.pm:207 lib/O2hSrv/GuiPlugin/PartForm.pm:748
+#: lib/O2hSrv/GuiPlugin/GroupForm.pm:215 lib/O2hSrv/GuiPlugin/PartForm.pm:756
 msgid "Your changes have been saved."
 msgstr ""
 
@@ -649,47 +649,47 @@ msgstr ""
 msgid "Please proved a shipping address."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:712
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:720
 msgid "No, you may not edit this user!"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:760
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:768
 msgid "Edit Sponsor List"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:763
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:771
 msgid "Sponsor Table"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:764
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:772
 msgid "Close"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:777
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:785
 msgid "Request Token"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:793
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:802
 msgid "Token sent"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:794
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:803
 msgid "The token has been sent to your Mailbox."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:799
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:808
 msgid "Set Password"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:804
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:814
 msgid "%1 is required"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:822
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:832
 msgid "Failed to update password for %1"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/PartForm.pm:833
+#: lib/O2hSrv/GuiPlugin/PartForm.pm:843
 msgid "Enroll Participant"
 msgstr ""
 
@@ -1010,19 +1010,19 @@ msgid ""
 "3994 Wealthwil"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:173
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:181
 msgid "Access denied"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:179
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:191
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:216
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:234
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:218
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:236
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -1125,6 +1125,10 @@ msgstr ""
 msgid "Data Decoding Problem %1"
 msgstr ""
 
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:82
+msgid "cardCfg must be defined in child plugin class"
+msgstr ""
+
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:42
 msgid "Error"
 msgstr ""
@@ -1173,14 +1177,6 @@ msgstr ""
 msgid "Add User"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
-msgid "sorry, don't know the field you are talking about"
-msgstr ""
-
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractCardlist.pm:82
-msgid "cardCfg must be defined in child plugin class"
-msgstr ""
-
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/Users.pm:67
 msgid "Rights"
 msgstr ""
@@ -1217,6 +1213,14 @@ msgstr ""
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
 msgid "Export %1"
+msgstr ""
+
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
+msgid "sorry, don't know the field you are talking about"
+msgstr ""
+
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:105
+msgid "The %1 field is required"
 msgstr ""
 
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:500

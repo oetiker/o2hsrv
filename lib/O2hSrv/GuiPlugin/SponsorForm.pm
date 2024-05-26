@@ -161,6 +161,14 @@ has formCfg => sub {
     ];
 };
 
+sub superTrim ($string) {
+    return unless defined $string;
+    $string =~ s/^\s+//;
+    $string =~ s/\s+$//;
+    $string =~ s/\s+/ /g;
+    return $string;
+}
+
 has actionCfg => sub {
     my $self = shift;
     my $type = $self->config->{type} // 'add';
@@ -176,11 +184,21 @@ has actionCfg => sub {
             "spon_".$_ => $args->{"spon_".$_}
             } qw(part email lang name postaladdress fix pkm)
         };
+        for (qw(fix pkm)) {
+            $fieldMap->{"spon_".$_} =~ s/,/./g; 
+            $fieldMap->{"spon_".$_} = 0+($fieldMap->{"spon_".$_}||0);
+        }
         die mkerror(3842,trm("The sponsor amount is missing."))
-            unless $fieldMap->{spon_fix} or $fieldMap->{spon_pkm};
-        for (qw(email name postaladdress)) {
-            $fieldMap->{"spon_".$_} =~ s/^\s+//g;
+            unless $fieldMap->{spon_fix} > 0 or $fieldMap->{spon_pkm} > 0;
+    
+        # input cleanup
+        for (qw(email name)) {
+            $fieldMap->{"spon_".$_} = superTrim($fieldMap->{"spon_".$_});
+        }
+        $fieldMap->{spon_email} = lc $fieldMap->{spon_email};
+        for (qw(postaladdress)) {
             $fieldMap->{"spon_".$_} =~ s/\s+$//g;
+            $fieldMap->{"spon_".$_} =~ s/^\s+//g;
             $fieldMap->{"spon_".$_} =~ s/\s*\r?\n\s*/\n/g;
             $fieldMap->{"spon_".$_} =~ s/\n\n+/\n/g;
         }
