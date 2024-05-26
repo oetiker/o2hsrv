@@ -137,8 +137,8 @@ has formCfg => sub {
                 required => true,
             },
             validator => sub ($value,$fieldName,$form) {
-                return trm("bitter email in der form aaaa\@bbb.ccc erfassen")
-                    unless $value =~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/;
+                return trm("bitte email in der form aaaa\@bbb.ccc erfassen")
+                    unless $value =~ /^\s*[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\s*$/;
                 return "";            
             }
         },
@@ -178,6 +178,12 @@ has actionCfg => sub {
         };
         die mkerror(3842,trm("The sponsor amount is missing."))
             unless $fieldMap->{spon_fix} or $fieldMap->{spon_pkm};
+        for (qw(email name postaladdress)) {
+            $fieldMap->{"spon_".$_} =~ s/^\s+//g;
+            $fieldMap->{"spon_".$_} =~ s/\s+$//g;
+            $fieldMap->{"spon_".$_} =~ s/\s*\r?\n\s*/\n/g;
+            $fieldMap->{"spon_".$_} =~ s/\n\n+/\n/g;
+        }
         if ($type eq 'add') {
             $fieldMap->{spon_created_ts} = time;
             $args->{spon_id} = $self->db->insert('spon',$fieldMap)->last_insert_id;

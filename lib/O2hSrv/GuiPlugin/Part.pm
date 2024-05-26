@@ -463,6 +463,7 @@ sub getTableData ($self,$args,$options={}){
         p.partview_spon_chf,
         tracktok_tag,
         grop_name,
+        grop_boss,
         p.part_relay,
         shirt_name,
         shirt_price,
@@ -494,9 +495,9 @@ SQL_END
     my $partId = $self->user->partId;
     for my $row (@$data) {
         my $ok = ( $adm 
-            or $row->{part_enroller} == $partId 
+            or ($row->{part_enroller} and $row->{part_enroller} == $partId )
             or $row->{part_id} == $partId
-            or $row->{grop_boss} == $partId
+            or ($row->{grop_boss} and $row->{grop_boss} == $partId )
         )
             ? true : false;
         $row->{spon_link} = $self->app->config->cfgHash->{BACKEND}{base_url}

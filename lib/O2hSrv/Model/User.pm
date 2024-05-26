@@ -46,16 +46,30 @@ has userId => sub ($self) {
 };
 
 sub mayIEditPart ($self,$partId) {
-    return 1 if $self->may('admin');
-    return 0 if not $self->partId or not $partId;
-    return 1 if $partId == $self->partId;
-    return $self->mojoSqlDb->select('part','count(*) as count',{
-        part_id => $partId,
-        -or => {
-            part_enroller => $self->partId,
-            part_grop => $self->myGrop
-        }
-   })->hash->{count} == 1;
+    if ($self->may('admin')){
+        $self->log->debug('admin may edit any part');
+        return 1;
+    }
+    if (not $self->partId or not $partId) {
+        $self->log->debug('no partId edit denied');
+        return;
+    };
+    if ($partId == $self->partId) {
+        $self->log->debug('partId eq userId edit allowed');
+        return 1;
+    };
+    if ($self->mojoSqlDb->select('part','count(*) as count',{
+        -and => [
+            part_id => $partId,
+            -or => [
+                part_enroller => $self->partId,
+                part_grop => $self->myGrop
+            ]
+        ]})->hash->{count} == 1) {
+        $self->log->debug('partId is in my group edit allowed');
+        return 1;
+    }
+    return;
 }
 
 has myGrop => sub ($self) {

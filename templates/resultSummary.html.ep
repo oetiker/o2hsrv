@@ -111,6 +111,14 @@
             <td><%= $summary->{completed} %></td>
         </tr>
         <tr>
+            <td>Teilgenommen Stadt</td>
+            <td><%= $summary->{central_completed} %></td>
+        </tr>
+        <tr>
+            <td>Angemeldet Stadt</td>
+            <td><%= $summary->{central_registered} %></td>
+        </tr>
+        <tr>
             <td>Total Km</td>
             <td><%= $summary->{totalkm} %></td>
         </tr>

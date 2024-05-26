@@ -306,7 +306,7 @@ JOIN (SELECT
     WHERE part_evnt = ?
     GROUP BY part_grop
 ) AS x ON x.part_grop = grop_id
-WHERE parts > 1 AND gb.part_cancellation_ts is NULL
+WHERE parts > 1
 ORDER BY grop_name
 SQL_END
     csv(in => $data->arrays->to_array,
@@ -404,6 +404,7 @@ SELECT
     grop_money AS money,
     CASE WHEN spon_pkm > 0 THEN spon_pkm ELSE NULL END AS pkm,
     CASE WHEN spon_fix > 0 THEN spon_fix ELSE NULL END AS fix,
+    printf('%.0f',total_chf) AS total_chf,
     CASE WHEN grop_money THEN printf('%.0f',expected_chf) ELSE NULL END AS expected_chf,
     CASE WHEN grop_money THEN printf('%.0f',received_chf) ELSE NULL END AS received_chf,
     printf('%.0f',distance_km) AS distance_km,
@@ -417,6 +418,7 @@ JOIN (SELECT
         CASE WHEN SUM(CASE WHEN part_publish THEN 1 ELSE 0 END) > 0 THEN 'yes' ELSE NULL END AS pub_part,
         SUM(spon_fix) AS spon_fix,
         SUM(spon_pkm) AS spon_pkm,
+        SUM(partview_spon_chf) AS total_chf,
         SUM(partview_spon_chf) * ( evnt.evnt_grop_percentage / 100.0) AS  expected_chf,
         SUM(partview_distance_km) AS distance_km,
         SUM(sponview_received_chf) * ( evnt.evnt_grop_percentage / 100.0) AS received_chf
@@ -604,6 +606,8 @@ SQL_END
 SELECT
     COUNT(*) AS parts,
     SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
+    SUM(CASE WHEN partview_distance_km > 0 AND transport_scard THEN 1 ELSE 0 END) AS central_completed,
+    SUM(CASE WHEN transport_scard THEN 1 ELSE 0 END) AS central_registered,    
     printf('%.0f',SUM(partview_distance_km)) AS totalkm,
     printf('%.0f',SUM(partview_spon_chf)) AS totalchf,
     printf('%.0f',SUM(CASE WHEN grop_money THEN evnt_grop_percentage/100.0*partview_spon_chf ELSE 0 END)) AS totalgropchf,

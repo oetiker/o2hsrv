@@ -1,13 +1,15 @@
+% my $total = 87711;
+% my $received = 81816;
 Subject: <%= $evnt %> Endspurt
 ----
 Guten Tag <%= $name %>
 
-Beim Oltner 2-Stunden-Lauf 2022 wurden Sponsorgelder von 90725 Franken
-zugesagt.  Bis jetzt eingezahlt sind 85330 Franken.  Es fehlen also noch
-5395 Franken.
+Beim <%= $evnt %> wurden Sponsorgelder von <%= $total %> Franken
+zugesagt.  Bis jetzt eingezahlt sind <%= $received %> Franken.  Es fehlen also noch
+<%= $total - $received %> Franken.
 
-Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %>
-für Ihr Sponsoring zugestellt. In unserem Onlinesystem ist
+Ende September haben wir Ihnen die Rechnung Nummer <%= $ivId %>
+für Ihr Sponsoring zugestellt. In unserem Onlinesystem ist bisher
 keine Zahlung für diese Rechnung verzeichnet.
 
 Das kann verschiedene Gründe haben:
@@ -49,9 +51,9 @@ body {
 <body>
 <p>Guten Tag <%= $name %></p>
 
-<p>Beim Oltner 2-Stunden-Lauf 2022 wurden Sponsorgelder von 90725 Franken
-zugesagt.  Bis jetzt eingezahlt sind 85330 Franken.  Es fehlen also noch
-5395 Franken.</p>
+<p>Beim <%= $evnt %> wurden Sponsorgelder von <%= $total %> Franken
+zugesagt.  Bis jetzt eingezahlt sind <%= $received %> Franken.  Es fehlen also noch
+<%= $total - $received %> Franken.</p>
 
 <p>Vor ein paar Wochen haben wir Ihnen die Rechnung Nummer <%= $ivId %>
 für Ihr Sponsoring zugestellt. In unserem Onlinesystem ist

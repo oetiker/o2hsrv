@@ -91,7 +91,7 @@ msgstr ""
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:215
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr ""
@@ -406,7 +406,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:195
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:201
 msgid "Failed to update record"
 msgstr ""
 
@@ -1118,7 +1118,7 @@ msgid "Email"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:140
-msgid "bitter email in der form aaaa@bbb.ccc erfassen"
+msgid "bitte email in der form aaaa@bbb.ccc erfassen"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
@@ -1154,11 +1154,11 @@ msgstr ""
 msgid "The sponsor amount is missing."
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:216
 msgid "Add Sponsor"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:212
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:218
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."

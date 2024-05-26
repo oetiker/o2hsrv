@@ -65,6 +65,8 @@ sub goEmail ($self) {
     #     if $v->csrf_protect->has_error('csrf_token');
     my $part = $self->part or return;
     my $email = $self->param('spon_email');
+    $email =~ s/^\s+//;
+    $email =~ s/\s+$//;
     if (not $email or $email !~ /^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+\@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/) {
         $self->stash(
             spon_email => $email,
@@ -102,7 +104,12 @@ sub update ($self) {
             "spon_".$_ => $self->param("spon_".$_)
         } qw(name pkm fix mailinglist postaladdress)
     };
-
+    for (qw(name postaladdress)) {
+        $data->{"spon_".$_} =~ s/^\s+//g;
+        $data->{"spon_".$_} =~ s/\s+$//g;
+        $data->{"spon_".$_} =~ s/\s*\r?\n\s*/\n/g;
+        $data->{"spon_".$_} =~ s/\n\n+/\n/g;
+    }
     $data->{spon_mailinglist} = $data->{spon_mailinglist} ? 1 : 0;
     
     for my $f (qw(pkm fix)){

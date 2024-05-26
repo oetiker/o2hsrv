@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-16 10:56+0200\n"
+"POT-Creation-Date: 2023-12-09 13:29+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -110,7 +110,7 @@ msgstr "Admin-Konto erzeugen"
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:215
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Änderungen speichern"
@@ -426,7 +426,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:195
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:201
 msgid "Failed to update record"
 msgstr "Eintrag konnte nicht aktualisiert werden."
 
@@ -1171,7 +1171,7 @@ msgid "Email"
 msgstr "E-Mail"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:140
-msgid "bitter email in der form aaaa@bbb.ccc erfassen"
+msgid "bitte email in der form aaaa@bbb.ccc erfassen"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
@@ -1210,11 +1210,11 @@ msgstr "Zugriff verweigert"
 msgid "The sponsor amount is missing."
 msgstr "Der Sponsorbetrag fehlt."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:216
 msgid "Add Sponsor"
 msgstr "Speichern"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:212
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:218
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."

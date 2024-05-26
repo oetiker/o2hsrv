@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-16 15:01+0200\n"
+"POT-Creation-Date: 2023-12-09 13:29+0100\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -111,7 +111,7 @@ msgstr "Yönetici hesabı oluştur"
 #: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/UserForm.pm:204
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:291 lib/O2hSrv/GuiPlugin/GroupForm.pm:214
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:832 lib/O2hSrv/GuiPlugin/ShirtForm.pm:110
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:209
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:215
 #: lib/O2hSrv/GuiPlugin/TransportForm.pm:122
 msgid "Save Changes"
 msgstr "Değişiklikleri kaydet"
@@ -424,7 +424,7 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/EvntForm.pm:278 lib/O2hSrv/GuiPlugin/GroupForm.pm:200
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:733 lib/O2hSrv/GuiPlugin/PartForm.pm:815
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:195
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:201
 msgid "Failed to update record"
 msgstr "Kayıt güncelleştirilemedi"
 
@@ -1151,7 +1151,7 @@ msgid "Email"
 msgstr "E-Posta"
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:140
-msgid "bitter email in der form aaaa@bbb.ccc erfassen"
+msgid "bitte email in der form aaaa@bbb.ccc erfassen"
 msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/SponsorForm.pm:147
@@ -1189,11 +1189,11 @@ msgstr "Erişim reddedildi"
 msgid "The sponsor amount is missing."
 msgstr "Sponsorluk miktarı eksik."
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:210
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:216
 msgid "Add Sponsor"
 msgstr "Sponsor'u Kaydet"
 
-#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:212
+#: lib/O2hSrv/GuiPlugin/SponsorForm.pm:218
 msgid ""
 "Note that we will send email to your sponsor, asking for confirmation of the "
 "amount if you continue now."
@@ -1243,9 +1243,11 @@ msgstr "%1 e-posta gönderilemedi"
 msgid "%d.%m.%Y"
 msgstr ""
 
-#, fuzzy
-#~ msgid "Shirt Address"
-#~ msgstr "Tişört teslimat adresi"
+#~ msgid "Relay"
+#~ msgstr "Bayrak koşusu"
+
+#~ msgid "Lap length too short"
+#~ msgstr "Tur uzunluğu çok kısa"
 
 #~ msgid ""
 #~ "Do you really want to delete the selected Participant. This will only "
@@ -1253,8 +1255,6 @@ msgstr ""
 #~ "edit the Cancellation Date instead."
 #~ msgstr "Seçilen kaydı gerçekten silmek istiyor musunuz."
 
-#~ msgid "Lap length too short"
-#~ msgstr "Tur uzunluğu çok kısa"
-
-#~ msgid "Relay"
-#~ msgstr "Bayrak koşusu"
+#, fuzzy
+#~ msgid "Shirt Address"
+#~ msgstr "Tişört teslimat adresi"

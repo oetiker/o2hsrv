@@ -842,8 +842,7 @@ has actionCfg => sub {
 sub getAllFieldValues ($self,$args,$currentForm,$options) {
     return {} if $self->config->{type} !~ /edit$/;
     my $id = $args->{selection}{part_id} // $self->user->partId;
-    return {} unless $id;
-    return {} unless $self->user->mayIEditPart($id);
+    return {} unless $id and $self->user->mayIEditPart($id);
     my $db = $self->db;
     my $data = $db->query(<<'SQL_END',$id,$self->evntId)->hash;
 SELECT

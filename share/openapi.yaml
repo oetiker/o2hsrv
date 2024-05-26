@@ -236,6 +236,9 @@ paths:
                         distance_km:
                           type: string
                           nullable: true
+                        total_chf:
+                          type: string
+                          nullable: true
                         expected_chf:
                           type: string
                           nullable: true
