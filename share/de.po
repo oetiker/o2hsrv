@@ -939,11 +939,11 @@ msgstr "T-Shirt und Startgeld "
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:614
 msgid "PartForm T-Shirt Order Note"
 msgstr ""
-"Startgeld von 10 Franken zahlen nur Leute mit Jahrgang 2007 und älter. Wenn "
+"Startgeld von 10 Franken zahlen nur Leute mit Jahrgang 2008 und älter. Wenn "
 "du das Lauf-T-Shirt bestellen willst, wähle die gewünschte Grösse aus der "
 "Liste. Du erhältst von uns eine Rechnung und eine E-Mail, das T-Shirt kannst "
-"du am Lauftag bei der Startnummernausgabe beziehen. Shirts die bis zum 21. "
-"August 2023 bestellt werden, werden wir noch vor dem Lauf produzieren. Die "
+"du am Lauftag bei der Startnummernausgabe beziehen. Shirts die bis zum 19. "
+"August 2024 bestellt werden, werden wir noch vor dem Lauf produzieren. Die "
 "Notation <em>xWyL</em> steht für die Breite und Länge des Shirts in cm."
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:624 lib/O2hSrv/GuiPlugin/PartForm.pm:642

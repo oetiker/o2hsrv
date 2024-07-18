@@ -672,7 +672,7 @@ has formCfg => sub ($self) {
 };
 
 sub superTrim ($string) {
-    return unless defined $string;
+    return undef unless defined $string;
     $string =~ s/^\s+//;
     $string =~ s/\s+$//;
     $string =~ s/\s+/ /g;
