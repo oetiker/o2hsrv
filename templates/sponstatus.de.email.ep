@@ -42,7 +42,8 @@ Rechnungsanschrift im Rechnungs-PDF (inkl Name)
 
 % }
 
-Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.
+Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings, bei denen Name und Adresse
+übereinstimmen, werden in einer Rechnung zusammengefasst.
 
 Freundliche Grüsse
 OK <%= $evnt->{evnt_name} %>
@@ -108,7 +109,8 @@ tr:hover {background-color: #ddd;}
 </table>
 % }
 
-<p>Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings bei denen Name und Adresse uebereinstimmen werden in einer Rechnung zusammengefasst werden.</p>
+<p>Sie erhalten nach dem Lauf eine Rechnung. Alle Sponsorings, bei denen Name und Adresse
+uebereinstimmen, werden in einer Rechnung zusammengefasst.</p>
 
 <p>Freundliche Grüsse<br/>
 OK <%= $evnt->{evnt_name} %></p>

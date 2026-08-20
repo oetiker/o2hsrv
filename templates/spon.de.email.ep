@@ -31,7 +31,7 @@ body {
 <p>Herzlichen Dank für Ihren Beitrag!</p>
 
 <p>Liebe Grüsse<br/>
-Tobi Oetiker
+Tobi Oetiker<br/>
 OK <a href="<%= $evnt_url %>"><%= $evnt %></a></p>
 
 <p>PS: Falls Sie mehrere Personen gesponsert haben, aber Ihre Angaben zu Name und Adresse nicht exakt übereinstimmen, werden Sie noch weitere Rechnungen erhalten.</p>

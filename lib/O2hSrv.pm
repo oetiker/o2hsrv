@@ -143,7 +143,9 @@ sub startup ($self) {
     $self->database; # make sure database migration is done
 
 
-    $self->routes->get('/:partId' => [ partId => qr/\d+/ ])->to(
+    # GET renders the public sponsoring form, OPTIONS answers the CORS
+    # preflight so the form can be fetched/embedded from another origin.
+    $self->routes->any([qw(GET OPTIONS)] => '/:partId' => [ partId => qr/\d+/ ])->to(
         controller => 'Sponsor',
         action => 'goForm'
     );
@@ -622,6 +624,32 @@ CREATE VIEW partview AS
     LEFT JOIN transport ON part_transport = transport_id
     LEFT JOIN (SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
         FROM camt54 GROUP BY camt54_invo) AS cv ON part_invo = cv.camt54_invo AND part_invo != part_finv
+    LEFT JOIN (SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
+        FROM camt54 GROUP BY camt54_invo) AS cf ON part_finv = cf.camt54_invo 
+    LEFT JOIN invo AS iv ON iv.invo_id = part_invo AND part_invo != COALESCE(part_finv,0)
+    LEFT JOIN invo AS if ON if.invo_id = part_finv 
+    LEFT JOIN shirt ON part_shirt = shirt_id
+    WHERE part_cancellation_ts IS NULL;
+
+-- 33 up
+
+DROP VIEW partview;
+CREATE VIEW partview AS
+    SELECT part.*,grop.*,sponview.*,transport.*,sex_name,shirt.*,
+      partdistview_distance_km AS partview_distance_km,
+      sponview_expected_chf AS partview_spon_chf,
+      COALESCE(cv.camt54_amount,0.0) + COALESCE(cf.camt54_amount,0.0) AS fee_paid,
+      COALESCE(iv.invo_amount,0.0) + COALESCE(if.invo_amount,0.0) AS fee_invo,
+      CAST(part_yearofbirth AS REAL) >= CAST(evnt_kid_year AS REAL) AS partview_isakid
+    FROM part
+    JOIN partdistview ON partdistview.part_id = part.part_id
+    JOIN sex ON part_sex = sex_id
+    JOIN evnt ON part_evnt = evnt_id
+    LEFT JOIN sponview ON spon_part = part.part_id
+    LEFT JOIN grop ON part_grop = grop_id
+    LEFT JOIN transport ON part_transport = transport_id
+    LEFT JOIN (SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
+        FROM camt54 GROUP BY camt54_invo) AS cv ON part_invo = cv.camt54_invo AND part_invo != COALESCE(part_finv,0)
     LEFT JOIN (SELECT camt54_invo, SUM(camt54_amount) AS camt54_amount 
         FROM camt54 GROUP BY camt54_invo) AS cf ON part_finv = cf.camt54_invo 
     LEFT JOIN invo AS iv ON iv.invo_id = part_invo AND part_invo != COALESCE(part_finv,0)

@@ -1,5 +1,6 @@
-% my $total = 87711;
-% my $received = 81816;
+% my $total = 92567;
+% my $received = 77911;
+% die "gelder anpasssen!!!!"
 Subject: <%= $evnt %> Endspurt
 ----
 Guten Tag <%= $name %>
@@ -63,7 +64,7 @@ keine Zahlung für diese Rechnung verzeichnet.</p>
 
 <ul>
 <li>Sie haben von uns mehrere Rechnungen erhalten und gleich alle Beträge mit
-  eiem Einzahlungsschein bezahlt.</li>
+  einem Einzahlungsschein bezahlt.</li>
 
 <li>Sie haben die Rechnung an unsere alte Postkonto-Nummer bezahlt.</li>
 

@@ -270,8 +270,10 @@ has actionCfg => sub ($self) {
     return [] if $self->user
         and not ( $self->user->partId or $self->user->may('admin'));
 
+    my $isAdm = ($self->user and $self->user->may('admin'));
+
     return [
-        {
+        $isAdm ? () : {
             label => trm('New Participant'),
             action => 'popup',
             addToContextMenu => false,

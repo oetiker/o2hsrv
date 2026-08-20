@@ -50,7 +50,7 @@ has formCfg => sub ($self) {
         {
             label => trm('Lap Editor'),
             widget => 'header',
-            note => trm('<p>Format: StartNummer-Runden</p><p>Space oder Newline zur Trennung der Einträge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update zu forcieren (SNR-LAPS<b>!</b>).</p>')
+            note => trm('<p>Format: [StartNummer]-[Runden] / [StartNummer]-[Distanz]km</p><p>Space oder Newline zur Trennung der Einträge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update zu forcieren (SNR-LAPS<b>!</b>).</p>')
         },
         {
             key => 'laps',
@@ -58,7 +58,7 @@ has formCfg => sub ($self) {
             widget => 'textArea',
             set => {
                 height => 800,
-                placeholder => "1-15 2-22 33-12 123-3\n55-23\n56-44\n123-33",
+                placeholder => "1-15 2-22.3km 33-12 123-3\n55-23\n56-44\n123-33",
             }
         },
     ];
@@ -85,7 +85,25 @@ has actionCfg => sub ($self) {
                         part_lapcount => undef,
                     )
                 });
+            }
+            elsif ($lap =~ /^(\d+)-(\d+(:?\.\d+)?)km(!?)$/){
+                my $snr = $1;
+                my $cnt = $2;
+                my $frc = $3;
+                $self->log->debug("$snr $cnt $frc");
+                $self->db->update('part',{
+                    part_distance_km => $cnt,
+                    part_lapcount => undef,
+                },
+                {
+                    part_evnt => $evntId,
+                    part_snr => $snr,
+                    $frc ? () : (
+                        part_distance_km => undef,
+                    )
+                });
             };
+
         }
         return {
             action => 'dataSaved',
@@ -106,20 +124,34 @@ sub getAllFieldValues ($self,$args,$currentForm,$options) {
     my $data ='';
     my $evntId = $self->app->evntId;
     for my $lap (split /\s+/, $currentForm->{currentFormData}{laps} // ''){
+        my $snr;
+        my $cnt;
+        my $km;
         if ($lap =~ /^[^\d]*(\d+)-(\d+)!?$/){
-            my $snr = $1;
-            my $cnt = $2;
+            $snr = $1;
+            $cnt = $2;
+        }
+        if ($lap =~ /^[^\d]*(\d+)-(\d+(:?\.\d+)?)km!?$/){
+            $snr = $1;
+            $km = $2;
+        }
+        if ($snr){    
             my $match = $self->db->select('part',undef,{
                 part_snr => $snr,
                 part_evnt => $evntId,
             })->hash;
             if ($match){
                 my $laps = $match->{part_lapcount};
-                if ($laps == $cnt){
+                if ($cnt and $laps eq $cnt){
                     $data .= "✓-$snr-$cnt\n";
                     next;
                 }
-                $data .= "✗-$snr-$cnt\n";
+                my $dist = $match->{part_distance_km};
+                if ($km and $dist eq $km){
+                    $data .= "✓-$snr-${km}km\n";
+                    next;
+                }
+                $data .= "✗-$snr-???\n";
                 next;
             }
             $data .= "?-$snr-$cnt\n";

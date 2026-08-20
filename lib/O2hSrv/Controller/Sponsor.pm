@@ -54,10 +54,26 @@ SQL_END
 
 sub goForm ($self) {
     #$self->openapi->valid_input or return;
+    # CORS: this is a public form, so reflect the requesting origin and let
+    # it be fetched/embedded cross-origin. Handle the preflight here too.
+    if (my $origin = $self->req->headers->origin) {
+        my $h = $self->res->headers;
+        $h->access_control_allow_origin($origin);
+        $h->append(Vary => 'Origin');
+        $h->header('Access-Control-Allow-Credentials' => 'true');
+        $h->header('Access-Control-Allow-Methods' => 'GET, OPTIONS');
+        $h->header('Access-Control-Allow-Headers' =>
+            $self->req->headers->header('Access-Control-Request-Headers') // '*');
+        $h->header('Access-Control-Max-Age' => 1800);
+    }
+    return $self->render(data => '', status => 204)
+        if $self->req->method eq 'OPTIONS';
     my $rec = $self->part or return;
     $self->log->debug(dumper $rec);
+    my $base = $self->app->config->cfgHash->{BACKEND}{base_url};
+    $base =~ s|.*?//.+?/|/|;
     $self->stash(
-        step2 => $self->app->config->cfgHash->{BACKEND}{base_url}.
+        step2 => $base.
             '/REST/v1/go/'.$rec->{part_id},
     );
     return  $self->render(
@@ -148,6 +164,7 @@ SELECT
     spon_mailinglist,
     transport_name,
     evnt_name,
+    evnt_url,
     evnt_start_official_ts,
     pp.part_given || ' ' || pp.part_family AS part_name,
     spon_fix, spon_pkm, transport_name,

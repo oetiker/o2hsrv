@@ -15,6 +15,7 @@ has usage       => <<"EOF";
 usage: $0 sponmailer [options] {event-tag} {invoice|reminder|resend}
 
   --dry-run
+  --dry-to=email
   --filter-sponsor=email
   --filter-invoice=id
 
@@ -35,7 +36,7 @@ has log => sub ($self) {
 
 sub run ($self,@args) {
     my $app = $self->app;
-    GetOptionsFromArray \@args, \%opt,qw(help dry-run filter-sponsor=s filter-invoice=s) or exit 1;
+    GetOptionsFromArray \@args, \%opt,qw(help dry-run dry-to=s filter-sponsor=s filter-invoice=s) or exit 1;
     my $evnt = (shift @args) // '---';
     my $action = (shift @args) // '---';
 
@@ -43,6 +44,7 @@ sub run ($self,@args) {
         say "choose invoice, resend or reminder mode";
         die $self->usage;
     }
+    die "Can't use dry-to without dry-run\n" if $opt{'dry-to'} and not $opt{'dry-run'};
 
     $app->log->level('debug');
 
@@ -137,7 +139,7 @@ sub sendInvoice ($self,$sponId,$evnt,$tmpl='spon') {
         $args->{amount},
         $chf += $args->{amount},
     ));
-    return if $opt{'dry-run'};
+    return if $opt{'dry-run'} and not $opt{'dry-to'};
     my $pdf = $iv->getPdf;
     my @attachements = {
             attributes => {
@@ -151,7 +153,7 @@ sub sendInvoice ($self,$sponId,$evnt,$tmpl='spon') {
     #$self->log->debug(dumper $args) if $opt{verbose};
     $self->mailer($evnt)->sendMail({
         #to => 'tobi+spon@oetiker.ch',
-        to => $args->{email},
+        to => $opt{'dry-to'} // $args->{email},
         template => $self->app->lngTmpl($tmpl,
             ext=>'email',
             lng=>$args->{lng},

@@ -539,12 +539,12 @@ msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/LapCount.pm:53
 msgid ""
-"<p>Format: StartNummer-Runden</p><p>Space oder Newline zur Trennung der "
-"Eintrge. Kein Update wenn Eintrag schon existiert. Ausrufezeichen um Update "
-"zu forcieren (SNR-LAPS<b>!</b>).</p>"
+"<p>Format: [StartNummer]-[Runden] / [StartNummer]-[Distanz]km</p><p>Space "
+"oder Newline zur Trennung der Eintrge. Kein Update wenn Eintrag schon "
+"existiert. Ausrufezeichen um Update zu forcieren (SNR-LAPS<b>!</b>).</p>"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/LapCount.pm:97
+#: lib/O2hSrv/GuiPlugin/LapCount.pm:115
 msgid "Sync"
 msgstr ""
 
@@ -640,27 +640,27 @@ msgstr ""
 msgid "Pubish"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:275 lib/O2hSrv/GuiPlugin/Part.pm:279
+#: lib/O2hSrv/GuiPlugin/Part.pm:277 lib/O2hSrv/GuiPlugin/Part.pm:281
 msgid "New Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:292 lib/O2hSrv/GuiPlugin/Part.pm:296
+#: lib/O2hSrv/GuiPlugin/Part.pm:294 lib/O2hSrv/GuiPlugin/Part.pm:298
 msgid "Edit Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:312
+#: lib/O2hSrv/GuiPlugin/Part.pm:314
 msgid "Delete Participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:315
+#: lib/O2hSrv/GuiPlugin/Part.pm:317
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:340
+#: lib/O2hSrv/GuiPlugin/Part.pm:342
 msgid "Failed to remove participant"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:350 lib/O2hSrv/GuiPlugin/Part.pm:354
+#: lib/O2hSrv/GuiPlugin/Part.pm:352 lib/O2hSrv/GuiPlugin/Part.pm:356
 msgid "Edit Sponsorlist"
 msgstr ""
 
