@@ -267,10 +267,18 @@ Only users who can write get any actions presented.
 =cut
 
 has actionCfg => sub ($self) {
-    return [] if $self->user
-        and not ( $self->user->partId or $self->user->may('admin'));
+    # While the config is loaded, the plugin is prototyped with a MockUser
+    # which answers every access question with 'yes'. That pass has to see
+    # ALL popup actions, or their backend plugins never get registered and
+    # the frontend fails with 'No prototype for Parts_<key>'.
+    my $isProto = ($self->{prototype} or ref $self->user eq 'MockUser') ? 1 : 0;
 
-    my $isAdm = ($self->user and $self->user->may('admin'));
+    return [] if not $isProto and $self->user
+        and not ( ( $self->user->can('partId') and $self->user->partId ) or $self->user->may('admin'));
+
+    # admins enroll participants through the admin tools, so they do not get
+    # the 'New Participant' button here
+    my $isAdm = (not $isProto and $self->user and $self->user->may('admin'));
 
     return [
         $isAdm ? () : {
@@ -368,7 +376,14 @@ has actionCfg => sub ($self) {
                 }
             }
         },
-        $self->makeExportAction()
+        $self->makeExportAction(
+            extraCols => [
+                {   type    => 'qrCode',
+                    content => 'spon_link',
+                    label   => trm('SponsorLink QR'),
+                },
+            ],
+        )
     ];
 };
 

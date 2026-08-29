@@ -1,5 +1,5 @@
 requires 'Mojolicious';
-requires 'CallBackery', '>= 0.49.3';
+requires 'CallBackery', '>= 0.60.0';
 requires 'Mojo::SQLite';
 requires 'Email::MIME';
 requires 'Email::Sender';
@@ -18,3 +18,4 @@ requires 'SQL::Abstract::Pg';
 requires 'MIME::Base64';
 requires 'Authen::SASL';
 requires 'Text::CSV_XS';
+requires 'Text::QRCode';

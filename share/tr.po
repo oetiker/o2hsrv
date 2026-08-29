@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: o2hsrv 0.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-07 21:11+0200\n"
+"POT-Creation-Date: 2026-08-29 08:29+0200\n"
 "PO-Revision-Date: 2021-05-14 09:32+0200\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,26 +17,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 2.4.2\n"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:500
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:517
 msgid "Wrong password!"
 msgstr "Hatalı şifre!"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:426
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:503
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Config.pm:615
+msgid "Could not restore the configuration database: %1"
+msgstr ""
+
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:138
+msgid "Your session has expired. Please reload to log in."
+msgstr ""
+
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:496
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:573
 msgid "Access Denied"
 msgstr "Erişim reddedildi"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:431
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:510
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:501
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:580
 msgid "Plugin Name missing"
 msgstr "Plugin-Name eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:437
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:507
 msgid "Upload Missing"
 msgstr "Upload eksik"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:446
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:520
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:516
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../Controller/RpcService.pm:590
 msgid "Data Decoding Problem %1"
 msgstr "Veri Çözme Sorunu %1"
 
@@ -44,15 +52,15 @@ msgstr "Veri Çözme Sorunu %1"
 msgid "cardCfg must be defined in child plugin class"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:92
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:136
 msgid "sorry, don't know the field you are talking about"
 msgstr "Seçilen alan bilinmiyor"
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:105
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractForm.pm:149
 msgid "The %1 field is required"
 msgstr ""
 
-#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:130
+#: /home/oetiker/checkouts/o2h/o2hsrv/thirdparty/lib/perl5/CallBackery/qooxdoo/../GuiPlugin/AbstractTable.pm:333
 msgid "Export %1"
 msgstr ""
 
@@ -662,30 +670,34 @@ msgstr ""
 msgid "Pubish"
 msgstr "Yayınla"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:277 lib/O2hSrv/GuiPlugin/Part.pm:281
+#: lib/O2hSrv/GuiPlugin/Part.pm:285 lib/O2hSrv/GuiPlugin/Part.pm:289
 msgid "New Participant"
 msgstr "Yeni"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:294 lib/O2hSrv/GuiPlugin/Part.pm:298
+#: lib/O2hSrv/GuiPlugin/Part.pm:302 lib/O2hSrv/GuiPlugin/Part.pm:306
 msgid "Edit Participant"
 msgstr "Düzenle"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:314
+#: lib/O2hSrv/GuiPlugin/Part.pm:322
 #, fuzzy
 msgid "Delete Participant"
 msgstr "Sil"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:317
+#: lib/O2hSrv/GuiPlugin/Part.pm:325
 msgid "Do you really want to delete the selected Participant?"
 msgstr ""
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:342
+#: lib/O2hSrv/GuiPlugin/Part.pm:350
 msgid "Failed to remove participant"
 msgstr "Kayıt silinemedi"
 
-#: lib/O2hSrv/GuiPlugin/Part.pm:352 lib/O2hSrv/GuiPlugin/Part.pm:356
+#: lib/O2hSrv/GuiPlugin/Part.pm:360 lib/O2hSrv/GuiPlugin/Part.pm:364
 msgid "Edit Sponsorlist"
 msgstr "Sponsor listesi"
+
+#: lib/O2hSrv/GuiPlugin/Part.pm:383
+msgid "SponsorLink QR"
+msgstr ""
 
 #: lib/O2hSrv/GuiPlugin/PartForm.pm:85
 msgid "No Part Id Found"

@@ -100,10 +100,10 @@ DISTRIBUTIONS
       perl 5.012000
       strict 0
       warnings 0
-  CallBackery-0.49.3
-    pathname: O/OE/OETIKER/CallBackery-0.49.3.tar.gz
+  CallBackery-0.60.0
+    pathname: O/OE/OETIKER/CallBackery-0.60.0.tar.gz
     provides:
-      CallBackery 0.049003
+      CallBackery 0.060000
       CallBackery::Config undef
       CallBackery::Controller::RpcService undef
       CallBackery::Database undef
@@ -123,13 +123,14 @@ DISTRIBUTIONS
     requirements:
       CPAN::Uploader 0
       Config::Grammar 1.13
+      DBI 0
       Excel::Writer::XLSX 0
       ExtUtils::MakeMaker 0
       Future::AsyncAwait 0.65
       JSON::Validator 5.14
       Locale::PO 0.27
       Mojolicious 9.33
-      Mojolicious::Plugin::Qooxdoo v1.0.14
+      Mojolicious::Plugin::Qooxdoo v1.1.0
       Pod::Simple::HTML 0
       Pod::Simple::Text 0
       Syntax::Keyword::Try 0.29
@@ -1366,11 +1367,11 @@ DISTRIBUTIONS
       JSON::Validator 5.13
       Mojolicious 9.00
       perl 5.016
-  Mojolicious-Plugin-Qooxdoo-1.0.14
-    pathname: O/OE/OETIKER/Mojolicious-Plugin-Qooxdoo-1.0.14.tar.gz
+  Mojolicious-Plugin-Qooxdoo-1.1.0
+    pathname: O/OE/OETIKER/Mojolicious-Plugin-Qooxdoo-1.1.0.tar.gz
     provides:
-      Mojolicious::Plugin::Qooxdoo 1.000014
-      Mojolicious::Plugin::Qooxdoo::JsonRpcController 1.000014
+      Mojolicious::Plugin::Qooxdoo 1.001000
+      Mojolicious::Plugin::Qooxdoo::JsonRpcController 1.001000
     requirements:
       CPAN::Uploader 0
       ExtUtils::MakeMaker 0
@@ -1729,6 +1730,12 @@ DISTRIBUTIONS
       IO::Handle 0
       Test::More 0
       XSLoader 0
+  Text-QRCode-0.05
+    pathname: K/KU/KURIHARA/Text-QRCode-0.05.tar.gz
+    provides:
+      Text::QRCode 0.05
+    requirements:
+      ExtUtils::MakeMaker 6.36
   Text-Unidecode-1.30
     pathname: S/SB/SBURKE/Text-Unidecode-1.30.tar.gz
     provides:
