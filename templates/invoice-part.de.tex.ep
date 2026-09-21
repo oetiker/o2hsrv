@@ -21,7 +21,7 @@
 %    + ($iv_fee ? $evnt_fee : 0);
 \qrbillsetdata{
   Version=0200,
-  creditor={Oltner 2-Stunden-Lauf\\\\4600 Olten\\CH},
+  creditor*={Oltner 2-Stunden-Lauf\\\\\\4600\\Olten\\CH},
   Amount=<%= sprintf("%0.2f",$cost) %>,
   Account=CH1230000001460049484,
   Message=<%= join(" + ",

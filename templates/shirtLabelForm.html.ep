@@ -1,0 +1,80 @@
+% layout 'default';
+% title 'Shirt-Etiketten';
+<h1>Shirt-Etiketten</h1>
+<p class="uk-text-meta">
+  Avery Zweckform 3422 &middot; 70 &times; 35&nbsp;mm &middot;
+  24 Etiketten pro A4-Bogen
+</p>
+<p>
+  Zurzeit sind <b><%= $labels %></b> Bestellungen erfasst.
+  Das ergibt <b><%= $sheets %></b> Bogen.
+  <span class="uk-text-meta">(Stand <%= $now %>)</span>
+</p>
+<form class="uk-form-stacked" method="get">
+  <input type="hidden" name="go" value="true">
+
+  <div class="uk-margin">
+    <label class="uk-form-label" for="cutoff">Stichdatum</label>
+    <div class="uk-form-controls">
+      <input class="uk-input" id="cutoff" name="cutoff" type="date">
+      <div class="uk-text-meta">
+        Bestellungen nach diesem Datum bekommen den Hinweistext.
+        Leer lassen heisst: kein Hinweistext.
+      </div>
+    </div>
+  </div>
+
+  <div class="uk-margin">
+    <label class="uk-form-label" for="note">Hinweistext</label>
+    <div class="uk-form-controls">
+      <textarea class="uk-textarea" id="note" name="note" rows="2"><%= $note %></textarea>
+    </div>
+  </div>
+
+  <div class="uk-margin">
+    <label class="uk-form-label" for="skip">Etiketten überspringen</label>
+    <div class="uk-form-controls">
+      <input class="uk-input" id="skip" name="skip" type="number"
+             min="0" max="<%= $perSheet - 1 %>" step="1" value="0">
+      <div class="uk-text-meta">
+        Für einen angebrochenen Bogen: so viele Etiketten bleiben
+        am Anfang leer.
+      </div>
+    </div>
+  </div>
+
+  <div class="uk-margin">
+    <label class="uk-form-label">Druckerkorrektur</label>
+    <div class="uk-form-controls">
+      <div class="uk-grid-small uk-child-width-1-2" uk-grid>
+        <div>
+          <input class="uk-input" name="xoff" type="number"
+                 step="0.1" value="0" aria-label="Versatz X in mm">
+          <div class="uk-text-meta">Versatz X in mm (nach rechts)</div>
+        </div>
+        <div>
+          <input class="uk-input" name="yoff" type="number"
+                 step="0.1" value="0" aria-label="Versatz Y in mm">
+          <div class="uk-text-meta">Versatz Y in mm (nach unten)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="uk-margin">
+    <label><input class="uk-checkbox" name="grid" type="checkbox" value="true">
+      Rahmen zeichnen</label>
+    <div class="uk-text-meta">
+      Für einen Testdruck auf normalem Papier: zeichnet die Umrisse
+      der Etiketten, damit man die Ausrichtung prüfen kann.
+    </div>
+  </div>
+
+  <div class="uk-margin">
+    <button class="uk-button uk-button-primary" type="submit">PDF erzeugen</button>
+  </div>
+</form>
+<p class="uk-text-meta">
+  Beim Drucken die Skalierung auf 100&nbsp;% bzw. „Tatsächliche Grösse“
+  stellen, sonst stimmt die Ausrichtung nicht.
+</p>

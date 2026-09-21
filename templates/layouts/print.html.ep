@@ -1,0 +1,56 @@
+% my $root = '../' x $#{url_for()->path->parts};
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="<%= $root.'css/uikit.min.css' %>" />
+    <style>
+        /* A4 portrait, one sheet. Keep the screen view the same width as the
+           printed page so what you see is what comes out of the printer. */
+        @page { size: A4 portrait; margin: 10mm; }
+
+        body { background: #fff; color: #000; }
+        .sheet {
+            width: 190mm;
+            margin: 0 auto;
+            padding: 6mm 0;
+            font-size: 10pt;
+            line-height: 1.25;
+        }
+        .sheet h1 { font-size: 19pt; margin: 0 0 1mm 0; }
+        .sheet h2 { font-size: 13pt; margin: 3mm 0 1.2mm 0;
+                    border-bottom: 1pt solid #000; padding-bottom: 0.5mm; }
+        .sheet h3 { font-size: 11pt; margin: 0 0 0.8mm 0; }
+        .sheet table { width: 100%; border-collapse: collapse; }
+        .sheet th, .sheet td {
+            padding: 0.7mm 1.5mm;
+            border-bottom: 0.4pt solid #bbb;
+            vertical-align: top;
+        }
+        .sheet th { text-align: left; font-weight: bold; border-bottom: 0.8pt solid #000; }
+        .sheet td.num, .sheet th.num { text-align: right; white-space: nowrap; }
+        .sheet td.rank, .sheet th.rank { width: 8mm; text-align: right; }
+        .sheet tr.grp td { border-top: 0.6pt solid #888; }
+        .sheet tr.total td { font-weight: bold; border-top: 0.8pt solid #000; }
+        .sheet .sub { color: #444; font-size: 9pt; }
+        .sheet .foot { margin-top: 4mm; font-size: 8.5pt; color: #444;
+                       border-top: 0.4pt solid #bbb; padding-top: 1mm; }
+        .sheet .empty { font-style: italic; color: #666; padding: 2.5mm 0; }
+
+        .sheet table + h3 { margin-top: 2.5mm; }
+
+        @media print {
+            .noprint { display: none; }
+            .sheet { width: auto; padding: 0; }
+            a { text-decoration: none; color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sheet">
+    <%= content %>
+    </div>
+</body>
+</html>

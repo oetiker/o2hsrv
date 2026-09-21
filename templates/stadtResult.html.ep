@@ -1,0 +1,164 @@
+% layout 'print';
+% title 'Resultate Laufen Stadt';
+
+%# group the distance rows by class, keeping the order the query delivered
+% my (@classes, %byclass);
+% for my $row (@$distance) {
+%     push @classes, $row->{class} unless $byclass{$row->{class}};
+%     push @{$byclass{$row->{class}}}, $row;
+% }
+
+% my $name = sub {
+%     my $r = shift;
+%     return $r->{part_given}.' '.$r->{part_family}.' ('.$r->{part_yearofbirth}.')';
+% };
+
+<h1>Resultate – Laufen in der Stadt</h1>
+<div class="sub"><%= $evntName %></div>
+
+<h2>Weiteste Strecke</h2>
+% if (not @classes) {
+<div class="empty">Noch keine Distanzen erfasst.</div>
+% }
+% if (@classes) {
+<table>
+  <thead>
+    <tr>
+      <th>Kategorie</th>
+      <th class="rank">#</th>
+      <th>Name</th>
+      <th>Gruppe</th>
+      <th class="num">km</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $class (@classes) {
+%   my $first = 1;
+%   for my $r (@{$byclass{$class}}) {
+    <tr<%== $first ? ' class="grp"' : '' %>>
+      <td><%= $first ? $class : '' %></td>
+      <td class="rank"><%= $r->{rank} %></td>
+      <td><%= $name->($r) %></td>
+      <td><%= $r->{grop_name} // '–' %></td>
+      <td class="num"><%= sprintf("%.1f",$r->{partview_distance_km}) %></td>
+    </tr>
+%     $first = 0;
+%   }
+% }
+  </tbody>
+</table>
+% }
+
+<h2>Meistes Sponsorengeld</h2>
+% if (not @$money) {
+<div class="empty">Noch keine Resultate erfasst.</div>
+% } else {
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Name</th>
+      <th>Gruppe</th>
+      <th class="num">km</th>
+      <th class="num">CHF</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $r (@$money) {
+    <tr>
+      <td class="rank"><%= $r->{rank} %></td>
+      <td><%= $name->($r) %><%= $r->{partview_isakid} ? ' – Kind' : '' %></td>
+      <td><%= $r->{grop_name} // '–' %></td>
+      <td class="num"><%= sprintf("%.1f",$r->{partview_distance_km}) %></td>
+      <td class="num"><%= sprintf("%.0f",$r->{sponview_expected_chf} // 0) %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+% }
+
+<h2>Grösste Gruppen</h2>
+% if (not @$grop) {
+<div class="empty">Keine Gruppen angemeldet.</div>
+% } else {
+<table>
+  <thead>
+    <tr>
+      <th class="rank">#</th>
+      <th>Gruppe</th>
+      <th class="num">Angemeldet</th>
+      <th class="num">Gelaufen</th>
+      <th class="num">km</th>
+      <th class="num">CHF</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $r (@$grop) {
+    <tr>
+      <td class="rank"><%= $r->{rank} %></td>
+      <td><%= $r->{grop_name} %></td>
+      <td class="num"><%= $r->{members} %></td>
+      <td class="num"><%= $r->{finishers} %></td>
+      <td class="num"><%= sprintf("%.1f",$r->{totalkm} // 0) %></td>
+      <td class="num"><%= sprintf("%.0f",$r->{totalchf} // 0) %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+% }
+
+<h2>Älteste und jüngste Teilnehmende</h2>
+% if (not @$age) {
+<div class="empty">Noch keine Resultate erfasst.</div>
+% } else {
+<table>
+  <thead>
+    <tr>
+      <th>Kategorie</th>
+      <th>Name</th>
+      <th>Gruppe</th>
+      <th class="num">km</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $r (@$age) {
+    <tr>
+      <td><%= $r->{label} %></td>
+      <td><%= $name->($r) %></td>
+      <td><%= $r->{grop_name} // '–' %></td>
+      <td class="num"><%= sprintf("%.1f",$r->{partview_distance_km}) %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+% }
+
+<h2>Gesamtergebnis – alle Kategorien</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Kategorie</th>
+      <th class="num">Gelaufen</th>
+      <th class="num">km</th>
+      <th class="num">Gruppen</th>
+      <th class="num">Lokal</th>
+      <th class="num">International</th>
+      <th class="num">Total CHF</th>
+    </tr>
+  </thead>
+  <tbody>
+% for my $r (@$total) {
+    <tr<%== $r->{is_total} ? ' class="total"' : '' %>>
+      <td><%= $r->{category} %></td>
+      <td class="num"><%= $r->{completed} %> / <%= $r->{parts} %></td>
+      <td class="num"><%= $r->{totalkm} %></td>
+      <td class="num"><%= $r->{gropchf} %></td>
+      <td class="num"><%= $r->{localchf} %></td>
+      <td class="num"><%= $r->{intlchf} %></td>
+      <td class="num"><%= $r->{totalchf} %></td>
+    </tr>
+% }
+  </tbody>
+</table>
+
+<div class="foot">Stand <%= $now %></div>

@@ -1,0 +1,98 @@
+<%
+# Shirt pickup labels on Avery Zweckform 3422 sheets.
+#
+# Sheet geometry, measured off an original Avery 3422 print:
+#   label 70.0 x 35.0 mm, 3 columns x 8 rows = 24 labels per A4 page
+#   left/right sheet margin 0 mm (3 * 70 = 210 mm exactly)
+#   top/bottom sheet margin 8.5 mm ((297 - 8 * 35) / 2)
+#   no gaps between labels
+# Text geometry inside a label, same source:
+#   text starts 8.8 mm from the label's left edge, usable width 52.4 mm
+#   baselines 15.355 / 22.250 / 26.840 mm below the label's top edge
+# Every position below is emitted as a literal millimetre value, so the
+# result never depends on LaTeX glue or page breaking.
+my $LABEL_W    = 70;
+my $LABEL_H    = 35;
+my $SHEET_TOP  = 8.5;
+my $COLS       = 3;
+my $ROWS       = 8;
+my $PER_SHEET  = $COLS * $ROWS;
+my $PAD_LEFT   = 8.8;
+# block top = first baseline (15.355) - ascender of the 12pt line (3.831)
+my $CONTENT_TOP = 11.524;
+my $NOTE_TOP    = 27.8;
+my $mm = sub { sprintf '%.3f', $_[0] };
+%>\documentclass[a4paper]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,
+            left=0pt,right=0pt,top=0pt,bottom=0pt,
+            headheight=0pt,headsep=0pt,footskip=0pt,
+            marginparwidth=0pt,marginparsep=0pt]{geometry}
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}
+\setmainfont{LiberationSans}
+\usepackage{tikz}
+\usepackage{adjustbox}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\topskip}{0pt}
+
+\newlength{\LblTextW}
+\setlength{\LblTextW}{52.4mm}
+
+%% a line of exactly the given height and depth, whatever it contains,
+%% so the baselines inside a block never move with the content
+\newcommand{\LblLine}[3]{\hbox{\raisebox{0pt}[#1][#2]{#3}}}
+
+%% the three main lines as one unit; \offinterlineskip makes the baseline
+%% distance exactly depth(previous) + height(next)
+\newcommand{\LblBlock}[3]{%
+\vbox{\offinterlineskip
+\LblLine{10.860bp}{2.544bp}{\fontsize{12bp}{12bp}\selectfont #1}%
+\LblLine{17.009bp}{3.816bp}{\fontsize{18bp}{18bp}\selectfont\bfseries #2}%
+\LblLine{9.196bp}{1.696bp}{\fontsize{8bp}{8bp}\selectfont #3}%
+}%
+}
+
+\begin{document}
+% my @slots = ((undef) x int($skip), @$labels);
+%% nothing to print at all: LaTeX refuses an empty document, so say so
+% if (not @slots) {
+\noindent\begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+\useasboundingbox (0,0) rectangle (210,297);
+\node[anchor=north west] at (<%= $mm->($PAD_LEFT) %>,<%= $mm->($SHEET_TOP + $CONTENT_TOP) %>)
+  {\fontsize{12bp}{14bp}\selectfont Keine Shirt-Bestellungen vorhanden.};
+\end{tikzpicture}
+% }
+% my $firstPage = 1;
+% while (@slots) {
+%   my @page = splice @slots, 0, $PER_SHEET;
+%   if (not $firstPage) {
+\newpage
+%   }
+%   $firstPage = 0;
+\noindent\begin{tikzpicture}[x=1mm,y=-1mm,inner sep=0pt,outer sep=0pt]
+\useasboundingbox (0,0) rectangle (210,297);
+%   for my $slot (0 .. $PER_SHEET - 1) {
+%     my $col = $slot % $COLS;
+%     my $row = int($slot / $COLS);
+%     my $lx = $LABEL_W * $col + $xoff;
+%     my $ly = $SHEET_TOP + $LABEL_H * $row + $yoff;
+%     if ($grid) {
+\draw[line width=0.1pt,gray] (<%= $mm->($lx) %>,<%= $mm->($ly) %>) rectangle (<%= $mm->($lx + $LABEL_W) %>,<%= $mm->($ly + $LABEL_H) %>);
+%     }
+%     my $label = $page[$slot] or next;
+%     my $name = join ' ', grep { length } $label->{part_given}, $label->{part_family};
+%     my $line1 = length $label->{part_snr}
+%         ? '\textbf{'.$label->{part_snr}.'}\hspace{2.1mm}'.$name
+%         : $name;
+\node[anchor=north west] at (<%= $mm->($lx + $PAD_LEFT) %>,<%= $mm->($ly + $CONTENT_TOP) %>)
+  {\adjustbox{max width=\LblTextW}{\LblBlock{<%= $line1 %>}{<%= $label->{shirt_name} %>}{<%= $label->{create_ts} %>}}};
+%     if (length $label->{note}) {
+\node[anchor=north west] at (<%= $mm->($lx + $PAD_LEFT) %>,<%= $mm->($ly + $NOTE_TOP) %>)
+  {\adjustbox{max totalheight=6.6mm}{\parbox[t]{\LblTextW}{\fontsize{6bp}{6.8bp}\selectfont\raggedright <%= $label->{note} %>}}};
+%     }
+%   }
+\end{tikzpicture}
+% }
+\end{document}

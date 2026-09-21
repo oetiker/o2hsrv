@@ -35,6 +35,7 @@ etc/*.cfg
 etc/*.yaml
 !etc/*.dist.*
 etc/*secret
+t/*secret
 /frontend/compiled
 /frontend/node_modules
 /configure

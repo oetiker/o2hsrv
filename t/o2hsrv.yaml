@@ -1,0 +1,66 @@
+
+BACKEND:
+  cfg_db: cfg_db-is-overridden-by-CB_CFG_OVERRIDE_BACKEND_cfg_db-in-the-test
+  sesame_user: xxxxx
+# perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("password")
+  sesame_pass: xxxx
+# perl -MDigest::SHA -e 'print Digest::SHA::hmac_sha1_hex("apikey")'
+  evnt_id: 7
+  sender_address: test@example.org
+  base_url: http://127.0.0.1:36246
+  latex: lualatex
+#  latex: lualatex
+  bcc: test@example.org
+  camthost: camt.example.org
+  camtroot: /nonexistent/CAMT
+FRONTEND:
+  logo: o2h33-logo.svg
+  logo_small: o2h33-logo-small.svg
+  title: Anmeldesystem Horyzon 2-Stunden Challenge 2021
+  initial_plugin: PartForm
+  company_name: OETIKER+PARTNER AG
+  company_url: https://oetiker.ch
+  passwordreset_popup:
+    plugin: ResetPassword
+    set:
+      width: 400
+      height: 330
+
+  registration_popup:
+    plugin: RegisterNewAccount
+    set:
+      width: 630
+      height: 860
+
+PLUGIN:
+  - ResetPassword:
+      module: PartForm
+      unlisted: true
+      tab-name: Passwort vergessen
+      type: pwreset
+  - RegisterNewAccount:
+      module: PartForm
+      unlisted: true
+      tab-name: Für den Lauf Anmelden
+      type: enroll
+  - InitialUser:
+      module: UserForm
+      mode: init
+      type: add
+      tab-name: Create Initial User
+  - Event:
+      module: Evnt
+      tab-name: Event
+  - Anmeldung:
+      module: PartForm
+      tab-name: Anmeldung
+      type: selfedit
+  - Gruppe:
+      module: GroupForm
+      tab-name: Meine Gruppe
+  - Parts:
+      module: Part
+      tab-name: Meine Laufenden
+  - LapCount:
+      module: LapCount
+      tab-name: Runden Zählung

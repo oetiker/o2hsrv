@@ -82,6 +82,24 @@ paths:
           $ref: '#/components/responses/ErrorResponse'
  
 
+  /stadtResult:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: stadtResult
+      summary: |
+        single sheet result report for the Laufen Stadt participants,
+        laid out for printing on one A4 page
+      responses:
+        200:
+          description: Stadt Result
+          content:
+            text/html:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
   /scardPdf:
     get:
       x-mojo-to:
@@ -99,6 +117,67 @@ paths:
           description: Stempelkarten
           content:
             appliaction/pdf:
+              schema:
+                type: string
+        default:
+          $ref: '#/components/responses/ErrorResponse'
+
+  /shirtLabelPdf:
+    get:
+      x-mojo-to:
+        controller: Report
+        action: shirtLabelPdf
+      summary: |
+        Shirt-Etiketten auf Avery Zweckform 3422 (70 x 35 mm, 24 pro Bogen).
+        Ohne den Parameter "go" wird ein Formular ausgeliefert, damit die
+        URL auch direkt von Hand aufgerufen werden kann.
+      parameters:
+        - in: query
+          name: go
+          description: render the PDF; without it the input form is shown
+          schema:
+            type: boolean
+        - in: query
+          name: cutoff
+          description: ISO date; orders created after it get the note line
+          schema:
+            type: string
+            pattern: '^(\d{4}-\d{2}-\d{2})?$'
+        - in: query
+          name: note
+          description: the note text for orders after the cutoff date
+          schema:
+            type: string
+        - in: query
+          name: skip
+          description: label slots to leave blank, for a part-used sheet
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 23
+        - in: query
+          name: xoff
+          description: printer calibration, shift right in mm
+          schema:
+            type: number
+        - in: query
+          name: yoff
+          description: printer calibration, shift down in mm
+          schema:
+            type: number
+        - in: query
+          name: grid
+          description: draw the label outlines for a test print
+          schema:
+            type: boolean
+      responses:
+        200:
+          description: Shirt-Etiketten
+          content:
+            application/pdf:
+              schema:
+                type: string
+            text/html:
               schema:
                 type: string
         default:

@@ -6,6 +6,7 @@ use Mojo::Util qw(dumper b64_encode sha1_bytes);
 use Time::Piece;
 use Text::CSV_XS qw(csv);
 use O2hSrv::Model::Scard;
+use O2hSrv::Model::ShirtLabel;
 
 sub db ($c) {
     $c->app->database->sql->db;
@@ -277,6 +278,56 @@ sub scardPdf ($c) {
     my $asset = Mojo::Asset::Memory->new;
     $asset->add_chunk($pdf->getPdf);
     $c->reply->asset($asset); 
+}
+
+sub shirtLabelPdf ($c) {
+    $c->openapi->valid_input or return;
+    my $ev = $c->app->evntId;
+    my $note = $c->param('note');
+    $note = $O2hSrv::Model::ShirtLabel::DEFAULT_NOTE
+        unless defined $note and length $note;
+
+    # this endpoint is opened by humans, so without the 'go' marker we
+    # hand out a form instead of a PDF
+    if (not $c->param('go')) {
+        my $labels = $c->db->query(<<"SQL_END",$ev)->hash->{labels};
+SELECT COUNT(*) AS labels
+FROM part
+JOIN shirt ON part_shirt = shirt_id
+WHERE part_evnt = ?
+AND part_cancellation_ts IS NULL
+SQL_END
+        my $perSheet = $O2hSrv::Model::ShirtLabel::PER_SHEET;
+        $c->stash(
+            labels   => $labels,
+            perSheet => $perSheet,
+            sheets   => int(($labels + $perSheet - 1) / $perSheet),
+            note     => $note,
+            now      => localtime->strftime("%d.%m.%Y %H:%M"),
+        );
+        return $c->render(
+            status   => 200,
+            template => 'shirtLabelForm',
+        );
+    }
+
+    my $pdf = O2hSrv::Model::ShirtLabel->new(
+        app    => $c->app,
+        log    => $c->log,
+        db     => $c->db,
+        cutoff => scalar $c->param('cutoff'),
+        note   => $note,
+        skip   => $c->param('skip') // 0,
+        xoff   => $c->param('xoff') // 0,
+        yoff   => $c->param('yoff') // 0,
+        grid   => $c->param('grid') ? 1 : 0,
+    );
+    $c->res->headers->content_type('application/pdf');
+    $c->res->headers->content_disposition(
+        'inline; filename=shirt-etiketten.pdf');
+    my $asset = Mojo::Asset::Memory->new;
+    $asset->add_chunk($pdf->getPdf);
+    $c->reply->asset($asset);
 }
 
 sub gropList ($c) {
@@ -632,5 +683,215 @@ SQL_END
     );
 }
 
+
+sub stadtResult ($c) {
+    my $ev = $c->app->evntId;
+    my $db = $c->db;
+
+    # Top 3 by distance, per class. Herren and Damen are the adults split by
+    # sex, Kinder are all children together. rank() keeps ties, so a class may
+    # show more than three rows.
+    my $distance = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    part_yearofbirth,
+    partview_distance_km,
+    grop_name,
+    sponview_expected_chf,
+    CASE
+        WHEN partview_isakid THEN 'Kinder'
+        WHEN sex_name = 'male' THEN 'Herren'
+        WHEN sex_name = 'female' THEN 'Damen'
+        ELSE 'Weitere'
+    END AS class,
+    CASE
+        WHEN partview_isakid THEN 3
+        WHEN sex_name = 'male' THEN 1
+        WHEN sex_name = 'female' THEN 2
+        ELSE 4
+    END AS class_order,
+    rank() OVER (
+        PARTITION BY
+            CASE
+                WHEN partview_isakid THEN 'Kinder'
+                WHEN sex_name = 'male' THEN 'Herren'
+                WHEN sex_name = 'female' THEN 'Damen'
+                ELSE 'Weitere'
+            END
+        ORDER BY partview_distance_km DESC
+    ) AS rank
+  FROM partview
+  WHERE
+    part_evnt = ?
+    AND transport_scard = 1
+    AND partview_distance_km > 0
+)
+WHERE rank <= 3
+ORDER BY class_order, rank, part_family
+SQL_END
+
+    # Top 6 by sponsor money, children and adults in one list.
+    my $money = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_snr,
+    part_given,
+    part_family,
+    part_yearofbirth,
+    partview_isakid,
+    partview_distance_km,
+    grop_name,
+    sponview_expected_chf,
+    rank() OVER (
+        ORDER BY sponview_expected_chf DESC
+    ) AS rank
+  FROM partview
+  WHERE
+    part_evnt = ?
+    AND transport_scard = 1
+    AND partview_distance_km > 0
+    AND sponview_expected_chf > 0
+)
+WHERE rank <= 6
+ORDER BY rank, part_family
+SQL_END
+
+    # Biggest group by registered city runners, whether or not they finished.
+    my $grop = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    grop_name,
+    COUNT(*) AS members,
+    SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS finishers,
+    SUM(partview_distance_km) AS totalkm,
+    SUM(COALESCE(sponview_expected_chf,0)) AS totalchf,
+    rank() OVER (
+        ORDER BY COUNT(*) DESC
+    ) AS rank
+  FROM partview
+  WHERE
+    part_evnt = ?
+    AND transport_scard = 1
+    AND grop_id IS NOT NULL
+  GROUP BY grop_id
+)
+WHERE rank <= 3
+ORDER BY rank, grop_name
+SQL_END
+
+    # Oldest and youngest of the city runners who finished. rank() keeps ties,
+    # so a shared birth year shows every person who has it.
+    my $age = $db->query(<<"SQL_END",$ev,$ev)->hashes->to_array;
+SELECT * FROM (
+  SELECT
+    part_given,
+    part_family,
+    part_yearofbirth,
+    partview_distance_km,
+    grop_name,
+    'Älteste' AS label,
+    1 AS label_order,
+    rank() OVER (ORDER BY part_yearofbirth ASC) AS rank
+  FROM partview
+  WHERE part_evnt = ? AND transport_scard = 1 AND partview_distance_km > 0
+)
+WHERE rank = 1
+UNION ALL
+SELECT * FROM (
+  SELECT
+    part_given,
+    part_family,
+    part_yearofbirth,
+    partview_distance_km,
+    grop_name,
+    'Jüngste' AS label,
+    2 AS label_order,
+    rank() OVER (ORDER BY part_yearofbirth DESC) AS rank
+  FROM partview
+  WHERE part_evnt = ? AND transport_scard = 1 AND partview_distance_km > 0
+)
+WHERE rank = 1
+ORDER BY label_order, part_family
+SQL_END
+
+    # City-run figures for the footer line.
+    my $summary = $db->query(<<"SQL_END",$ev)->hash;
+SELECT
+    COUNT(*) AS registered,
+    SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
+    SUM(partview_distance_km) AS totalkm,
+    SUM(COALESCE(partview_spon_chf,0)) AS totalchf
+FROM partview
+WHERE part_evnt = ? AND transport_scard = 1
+SQL_END
+
+    # Event-wide money and kilometres, split into the city run and everything
+    # else. "Dezentral" also covers people who registered but did not take part,
+    # since their sponsor money still counts. Groups that take a cut keep
+    # evnt_grop_percentage of what their members raise; whatever is left is
+    # split between the local and the international project.
+    my $total = $db->query(<<"SQL_END",$ev)->hashes->to_array;
+SELECT
+    CASE
+        WHEN transport_scard = 1 THEN 'Laufen in der Stadt'
+        ELSE 'Dezentral'
+    END AS category,
+    CASE WHEN transport_scard = 1 THEN 1 ELSE 2 END AS category_order,
+    COUNT(*) AS parts,
+    SUM(CASE WHEN partview_distance_km > 0 THEN 1 ELSE 0 END) AS completed,
+    SUM(partview_distance_km) AS totalkm,
+    SUM(COALESCE(partview_spon_chf,0)) AS totalchf,
+    SUM(CASE WHEN grop_money
+             THEN evnt_grop_percentage/100.0*COALESCE(partview_spon_chf,0)
+             ELSE 0 END) AS gropchf,
+    SUM(CASE WHEN grop_money
+             THEN (1.0-evnt_grop_percentage/100.0)*COALESCE(partview_spon_chf,0)
+             ELSE COALESCE(partview_spon_chf,0) END
+        * evnt_localproject_percentage/100.0) AS localchf,
+    SUM(CASE WHEN grop_money
+             THEN (1.0-evnt_grop_percentage/100.0)*COALESCE(partview_spon_chf,0)
+             ELSE COALESCE(partview_spon_chf,0) END
+        * (1.0-evnt_localproject_percentage/100.0)) AS intlchf
+FROM partview
+JOIN evnt ON part_evnt = evnt_id
+WHERE part_evnt = ?
+GROUP BY category
+ORDER BY category_order
+SQL_END
+
+    # Drop a category that raised nothing and covered no distance, then round.
+    # Rounding each figure on its own leaves the printed rows off by a franc, so
+    # the international share is derived from the rest instead: that keeps the
+    # total exact and makes every row add up. Summing the already rounded
+    # categories then makes every column add up too.
+    $total = [grep { $_->{totalchf} > 0 or $_->{totalkm} > 0 } @$total];
+    my @sums = qw(parts completed totalkm totalchf gropchf localchf intlchf);
+    my %grand = (category => 'Total', is_total => 1, map { $_ => 0 } @sums);
+    for my $row (@$total) {
+        $row->{$_} = sprintf('%.0f',$row->{$_} // 0)
+            for qw(parts completed totalkm totalchf gropchf localchf);
+        $row->{intlchf} = $row->{totalchf} - $row->{gropchf} - $row->{localchf};
+        $grand{$_} += $row->{$_} for @sums;
+    }
+    push @$total, \%grand if @$total;
+
+    $c->stash(
+        distance => $distance,
+        money    => $money,
+        grop     => $grop,
+        total    => $total,
+        age      => $age,
+        summary  => $summary,
+        evntName => $db->select('evnt','evnt_name',{evnt_id => $ev})->hash->{evnt_name},
+        now      => localtime->strftime("%d.%m.%Y %H:%M")
+    );
+    return $c->render(
+        status   => 200,
+        template => 'stadtResult'
+    );
+}
 
 1;

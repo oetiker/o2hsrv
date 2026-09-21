@@ -17,7 +17,7 @@
 \TPVertModule=\TPHorizModule
 \qrbillsetdata{
   Version=0200,
-  creditor={CVJM Grabs\\Wassergasse 6\\9472 Grabs\\CH},
+  creditor*={CVJM Grabs\\Wassergasse\\6\\9472\\Grabs\\CH},
   Amount=<%= sprintf("%0.2f",$amount) %>,
   Account=CH2730808005736560140,
   Message=Sponsoring <%= $evnt %>,
