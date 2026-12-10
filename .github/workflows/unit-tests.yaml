@@ -55,8 +55,9 @@ jobs:
         path: frontend/node_modules
         key: ${{ matrix.os }}-node-${{ matrix.node }}-${{ hashFiles('frontend/package-lock.json') }}
 
-    - name: Install Gettext
-      run: sudo apt-get update && sudo apt-get install -y gettext
+    - name: Install System Packages
+      # libqrencode-dev: needed to build Text::QRCode
+      run: sudo apt-get update && sudo apt-get install -y gettext libqrencode-dev
 
     - name: Bootstrap
       run: ./bootstrap
