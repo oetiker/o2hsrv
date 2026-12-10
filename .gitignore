@@ -45,3 +45,6 @@ node_modules
 frontend/qx_packages
 o2hsrv.db
 startnummern.csv
+/logs/
+/.vscode/
+/test/
