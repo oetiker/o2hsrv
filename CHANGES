@@ -1,3 +1,5 @@
+ - Update CallBackery to 0.62.3, which closes ten security holes, among them session cookies that could be forged to sign in as any user (CVE-2026-118986) and admin passwords stored as unsalted HMAC-SHA1 (CVE-2026-13576). On the first start after the update everyone is logged out once; admin passwords move to salted scrypt at their next login.
+ - Forms no longer fail to load after the re-login dialog with "Too few arguments for subroutine 'CallBackery::GuiPlugin::AbstractForm::getAllFieldValues'".
  - The frontend no longer pulls in its own copy of npm 7. This removes 41 known-vulnerable packages from frontend/node_modules; npm audit drops from 101 to 60 findings.
 
 0.5.0 2026-09-22 16:51:50 +0200 Tobias Oetiker <tobi@oetiker.ch>
