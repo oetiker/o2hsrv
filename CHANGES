@@ -1,3 +1,4 @@
+ - The web interface is built with qooxdoo 7.9.4 (was 7.7.1). npm audit for the frontend drops further from 60 to 39 findings.
  - The frontend no longer pulls in its own copy of npm 7. This removes 41 known-vulnerable packages from frontend/node_modules; npm audit drops from 101 to 60 findings.
 
 0.5.0 2026-09-22 16:51:50 +0200 Tobias Oetiker <tobi@oetiker.ch>
