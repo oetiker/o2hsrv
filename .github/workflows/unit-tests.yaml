@@ -1,58 +1,40 @@
 name: Unit Tests
 
-on: 
+on:
   push:
     paths-ignore:
       - '**.md'
   pull_request:
     paths-ignore:
-      - '**.md'    
+      - '**.md'
 
 jobs:
 
   build:
-    
+
     strategy:
       matrix:
         os:
-          # - ubuntu-16.04
-          - ubuntu-18.04
-          # no libssl on windows
-          # - windows-latest
-
+          - ubuntu-latest
+        # only 5.38 has a pinned thirdparty/cpanfile-*.snapshot
         perl:
-          # - '5.22'
-          - '5.26'
-          - '5.30'
+          - '5.38'
         node:
-          # - '10.x'
-          - '13.x'
-        # exclude:
-          #- os: ubuntu-16.04
-          #  perl: '5.26'
-          #- os: ubuntu-16.04
-          #  perl: '5.30'
-          #- os: ubuntu-16.04
-          #  node: '13.x'
-          #- os: ubuntu-18.04
-          #  perl: '5.22'
-          #- os: windows-latest
-          #  perl: '5.22'
-          #- os: windows-latest
-          #  perl: '5.26'
-
+          - '24'
+          - '26'
       fail-fast: false
+
     name: node-${{ matrix.node }}/perl${{ matrix.perl }}/${{ matrix.os }}
- 
+
     runs-on: ${{ matrix.os }}
 
     steps:
 
     - name: Checkout
-      uses: actions/checkout@v1
+      uses: actions/checkout@v7
 
     - name: Setup Node
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node }}
 
@@ -62,38 +44,35 @@ jobs:
         perl-version: ${{ matrix.perl }}
 
     - name: CPAN Cache
-      id: cpan-cache
-      uses: actions/cache@v1
+      uses: actions/cache@v6
       with:
         path: thirdparty/lib
-        key: ${{ matrix.os }}-cpan-${{ matrix.perl }}-${{ hashFiles('**/cpanfile') }}
+        key: ${{ matrix.os }}-cpan-${{ matrix.perl }}-${{ hashFiles('cpanfile', 'thirdparty/cpanfile-*.snapshot') }}
 
     - name: Node Cache
-      id: node-cache
-      uses: actions/cache@v1
+      uses: actions/cache@v6
       with:
         path: frontend/node_modules
-        key: ${{ matrix.os }}-node-${{ matrix.node }}-${{ hashFiles('**/package.json') }}
-        restore-keys: |
-          ${{ matrix.os }}-node-${{ matrix.node }}-
+        key: ${{ matrix.os }}-node-${{ matrix.node }}-${{ hashFiles('frontend/package-lock.json') }}
 
-    - name: Install Gettext
-      run: sudo apt-get install gettext
+    - name: Install System Packages
+      # libqrencode-dev: needed to build Text::QRCode
+      run: sudo apt-get update && sudo apt-get install -y gettext libqrencode-dev
 
     - name: Bootstrap
       run: ./bootstrap
 
     - name: Configure
       run: ./configure --prefix=$HOME/test-install
-    
+
     - name: Make
       run: make
 
     - name: Test
       run: |
-          cp etc/o2hsrv.dist.yaml  etc/o2hsrv.yaml
-          make test
-      
+        cp etc/o2hsrv.dist.yaml etc/o2hsrv.yaml
+        make test
+
     - name: Build Dist
       run: |
         make dist
@@ -101,10 +80,9 @@ jobs:
         cd o2hsrv-$(cat VERSION)
         ./configure --prefix=$HOME/test-install
         make
-        cp etc/o2hsrv.dist.yaml  etc/o2hsrv.yaml
+        cp etc/o2hsrv.dist.yaml etc/o2hsrv.yaml
         make test
         make install
         cd $HOME/test-install
         cp etc/o2hsrv.dist.yaml etc/o2hsrv.yaml
         ./bin/o2hsrv.pl
-  
