@@ -51,5 +51,6 @@ share/messages.pot: $(PM)
 		$(MSGMERGE) --sort-by-file --no-fuzzy-matching --force-po --update $$lang share/messages.pot; \
 	done
 
+.PHONY: test
 test:
 	prove -w
