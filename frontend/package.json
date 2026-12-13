@@ -1,5 +1,8 @@
 {
   "dependencies": {
     "@qooxdoo/framework": "^7.9.4"
+  },
+  "overrides": {
+    "crypto-browserify": "^3.12.1"
   }
 }
